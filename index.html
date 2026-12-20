@@ -428,6 +428,29 @@ select#capoSelect{min-height:44px;min-width:118px;border-radius:11px;background-
 .meter i{display:block;height:100%;width:100%;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,#6fbf7a,#e2ab4d 58%,#ff7a4d 86%,#ff4d4d);transition:transform .09s linear}
 .meter::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 7px,rgba(38,23,17,.5) 7px 8px);pointer-events:none}
 .micstat{font-size:11px;font-weight:600;color:inherit;opacity:.9}
+.miclive{display:flex;flex-direction:column;gap:6px;background:rgba(38,23,17,.94);color:var(--cream);border:1px solid rgba(226,171,77,.5);border-radius:12px;padding:8px 10px}
+.micnowrow{display:flex;align-items:center;gap:8px;min-width:0}
+.micnowlbl{font-size:11px;font-weight:700;color:var(--brass2);white-space:nowrap;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+.micnowchord{margin-left:auto;font-family:var(--mono);font-size:24px;font-weight:900;letter-spacing:.3px;line-height:1.05;color:#ffe3ad;min-width:2.2em;text-align:right;white-space:nowrap}
+.micnowchord.waiting{color:var(--muted);font-size:16px}
+.micnowchord.on{color:#bff2c8;text-shadow:0 0 12px rgba(143,224,168,.5)}
+.micwave{display:flex;align-items:flex-end;gap:2px;height:24px;width:34px;flex:0 0 auto}
+.micwave i{flex:1 1 0;height:100%;border-radius:2px;background:linear-gradient(180deg,#8fe0a8,#e2ab4d 70%,#ff9c6a);transform-origin:center bottom;transform:scaleY(.12);transition:transform .12s ease-out}
+.microwhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.microwlbl{font-size:10.5px;font-weight:700;color:var(--cream2);opacity:.9}
+.microwcount{font-size:10.5px;font-weight:800;color:var(--brass2);white-space:nowrap}
+.microw{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;min-height:30px;padding-bottom:1px}
+.microw::-webkit-scrollbar{display:none}
+.microwempty{font-size:11px;opacity:.65;font-weight:600;color:var(--cream2)}
+.macc{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:#33201a;border:1px solid rgba(226,171,77,.35);color:var(--cream);font-weight:800;font-size:12.5px;white-space:nowrap}
+.maccno{font-size:9.5px;font-weight:700;opacity:.65}
+.maccname{font-family:var(--mono);font-size:13px;color:#ffe3ad}
+.macc.cur{border-color:var(--amber);background:linear-gradient(180deg,#f3c773,#d89a37);color:var(--amber-ink);box-shadow:0 2px 0 #865317}
+.macc.cur .maccname{color:var(--amber-ink)}
+.macc.cur .maccno{opacity:.75}
+.maccarrow{flex:0 0 auto;font-size:10px;color:#c9a36a;font-weight:700}
+@keyframes maccPop{0%{transform:scale(.55);opacity:.2}60%{transform:scale(1.18);opacity:1}100%{transform:scale(1)}}
+.macc.pop{animation:maccPop .38s cubic-bezier(.2,1.5,.4,1)}
 .msg.micwarn{background:#3a1d12;color:#ffd897;border:1px solid rgba(226,171,77,.55);border-radius:10px;padding:8px 10px;font-weight:600;opacity:1;font-size:12px}
 .msg.miclive{color:#276b3c;font-weight:700;opacity:1}
 @media (prefers-color-scheme: dark){.msg.miclive{color:#8fe0a8}}
@@ -537,10 +560,22 @@ select#capoSelect{min-height:44px;min-width:118px;border-radius:11px;background-
           <div class="blkhead" data-i18n="makeModeMicBtn">실시간 라이브 마이크로 듣기</div>
           <button class="micbtn" id="micBtn" type="button" aria-pressed="false" data-state="idle" data-i18n="micBtnIdle">🎙️ 마이크 실시간 듣기</button>
           <div class="micpanel" id="micPanel" hidden>
+            <div class="miclive" id="micLive">
+              <div class="micnowrow">
+                <span class="micnowlbl" data-i18n="micNowLbl">지금 들리는 코드</span>
+                <span class="micnowchord waiting" id="micNowChord">…</span>
+                <span class="micwave" id="micWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              </div>
+              <div class="microwhead">
+                <span class="microwlbl" data-i18n="micRowLbl">실시간으로 쌓이는 마디</span>
+                <span class="microwcount" id="micRowCount"></span>
+              </div>
+              <div class="microw" id="micAccumRow" role="list" aria-label="실시간으로 쌓이는 마디 목록" data-i18n-aria="micAccumAria"></div>
+            </div>
             <div class="meter" id="micMeter" role="meter" aria-label="마이크 입력 레벨" data-i18n-aria="micMeterAria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="micMeterFill"></i></div>
             <div class="micstat" id="micStat" role="status" data-i18n="micStatIdle">듣는 중…</div>
           </div>
-          <div class="msg" id="micMsg" role="status" data-i18n="micMsgInit">듣기 시작을 누르고 기타를 연주하면 인식한 코드가 마디로 쌓여요. 중지하면 악보로 확정돼요.</div>
+          <div class="msg" id="micMsg" role="status" data-i18n="micMsgInit">듣기 시작을 누르고 스피커 음악이나 기타 소리를 들려주면, 여기 지금 들리는 코드와 마디가 실시간으로 쌓여요. 중지하면 악보로 확정돼요.</div>
         </div>
         <div class="makeblock make-score" id="makeScoreBlock">
           <div class="pickhead">
@@ -755,6 +790,12 @@ const I18N = {
     audioFine: '▶ 를 누르면 내 음원이 실제로 재생되면서 아래 악보(지금 마디 코드 · 손가락 운지도 · 스크롤 타브)가 음악에 맞춰 함께 흘러가요.',
     micBtnIdle: '🎙️ 마이크 실시간 듣기',
     micMeterAria: '마이크 입력 레벨',
+    micNowLbl: '지금 들리는 코드',
+    micRowLbl: '실시간으로 쌓이는 마디',
+    micRowCount: '{n}마디',
+    micRowEmpty: '아직 쌓인 마디가 없어요',
+    micAccumAria: '실시간으로 쌓이는 마디 목록',
+    micAccumChipAria: '{m}마디 {name}',
     makeScoreHead: '악보 마디 · 코드 수정',
     measureEmptyInit: '음원을 분석하거나 마이크로 듣고 중지하면 마디가 여기에 쌓여요. 마디를 누르면 그 마디 코드만 바꿀 수 있어요.',
     measureChipsAria: '악보 마디 (눌러서 코드 수정)',
@@ -834,7 +875,7 @@ const I18N = {
     hintBossa: '베이스 1·3박 + 당김음 화음 컴핑',
     myChordsInit: '내 코드 {n}개 · 코드를 누르면 선택한 진행에 이어서 연결돼요',
     audioMsgInit: '파일을 고르면 추정 BPM과 마디별 코드 타임라인을 분석합니다.',
-    micMsgInit: '듣기 시작을 누르고 기타를 연주하면 인식한 코드가 마디로 쌓여요. 중지하면 악보로 확정돼요.',
+    micMsgInit: '듣기 시작을 누르고 스피커 음악이나 기타 소리를 들려주면, 여기 지금 들리는 코드와 마디가 실시간으로 쌓여요. 중지하면 악보로 확정돼요.',
     micStatIdle: '듣는 중…',
     measureCountEmpty: '아직 마디 없음',
     measureCount: '{n}마디 · 마디를 눌러 코드 수정',
@@ -922,7 +963,7 @@ const I18N = {
     micListeningNext: '듣는 중',
     micStatLive: '듣는 중 · 지금 코드 {chord} · 기록 {n}마디',
     micChecking: '마이크 권한을 확인하는 중…',
-    micLiveMsg: '듣는 중 — 기타 코드를 연주해 보세요. 인식한 코드는 위 운지표와 타브 타임라인에 바로 쌓입니다.',
+    micLiveMsg: '듣는 중 — 지금 들리는 코드와 쌓이는 마디가 여기 바로 보여요. 아래 운지도·타브 타임라인도 함께 따라갑니다.',
     micNoDevice: '마이크를 찾을 수 없거나 다른 앱이 쓰고 있어요. 마이크 연결과 권한을 확인한 뒤 다시 눌러 주세요.',
     micRecordedTitle: '마이크 기록 {n}마디',
     micRecordedMsg: '마이크로 기록한 진행 · {n}마디: {names}',
@@ -973,6 +1014,12 @@ const I18N = {
     audioFine: 'Press ▶ to play your audio while the score below (current chord · finger fingering · scrolling tab) follows along with the music.',
     micBtnIdle: '🎙️ Start Live Mic',
     micMeterAria: 'Microphone input level',
+    micNowLbl: 'Now hearing',
+    micRowLbl: 'Measures building live',
+    micRowCount: '{n} measures',
+    micRowEmpty: 'No measures yet',
+    micAccumAria: 'Live list of measures as they build up',
+    micAccumChipAria: 'Measure {m} {name}',
     makeScoreHead: 'Score Measures · Edit Chords',
     measureEmptyInit: 'Analyze an audio file or stop after listening with the mic, and measures will build up here. Tap a measure to change only that measure’s chord.',
     measureChipsAria: 'Score measures (tap to edit chord)',
@@ -1052,7 +1099,7 @@ const I18N = {
     hintBossa: 'Bass on beats 1·3 + syncopated chord comping',
     myChordsInit: '{n} my chords · Tap a chord to append it to the selected progression',
     audioMsgInit: 'Pick a file to detect the estimated BPM and a chord timeline by measure.',
-    micMsgInit: 'Tap Start Live Mic and play your guitar; recognized chords build up by measure. Stop to finalize the score.',
+    micMsgInit: 'Tap Start Live Mic and play music or a guitar chord; the chord you are hearing and the measures build up right here in real time. Stop to finalize the score.',
     micStatIdle: 'Listening…',
     measureCountEmpty: 'No measures yet',
     measureCount: '{n} measures · Tap to edit',
@@ -1140,7 +1187,7 @@ const I18N = {
     micListeningNext: 'Listening',
     micStatLive: 'Listening · Now {chord} · {n} measures recorded',
     micChecking: 'Checking microphone permission…',
-    micLiveMsg: 'Listening — play a guitar chord. Recognized chords appear live in the fingering above and in the tab timeline.',
+    micLiveMsg: 'Listening — the chord you are hearing and the measures building up show right here. The fingering and tab timeline below follow along.',
     micNoDevice: 'No microphone found, or another app is using it. Check the connection and permission, then try again.',
     micRecordedTitle: 'Mic Recording {n} Bars',
     micRecordedMsg: 'Recorded progression · {n} measures: {names}',
@@ -1431,6 +1478,8 @@ const capoSelect = el('capoSelect');
 const fileInput = el('fileInput'), audioMsg = el('audioMsg');
 const micBtn = el('micBtn'), micPanel = el('micPanel'), micMeter = el('micMeter'), micMeterFill = el('micMeterFill'),
       micStat = el('micStat'), micMsg = el('micMsg'), tabHint = el('tabHint');
+const micLive = el('micLive'), micNowChord = el('micNowChord'), micRowCount = el('micRowCount'),
+      micAccumRow = el('micAccumRow'), micWave = el('micWave');
 const mainTabs = el('mainTabs'), practiceTop = el('practiceTop'), makeTop = el('makeTop');
 const makeModeTabs = el('makeModeTabs'), makeModeAudio = el('makeModeAudio'), makeModeMic = el('makeModeMic');
 const subTabs = el('subTabs'), paneChords = el('paneChords'), paneBasics = el('paneBasics');
@@ -1527,7 +1576,7 @@ function refreshDynamicText(){
   rebuildTab();
   if(!fsModal.hidden || (fsGrid && fsGrid.children.length)) renderFullSheet();
   refreshSay();
-  if(listen.active) updateListenStatus();
+  if(listen.active){ renderLiveStage(); listen.rowSig = null; updateListenStatus(); }
 }
 function setLanguage(next, opts){
   const l = next === 'en' ? 'en' : 'ko';
@@ -3168,6 +3217,10 @@ const MIC_FALLBACK_MSG = 'micFallback';
 const MIC_NO_AUDIO_MSG = 'micNoAudio';
 const MIC_TICK_MS = 200;
 const MIC_FFT = 4096;
+const MIC_MIN_SCORE = 0.45;   // 코드 템플릿 신뢰도 하한 (실제 마이크·스피커 소리도 잡히게 완화)
+const MIC_RMS_GATE = 0.0015;  // 완전 무음만 쉬는 입력 하한 (-56 dBFS)
+const MIC_MIN_MEASURE = 0.85; // 코드가 바뀌었을 때 직전 마디를 앞당겨 확정하는 최소 길이(초)
+const MIC_MEAS_MIN = 1.2, MIC_MEAS_MAX = 1.8; // 마디 길이 1.2~1.8초
 const MIC_QUALS = ['maj','min','7','m7','maj7'];
 const MIC_TEMPLATES = (function(){
   const defs = {
@@ -3198,11 +3251,12 @@ const listen = {
   active: false, starting: false,
   stream: null, srcNode: null, analyser: null,
   freqBuf: null, timeBuf: null, sampleRate: 48000,
-  timer: 0, startedAt: 0, measureDur: 2.5, measureIdx: 0,
+  timer: 0, startedAt: 0, measureDur: 1.8, measureIdx: 0, measureStartAt: 0,
   recorded: [], votes: new Map(),
   curChord: null, pending: null, pendingCount: 0,
   smooth: new Float32Array(12),
   level: 0, touched: false, sig: '',
+  noise: 0.001, rowSig: '', rowLen: 0,
   snapshot: null
 };
 
@@ -3214,6 +3268,61 @@ function updateMeter(level){
   const lv = Math.max(0, Math.min(1, level || 0));
   micMeterFill.style.transform = 'scaleX(' + lv.toFixed(3) + ')';
   micMeter.setAttribute('aria-valuenow', String(Math.round(lv * 100)));
+  if(micWave && micWave.children.length){
+    const tms = (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 145;
+    for(let i = 0; i < micWave.children.length; i++){
+      const wob = 0.35 + 0.65 * Math.abs(Math.sin(tms + i * 1.1));
+      const v = 0.12 + lv * wob;
+      micWave.children[i].style.transform = 'scaleY(' + Math.min(1, v).toFixed(3) + ')';
+    }
+  }
+}
+function resetMicLive(){
+  listen.rowSig = null;
+  listen.rowLen = 0;
+  if(micAccumRow) micAccumRow.innerHTML = '';
+  if(micNowChord){ micNowChord.textContent = '…'; micNowChord.classList.remove('on'); micNowChord.classList.add('waiting'); }
+  say(micRowCount, 'micRowCount', {n: 0});
+}
+function renderMicLive(force){
+  if(!micLive || !micAccumRow) return;
+  const cur = listen.curChord;
+  const nm = cur ? cur.name : '…';
+  if(micNowChord.textContent !== nm) micNowChord.textContent = nm;
+  micNowChord.classList.toggle('on', !!cur);
+  micNowChord.classList.toggle('waiting', !cur);
+  const list = listenTimeline();
+  say(micRowCount, 'micRowCount', {n: list.length});
+  const sig = list.map(function(c){ return c.name; }).join('|');
+  if(!force && sig === listen.rowSig) return;
+  const grew = force ? false : (list.length > listen.rowLen);
+  listen.rowSig = sig;
+  listen.rowLen = list.length;
+  micAccumRow.innerHTML = '';
+  if(!list.length){
+    const em = document.createElement('span');
+    em.className = 'microwempty';
+    em.textContent = t('micRowEmpty');
+    micAccumRow.appendChild(em);
+    return;
+  }
+  list.forEach(function(c, i){
+    if(i > 0){
+      const ar = document.createElement('span');
+      ar.className = 'maccarrow'; ar.setAttribute('aria-hidden', 'true'); ar.textContent = '→';
+      micAccumRow.appendChild(ar);
+    }
+    const sp = document.createElement('span');
+    sp.className = 'macc' + (i === list.length - 1 ? ' cur' : '') + (grew && i === list.length - 1 ? ' pop' : '');
+    sp.setAttribute('role', 'listitem');
+    sp.dataset.m = String(i);
+    sp.setAttribute('aria-label', t('micAccumChipAria', {m: i + 1, name: c.name}));
+    const no = document.createElement('span'); no.className = 'maccno'; no.textContent = String(i + 1);
+    const nn = document.createElement('span'); nn.className = 'maccname'; nn.textContent = c.name;
+    sp.appendChild(no); sp.appendChild(nn);
+    micAccumRow.appendChild(sp);
+  });
+  try { micAccumRow.scrollLeft = micAccumRow.scrollWidth; } catch(e){}
 }
 function setListenChrome(on){
   micBtn.textContent = on ? t('micBtnStop') : t('micBtnIdle');
@@ -3228,6 +3337,7 @@ function setListenChrome(on){
   nextCardLbl.textContent = on ? t('micStatusLbl') : t('nextCodeLbl');
   countLblEl.textContent = on ? t('micCountLbl') : t('countLbl');
   countUnitEl.textContent = on ? t('micCountUnit') : t('countUnit');
+  if(!on) resetMicLive();
 }
 function listenTimeline(){
   const list = listen.recorded.slice();
@@ -3294,31 +3404,45 @@ function updateListenStatus(){
   countFill.style.width = Math.max(0, Math.min(100, inMeasure * 100)).toFixed(1) + '%';
   const chordTxt = listen.curChord ? listen.curChord.name : '…';
   say(micStat, 'micStatLive', {chord: chordTxt, n: n});
+  renderMicLive();
 }
-function commitMeasure(){
+function voteLeader(){
+  let bestName = null, bestN = 0;
+  listen.votes.forEach(function(cnt, name){
+    if(cnt >= bestN){ bestN = cnt; bestName = name; }
+  });
+  return bestName;
+}
+function commitMeasure(keepTouched){
   if(listen.votes.size){
-    let bestName = null, bestN = 0;
-    listen.votes.forEach(function(cnt, name){
-      if(cnt >= bestN){ bestN = cnt; bestName = name; }
-    });
+    const bestName = voteLeader();
     const ch = bestName ? parseChordToken(bestName) : null;
     if(ch) listen.recorded.push({pc: ch.pc, quality: ch.quality, name: ch.name});
     listen.votes.clear();
   }
-  listen.touched = false;
+  if(!keepTouched) listen.touched = false;
+  listen.measureStartAt = performance.now();
 }
 function computeChromaFromSpectrum(freqDb, fftSize, sampleRate){
   // 4096 FFT(48kHz)는 저음역 빈 간격이 넓어(11.7Hz) 빈을 반음에 바로 배정하면 이웃 반음으로 샌다.
   // 국소 피크를 골라 포물선 보간으로 주파수를 정밀 추정한 뒤 12피치클래스에 누적한다.
+  // 입력이 작아도(자동 게인) 피크를 놓치지 않도록 가장 센 피크 기준 상대 하한(-38dB)을 쓴다.
   const chroma = new Float32Array(12);
   const hzPerBin = sampleRate / Math.max(1, fftSize);
   const nBins = freqDb.length;
-  const kMin = Math.max(2, Math.floor(60 / hzPerBin));
-  const kMax = Math.min(nBins - 3, Math.ceil(2200 / hzPerBin));
-  const floorDb = -96;
+  const kMin = Math.max(2, Math.floor(55 / hzPerBin));
+  const kMax = Math.min(nBins - 3, Math.ceil(2400 / hzPerBin));
+  const floorDb = -140;
+  let maxDb = floorDb;
+  for(let k = kMin; k <= kMax; k++){
+    const y = freqDb[k];
+    if(isFinite(y) && y > maxDb) maxDb = y;
+  }
+  if(maxDb <= floorDb) return chroma;
+  const relFloor = maxDb - 38;
   for(let k = kMin; k <= kMax; k++){
     const y0 = freqDb[k - 1], y1 = freqDb[k], y2 = freqDb[k + 1];
-    if(!isFinite(y1) || y1 < floorDb) continue;
+    if(!isFinite(y1) || y1 < floorDb || y1 < relFloor) continue;
     if(!(y1 > y0 && y1 >= y2)) continue;
     const a = (isFinite(y0) && y0 > floorDb) ? y0 : floorDb;
     const c = (isFinite(y2) && y2 > floorDb) ? y2 : floorDb;
@@ -3326,12 +3450,12 @@ function computeChromaFromSpectrum(freqDb, fftSize, sampleRate){
     let delta = 0;
     if(Math.abs(den) > 1e-6) delta = Math.max(-0.5, Math.min(0.5, 0.5 * (a - c) / den));
     const f = (k + delta) * hzPerBin;
-    if(f < 60 || f > 2200) continue;
+    if(f < 55 || f > 2400) continue;
     const midi = 69 + 12 * Math.log2(f / 440);
     const nearest = Math.round(midi);
     const dev = Math.abs(midi - nearest);
-    if(dev > 0.4) continue;
-    const w = 1 - dev / 0.4;
+    if(dev > 0.42) continue;
+    const w = 1 - dev / 0.42;
     const pc = ((nearest % 12) + 12) % 12;
     const amp = Math.pow(10, y1 / 20);
     if(!isFinite(amp)) continue;
@@ -3359,7 +3483,8 @@ function matchChord(chroma){
 function listenTick(){
   if(!listen.active || !listen.analyser || !listen.freqBuf || !listen.timeBuf) return;
   const analyser = listen.analyser;
-  // 1) 입력 레벨 (RMS → dB → 0..1)
+  const now = performance.now();
+  // 1) 입력 레벨 (RMS → dB → 0..1) + 바닥 소음 추적
   analyser.getFloatTimeDomainData(listen.timeBuf);
   const td = listen.timeBuf;
   let sum = 0;
@@ -3369,33 +3494,56 @@ function listenTick(){
   const lvlTarget = Math.max(0, Math.min(1, (db + 58) / 52));
   listen.level += (lvlTarget - listen.level) * 0.6;
   updateMeter(listen.level);
+  // 조용한 순간에만 바닥 소음을 따라가, 완전 무음일 때만 쉬고 작은 소리도 받아들인다.
+  if(rms < MIC_RMS_GATE * 1.5) listen.noise += (rms - listen.noise) * 0.2;
+  const gate = Math.max(MIC_RMS_GATE, Math.min(0.02, listen.noise * 2.5));
 
-  // 2) 마디 경계 → 이번 마디의 다수 코드를 타임라인에 커밋
-  const elapsed = Math.max(0, (performance.now() - listen.startedAt) / 1000);
-  const idx = Math.floor(elapsed / listen.measureDur);
-  if(idx > listen.measureIdx){
-    commitMeasure();
-    listen.measureIdx = idx;
+  // 2) 마디 경계(타이머) → 이번 마디의 다수 코드를 타임라인에 커밋
+  let inMeasure = (now - listen.measureStartAt) / 1000;
+  if(inMeasure >= listen.measureDur){
+    commitMeasure(false);
+    listen.measureStartAt = now;
+    inMeasure = 0;
   }
 
   // 3) 신호가 있을 때만 크로마 계산 (무음이면 코드 유지)
-  if(rms >= 0.0035){
+  if(rms >= gate){
     analyser.getFloatFrequencyData(listen.freqBuf);
     const chroma = computeChromaFromSpectrum(listen.freqBuf, analyser.fftSize || MIC_FFT, listen.sampleRate);
-    for(let i = 0; i < 12; i++) listen.smooth[i] = listen.smooth[i] * 0.45 + chroma[i] * 0.55;
+    // 자동 게인: 프레임마다 크로마를 정규화해 작은 소리도 같은 비중으로 반영
+    let cn = 0;
+    for(let i = 0; i < 12; i++) cn += chroma[i] * chroma[i];
+    if(cn > 1e-18){
+      cn = Math.sqrt(cn);
+      for(let i = 0; i < 12; i++) chroma[i] /= cn;
+    }
+    for(let i = 0; i < 12; i++) listen.smooth[i] = listen.smooth[i] * 0.4 + chroma[i] * 0.6;
     const m = matchChord(listen.smooth);
-    if(m && m.score >= 0.6){
-      listen.touched = true;
-      listen.votes.set(m.name, (listen.votes.get(m.name) || 0) + 1);
+    if(m && m.score >= MIC_MIN_SCORE){
+      const prevName = listen.curChord ? listen.curChord.name : null;
       if(listen.pending && listen.pending.name === m.name){
         listen.pendingCount++;
       } else {
         listen.pending = m;
         listen.pendingCount = 1;
       }
-      const need = (listen.curChord && listen.curChord.name === m.name) ? 1 : 2;
-      if(listen.pendingCount >= need && (!listen.curChord || listen.curChord.name !== m.name)){
+      const need = (prevName === m.name) ? 1 : ((m.score >= 0.88) ? 1 : 2);
+      if(prevName === m.name){
+        // 같은 코드 유지: 이번 마디 투표를 계속 쌓는다
+        listen.touched = true;
+        listen.votes.set(m.name, (listen.votes.get(m.name) || 0) + 1);
+      } else if(listen.pendingCount >= need){
+        // 새 코드 확정 → 지금 들리는 코드 즉시 교체, 코드가 바뀌었으면 직전 마디를 앞당겨 확정
+        if(inMeasure >= MIC_MIN_MEASURE && listen.votes.size){
+          const leader = voteLeader();
+          if(leader && leader !== m.name){
+            commitMeasure(true);
+            inMeasure = 0;
+          }
+        }
+        listen.touched = true;
         listen.curChord = {pc: m.pc, quality: m.quality, name: m.name, score: m.score};
+        listen.votes.set(m.name, (listen.votes.get(m.name) || 0) + 1);
       }
     } else {
       listen.pending = null;
@@ -3404,7 +3552,7 @@ function listenTick(){
   } else {
     listen.pending = null;
     listen.pendingCount = 0;
-    for(let i = 0; i < 12; i++) listen.smooth[i] *= 0.9;
+    for(let i = 0; i < 12; i++) listen.smooth[i] *= 0.85;
   }
   syncListenTimeline();
 }
@@ -3428,7 +3576,18 @@ async function startListening(){
       e.name = 'NotSupportedError';
       throw e;
     }
-    stream = await md.getUserMedia({ audio: true });
+    // 스피커 음악을 마이크로 들을 때 통화용 잡음 억제가 소리를 깎지 않도록,
+    // 브라우저가 지원하는 처리 항목만 골라 끄거나 켠다(지원하지 않으면 audio:true 그대로).
+    let audioConstraint = true;
+    try {
+      const sc = (typeof md.getSupportedConstraints === 'function' ? md.getSupportedConstraints() : null) || {};
+      const wish = { echoCancellation: false, noiseSuppression: false, autoGainControl: true };
+      const pick = {};
+      let any = false;
+      Object.keys(wish).forEach(function(k){ if(sc[k]){ pick[k] = wish[k]; any = true; } });
+      if(any) audioConstraint = pick;
+    } catch(_e){}
+    stream = await md.getUserMedia({ audio: audioConstraint });
     if(!stream) throw Object.assign(new Error('no stream'), {name:'NotAllowedError'});
     if(!hasAudioCtx()){
       stopStreamTracks(stream);
@@ -3443,7 +3602,7 @@ async function startListening(){
     const srcNode = ctx.createMediaStreamSource(stream);
     const analyser = ctx.createAnalyser();
     analyser.fftSize = MIC_FFT;
-    try { analyser.smoothingTimeConstant = 0.55; } catch(_e){}
+    try { analyser.smoothingTimeConstant = 0.25; } catch(_e){}
     srcNode.connect(analyser);
 
     pauseIfPlaying();
@@ -3471,7 +3630,11 @@ async function startListening(){
     listen.sig = null;
     listen.startedAt = performance.now();
     listen.measureIdx = 0;
-    listen.measureDur = Math.max(0.6, 4 * 60 / Math.max(30, state.bpm));
+    listen.measureStartAt = listen.startedAt;
+    listen.measureDur = Math.max(MIC_MEAS_MIN, Math.min(MIC_MEAS_MAX, 4 * 60 / Math.max(30, state.bpm)));
+    listen.noise = 0.001;
+    listen.rowSig = null;
+    listen.rowLen = 0;
     setListenChrome(true);
     updateMeter(0);
     say(micStat, 'micStatLive', {chord: '…', n: 0});
@@ -3505,6 +3668,7 @@ function stopListening(apply){
   listen.pending = null; listen.pendingCount = 0;
   listen.curChord = null; listen.recorded = []; listen.votes = new Map();
   listen.level = 0; listen.touched = false; listen.sig = '';
+  listen.measureStartAt = 0; listen.noise = 0.001;
   listen.snapshot = null;
   updateMeter(0);
   tabHint.hidden = true;
@@ -3686,7 +3850,10 @@ window.__gt = {
       timeline: state.progression.map(c => c.name),
       level: Math.round(listen.level * 1000) / 1000,
       message: micMsg.textContent,
-      kind: micMsg.dataset.kind || ''
+      kind: micMsg.dataset.kind || '',
+      measureDur: listen.measureDur,
+      liveNow: micNowChord ? micNowChord.textContent : '',
+      liveRow: micAccumRow ? Array.from(micAccumRow.querySelectorAll('.macc .maccname')).map(e => e.textContent) : []
     }
   }),
   analyzePlan: () => null,
