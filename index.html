@@ -1,0 +1,3741 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>기타 코드·타브 연습</title>
+<meta name="theme-color" content="#d9a868">
+<meta name="description" content="기타 코드·타브 연습 — 72개 코드 운지도와 흘러가는 타브 악보로 기타를 연습하는 무료 웹 앱. C·G·Am·F 코드 진행을 바로 듣고, 내 음원(mp3·wav·m4a)을 분석해 코드를 뽑거나 실시간 마이크로 연주를 채집해 악보로 만들 수 있습니다. 설치·회원가입 없이 브라우저에서 바로 연습하세요.">
+<meta name="keywords" content="기타 코드, 기타 타브, 기타 연습, 코드 진행, 기타 운지도, 기타 악보 만들기, 기타 코드 분석, 마이크 코드 인식, 카포, 메트로놈, 무료 기타 연습, guitar chord, guitar tab">
+<meta name="robots" content="index, follow">
+<meta name="author" content="여비랩 YeobyLab">
+<link rel="canonical" href="https://guitar.yeobylab.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="여비랩 YeobyLab">
+<meta property="og:title" content="기타 코드·타브 연습 — 코드 진행을 듣고 타브로 따라 치기">
+<meta property="og:description" content="72개 코드 운지도, 코드 진행 연결 재생, 흘러가는 타브 악보, 내 음원 코드 분석과 실시간 마이크 듣기까지. 회원가입 없이 무료로 쓰는 기타 연습 앱.">
+<meta property="og:url" content="https://guitar.yeobylab.com/">
+<meta property="og:image" content="https://guitar.yeobylab.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="기타 코드·타브 연습 — 72개 코드 운지도 · 내 음원 분석 · 실시간 마이크">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="기타 코드·타브 연습 — 코드 진행을 듣고 타브로 따라 치기">
+<meta name="twitter:description" content="72개 코드 운지도, 코드 진행 연결 재생, 흘러가는 타브 악보, 내 음원 코드 분석과 실시간 마이크 듣기까지. 무료 기타 연습 앱.">
+<meta name="twitter:image" content="https://guitar.yeobylab.com/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "기타 코드·타브 연습",
+  "alternateName": "Guitar Chord & Tab Practice",
+  "url": "https://guitar.yeobylab.com/",
+  "description": "72개 코드 운지도와 흘러가는 타브 악보, 내 음원 코드 분석, 실시간 마이크 듣기로 기타를 연습하는 무료 웹 앱",
+  "applicationCategory": "MusicApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "publisher": {
+    "@type": "Organization",
+    "name": "여비랩 YeobyLab",
+    "url": "https://yeobylab.com/"
+  }
+}
+</script>
+<style>
+/* own-look
+   이 페이지가 될 수 있던 것 세 가지:
+   1) 작업실에 기대어 둔 스프루스 기타 몸통 — 꿀빛 원목 판 위에 로즈우드 지판과 놋쇠 줄
+   2) 밤의 합주실 앰프 그릴천 — 검은 천 위 호박색 튜너 불빛
+   3) 빛에 바랜 악보 노트 — 크림 종이 위 잉크
+   고른 것: 1) 원목 기타. 화면 바탕은 스프루스 통판의 꿀빛 결(#e6bf86→#cf9a5c),
+   코드 다이어그램과 타브 악보는 어두운 로즈우드 지판(#261711) 위 크림색 숫자와 놋쇠 줄,
+   손가락 마커·재생 버튼·강조는 놋쇠(#e2ab4d)와 호박빛을 쓴다. 레이아웃: 위쪽 고르기 패널(곡·코드 입력·
+   타브 스타일·카포/BPM·소리 소스)에서 연습할 것을 먼저 정하고, 그 아래에서 지판 운지표와 흘러가는
+   타브·재생 컨트롤을 보며 연주한다.
+   다크 모드는 같은 기타의 불을 끈 모습 — 월넛 바탕(#1e140f→#130c09)에 호박빛.
+*/
+:root{
+  --ground1:#e6bf86; --ground2:#cf9a5c;
+  --ink:#2a190f; --ink2:#4b3120;
+  --board:#261711; --board2:#33201a;
+  --line:rgba(244,231,207,.55); --line2:rgba(226,171,77,.30);
+  --cream:#f4e7cf; --cream2:#d3bd99; --muted:#c9ae83;
+  --brass:#e2ab4d; --brass2:#f8d488; --amber:#f0a23a; --amber-ink:#2a1507;
+  --pick:#6e3a1f; --danger:#c2553f; --ok:#4f9d69;
+  --disp:"Jua","Pretendard","Noto Sans CJK KR",system-ui,sans-serif;
+  --read:"Pretendard","Noto Sans CJK KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"JetBrains Mono","Pretendard",ui-monospace,monospace;
+  --cond:"Barlow Condensed","Pretendard",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground1:#1e140f; --ground2:#130c09;
+    --ink:#f4e4c8; --ink2:#d6c19d;
+    --board:#24150f; --board2:#311d16;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100dvh;
+  color:var(--ink);
+  font-family:var(--read);
+  font-size:14px; line-height:1.35; letter-spacing:-.01em;
+  background:
+    repeating-linear-gradient(90deg, rgba(120,70,25,.055) 0 2px, transparent 2px 9px, rgba(255,255,255,.045) 9px 11px, transparent 11px 27px),
+    linear-gradient(180deg,var(--ground1),var(--ground2));
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,select:focus-visible,input:focus-visible,[role="button"]:focus-visible{outline:2px solid #fff3d6;outline-offset:2px}
+[hidden]{display:none!important}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#app{min-height:100dvh;display:flex;flex-direction:column}
+
+/* ---------- header & notice ---------- */
+header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 14px 6px;color:var(--ink)}
+.brand{min-width:0}
+.brand h1{margin:0;font-family:var(--disp);font-weight:400;font-size:20px;line-height:1.15;letter-spacing:0;white-space:nowrap}
+.brand .sub{margin:2px 0 0;font-size:11px;color:var(--ink2);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.headmeta{display:flex;gap:5px;align-items:center;flex:0 0 auto}
+.headmeta span{background:rgba(38,23,17,.88);color:var(--cream);border:1px solid var(--line2);padding:4px 8px;border-radius:999px;font-family:var(--mono);font-size:11px;font-weight:600;white-space:nowrap}
+.langseg{display:inline-flex;align-items:center;background:rgba(38,23,17,.88);border:1px solid var(--line2);border-radius:12px;padding:2px;gap:2px;flex:0 0 auto}
+.langseg button{min-width:44px;min-height:44px;padding:0 6px;border-radius:9px;font-weight:800;font-size:12px;letter-spacing:0;color:var(--cream2);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.langseg button.on{background:linear-gradient(180deg,#f3c773,#d89a37);color:#2a1507;box-shadow:0 2px 0 #865317}
+.langseg button:active{transform:translateY(1px)}
+.notice{padding:6px 12px;background:#3a1d12;color:#ffd897;font-size:12px;font-weight:600;text-align:center;letter-spacing:-.01em;border-top:1px solid rgba(226,171,77,.45);border-bottom:1px solid rgba(226,171,77,.45)}
+.notice strong{color:#ffe9bb}
+@media (max-width:460px){
+  #headBar{display:none}
+  .brand h1{font-size:16.5px}
+  .headmeta span{font-size:10.5px;padding:3px 7px}
+  .notice{font-size:11.5px;padding:5px 8px}
+}
+
+/* ---------- main tabs (연습하기 | 악보 만들기) ---------- */
+.maintabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 10px 6px;max-width:1180px;margin:0 auto;width:100%}
+.mtab{min-height:48px;border-radius:13px;background:rgba(38,23,17,.72);border:1px solid var(--line2);color:var(--cream2);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 8px;white-space:nowrap;transition:background .15s,color .15s,transform .05s}
+.mtab.on{background:linear-gradient(180deg,#ffe1a3,#e4a441);color:#2a1507;border-color:transparent;box-shadow:0 3px 0 #865317}
+.mtab:active{transform:translateY(1px)}
+
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:8px 10px calc(26px + env(safe-area-inset-bottom));max-width:1180px;margin:0 auto;width:100%}
+@media (min-width:900px){
+  .layout{grid-template-columns:372px minmax(0,1fr);grid-template-areas:"picker picker" "stage practice" "foot foot";align-items:start;gap:12px 16px;padding:12px 20px 34px}
+  .layout .picker{grid-area:picker}
+  .stage{grid-area:stage}.practice{grid-area:practice}.footnote{grid-area:foot}
+}
+
+/* ---------- stage (fingering) ---------- */
+.stage{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px;min-width:0}
+.card{position:relative;background:linear-gradient(180deg,#35221b,var(--board));border:1px solid var(--line2);border-radius:16px;padding:8px 10px;color:var(--cream);min-width:0;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 4px 0 rgba(60,30,10,.35)}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:18px}
+.lbl{font-size:11.5px;font-weight:700;color:var(--brass2);white-space:nowrap}
+.capoTag{font-size:10.5px;font-weight:700;background:var(--pick);color:#ffe2b3;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.chordrow{display:flex;align-items:baseline;gap:7px;margin-top:1px;min-width:0;flex-wrap:wrap}
+.chordName{font-family:var(--disp);font-size:32px;line-height:1.1;color:#fff3dc;letter-spacing:0}
+.chordName.sm{font-size:25px}
+.soundTag{font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.diagram{display:flex;justify-content:center;margin-top:2px}
+.diagram svg{display:block;width:100%;height:auto;max-width:196px}
+.diagram.mini svg{max-width:100px}
+.cardfoot{font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.next .count{display:flex;align-items:baseline;justify-content:center;gap:4px;margin-top:3px}
+.countLbl{font-size:11px;color:var(--muted)}
+.countNum{display:inline-block;font-family:var(--mono);font-weight:800;font-size:30px;line-height:1;color:var(--brass2);min-width:1.15em;text-align:center}
+.countUnit{font-size:12px;color:var(--muted)}
+.countbar{height:5px;border-radius:99px;background:rgba(244,231,207,.14);overflow:hidden;margin-top:5px}
+.countbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--brass2));border-radius:99px}
+.card.next.imminent{border-color:var(--amber);box-shadow:0 0 0 2px rgba(240,162,58,.38),0 0 22px rgba(240,162,58,.4),inset 0 1px 0 rgba(255,255,255,.08)}
+.card.next.imminent .countNum{color:#ffd27a;animation:pulse .42s ease-in-out infinite alternate}
+.card.next.imminent .countbar i{background:#ffd27a}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.2)}}
+
+/* ---------- practice column ---------- */
+.practice{display:flex;flex-direction:column;gap:6px;min-width:0}
+.versions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:rgba(38,23,17,.6);padding:4px;border-radius:14px;border:1px solid var(--line2)}
+.vtab{min-height:44px;border-radius:11px;font-family:var(--read);font-weight:700;font-size:12.5px;color:var(--cream2);background:transparent;padding:2px;line-height:1.15;letter-spacing:-.02em;white-space:nowrap;transition:background .15s,color .15s}
+.vtab.on{background:linear-gradient(180deg,#4a2d20,#35201a);color:#ffe3ad;box-shadow:inset 0 0 0 1px rgba(226,171,77,.5)}
+.vtab:active{transform:translateY(1px)}
+
+.tabview{position:relative;height:152px;overflow:hidden;border-radius:14px;background:var(--board);border:1px solid var(--line2);box-shadow:inset 0 6px 18px rgba(0,0,0,.5);min-width:0}
+.tabview::before,.tabview::after{content:"";position:absolute;top:0;bottom:0;width:22px;z-index:4;pointer-events:none}
+.tabview::before{left:0;background:linear-gradient(90deg,var(--board),rgba(38,23,17,0))}
+.tabview::after{right:0;background:linear-gradient(270deg,var(--board),rgba(38,23,17,0))}
+.tabstrip{position:absolute;left:0;top:0;height:100%;will-change:transform}
+.playhead{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;z-index:6;pointer-events:none;background:linear-gradient(180deg,#ffe1a1,#f0a23a);box-shadow:0 0 12px rgba(240,162,58,.85)}
+.playhead::before{content:"";position:absolute;top:0;left:-6px;border:7px solid transparent;border-top-color:#ffe1a1;border-bottom:0}
+.playhead::after{content:"";position:absolute;bottom:0;left:-4px;width:10px;height:3px;border-radius:2px;background:#f0a23a}
+.measure{position:absolute;top:8px;height:132px;border:0;background:none;color:inherit;font:inherit;padding:0;cursor:pointer;text-align:left;border-radius:6px}
+.measure .mchord{position:absolute;left:11px;top:0;font-family:var(--mono);font-weight:700;font-size:15px;line-height:20px;color:var(--cream);padding:0 3px;border-radius:5px;transition:color .12s}
+.measure.cur .mchord{color:#ffe1a1;text-shadow:0 0 10px rgba(240,162,58,.6)}
+.measure .mno{position:absolute;right:6px;top:3px;font-family:var(--mono);font-size:10px;line-height:12px;color:rgba(244,231,207,.45)}
+.measure .mline{position:absolute;left:0;right:0;height:1px;background:var(--line);opacity:.55}
+.measure .mbar{position:absolute;top:42px;bottom:10px;width:1px;background:rgba(244,231,207,.42)}
+.measure .mbeat{position:absolute;top:44px;bottom:12px;width:1px;background:rgba(244,231,207,.11)}
+.measure .mstrum{position:absolute;font-family:var(--cond);font-weight:700;font-size:18px;line-height:1;color:var(--brass2);transform:translate(-50%,-50%);padding:1px 3px;border-radius:5px}
+.measure .mnote{position:absolute;font-family:var(--mono);font-weight:700;font-size:12.5px;line-height:1;color:var(--cream);background:var(--board);padding:2px 4px;border-radius:5px;transform:translate(-50%,-50%);z-index:2;transition:color .08s,background .08s}
+.measure .mnote.on{color:var(--amber-ink);background:var(--brass2);box-shadow:0 0 12px rgba(248,212,136,.8)}
+.measure .mstrum.on{color:var(--amber-ink);background:var(--brass2)}
+
+.transport{display:flex;align-items:center;gap:8px;padding:2px 2px 0}
+.tbtn{min-width:52px;min-height:48px;padding:0 11px;border-radius:13px;background:linear-gradient(180deg,#4a2d20,#35201a);color:#ffe3ad;box-shadow:0 3px 0 #1b0f0a,inset 0 0 0 1px rgba(226,171,77,.4);font-weight:700;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;transition:transform .05s}
+.tbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #1b0f0a}
+.tbtn svg{width:18px;height:18px;fill:currentColor}
+.tbtn .led{width:8px;height:8px;border-radius:50%;background:#6b4a35}
+.tbtn[aria-pressed="true"] .led{background:#ffcf6e;box-shadow:0 0 8px #ffb347}
+.playBtn{width:62px;height:62px;border-radius:50%;flex:0 0 62px;background:radial-gradient(circle at 35% 28%,#ffe3a3,#e4a441 55%,#a5641c);color:#2a1507;box-shadow:0 4px 0 #6d4214,0 0 20px rgba(240,162,58,.35);display:inline-flex;align-items:center;justify-content:center;transition:transform .05s}
+.playBtn:active{transform:translateY(2px);box-shadow:0 2px 0 #6d4214}
+.playBtn svg{width:26px;height:26px;fill:#2a1507}
+
+.speedrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:2px 2px 0}
+.rowlbl{font-size:11.5px;font-weight:700;color:var(--ink);opacity:.9;white-space:nowrap}
+.seg{display:inline-flex;background:rgba(38,23,17,.62);border:1px solid var(--line2);border-radius:11px;padding:3px;gap:2px}
+.seg button{min-width:40px;height:44px;padding:0 4px;border-radius:9px;font-weight:700;font-size:12px;color:var(--cream2);white-space:nowrap}
+.seg button.on{background:linear-gradient(180deg,#4a2d20,#35201a);color:#ffe3ad;box-shadow:inset 0 0 0 1px rgba(226,171,77,.45)}
+.seg button:disabled{opacity:.36;cursor:default}
+.seg button:active:not(:disabled){transform:translateY(1px)}
+.bpmstep{display:inline-flex;align-items:center;background:rgba(38,23,17,.62);border:1px solid var(--line2);border-radius:11px;padding:3px;gap:2px;margin-left:2px}
+.bpmstep button{width:40px;height:44px;border-radius:9px;font-size:21px;font-weight:700;line-height:1;color:#ffe3ad}
+.bpmstep button:disabled{opacity:.35;cursor:default}
+.bpmstep button:active:not(:disabled){transform:translateY(1px)}
+.bpmstep .bpm{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:38px;line-height:1.05;color:var(--cream);font-family:var(--mono);font-weight:800;font-size:14px}
+.bpmstep .bpm small{font-size:8px;font-weight:700;letter-spacing:.04em;opacity:.65;font-family:var(--read)}
+.bpmLock{font-size:10.5px;font-weight:700;color:var(--ink);opacity:.75;white-space:nowrap}
+.practice .optrow{flex-wrap:wrap;gap:6px;padding:2px 2px 0}
+.practice .optrow>label{font-size:11.5px;font-weight:700;color:var(--ink);opacity:.9;white-space:nowrap}
+.playBtn:disabled{opacity:.42;box-shadow:none;cursor:default}
+
+/* ---------- 연습하기 subtabs · 코드 고르기 · 기초 고르기 ---------- */
+.subtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:rgba(38,23,17,.6);padding:4px;border-radius:14px;border:1px solid var(--line2)}
+.stab{min-height:44px;border-radius:11px;font-weight:800;font-size:13px;color:var(--cream2);background:transparent;padding:0 6px;white-space:nowrap;transition:background .15s,color .15s}
+.stab.on{background:linear-gradient(180deg,#4a2d20,#35201a);color:#ffe3ad;box-shadow:inset 0 0 0 1px rgba(226,171,77,.5)}
+.stab:active{transform:translateY(1px)}
+.pane{display:flex;flex-direction:column;gap:7px;min-width:0}
+.pickhead{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.codeviewbtn{flex:0 0 auto;min-height:44px;padding:0 12px;border-radius:11px;background:linear-gradient(180deg,#f3c773,#d89a37);color:#2a1507;font-weight:800;font-size:12.5px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 0 #865317;white-space:nowrap}
+.codeviewbtn small{font-size:9.5px;font-weight:700;opacity:.72}
+.codeviewbtn:active{transform:translateY(1px)}
+.mychords{display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:5px}
+.mychip{min-height:44px;min-width:44px;border-radius:11px;background:#261711;border:1px solid var(--line2);color:var(--cream);font-weight:700;font-size:12.5px;padding:0 4px;white-space:nowrap}
+.mychip.on{background:linear-gradient(180deg,#f3c773,#d89a37);color:#2a1507;border-color:transparent;box-shadow:0 2px 0 #865317}
+.mychip:active{transform:translateY(1px)}
+.mychip .mcount{margin-left:3px;font-family:var(--mono);font-size:9.5px;font-weight:800;opacity:.82}
+/* 선택한 연습 진행(연결 줄): 코드 칩을 누른 순서대로 이어지고, 마디 칩을 누르면 그 마디를 뺀다 */
+.progblock{display:flex;flex-direction:column;gap:4px;min-width:0}
+.progtext{font-family:var(--mono);font-size:11px;font-weight:700;color:inherit;flex:1 1 auto;min-width:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.88}
+.progstrip{display:flex;align-items:center;gap:5px;min-width:0}
+.proglist{display:flex;align-items:center;gap:4px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding:0}
+.proglist::-webkit-scrollbar{display:none}
+.pchip{flex:0 0 auto;min-height:44px;min-width:44px;border-radius:11px;background:#261711;border:1px solid var(--line2);color:var(--cream);font-family:var(--mono);font-weight:700;font-size:12.5px;padding:0 8px 0 7px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.pchip .pno{font-size:9.5px;font-weight:700;color:var(--muted);line-height:1}
+.pchip .px{font-size:9.5px;font-family:var(--read);color:#e8a27f;line-height:1;margin-left:1px}
+.pchip.cur{border-color:var(--amber);background:linear-gradient(180deg,#f3c773,#d89a37);color:#2a1507;box-shadow:0 2px 0 #865317}
+.pchip.cur .pno,.pchip.cur .px{color:#5a3311}
+.pchip:active{transform:translateY(1px)}
+.parrow{flex:0 0 auto;font-family:var(--mono);font-weight:700;font-size:12px;color:inherit;opacity:.65;pointer-events:none}
+.progempty{font-size:11px;line-height:1.3;color:inherit;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.progctls{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.progctls .mini-btn{min-height:44px;padding:0 8px;font-size:11px}
+.myfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.myfoot .msg{flex:1 1 auto;min-height:0}
+.mini-btn{flex:0 0 auto;min-height:44px;padding:0 10px;border-radius:11px;background:#261711;border:1px solid var(--line2);color:#ffe3ad;font-weight:700;font-size:11.5px;white-space:nowrap}
+.mini-btn:disabled{opacity:.4}
+.mini-btn:active:not(:disabled){transform:translateY(1px)}
+.basicinfo,.savedhint{font-size:10.5px;font-weight:600;color:inherit;opacity:.75;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;flex:1 1 80px}
+.basic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px}
+.basic{min-height:48px;padding:4px 5px;border-radius:12px;background:#261711;border:1px solid var(--line2);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;line-height:1.15}
+.basic .bname{font-weight:700;font-size:12px;white-space:nowrap}
+.basic .bmeta{font-size:9.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.basic.on{background:linear-gradient(180deg,#f3c773,#d89a37);color:#2a1507;border-color:transparent;box-shadow:0 2px 0 #865317}
+.basic.on .bmeta{color:#4b2a0d}
+.basic:active{transform:translateY(1px)}
+.savedblock{display:flex;flex-direction:column;gap:6px;min-width:0}
+.savedlist{display:flex;flex-direction:column;gap:5px;min-width:0}
+.savedrow{display:flex;gap:5px;min-width:0}
+.savedbtn{flex:1 1 auto;min-width:0;min-height:44px;border-radius:11px;background:#261711;border:1px solid var(--line2);color:var(--cream);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:3px 10px;text-align:left;line-height:1.2}
+.savedbtn .stitle{font-weight:700;font-size:12.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.savedbtn .smeta{font-size:10px;color:var(--muted)}
+.savedrow.on .savedbtn{border-color:var(--amber);box-shadow:inset 0 0 0 1px rgba(240,162,58,.5)}
+.saveddel{flex:0 0 auto;min-width:44px;min-height:44px;border-radius:11px;background:#3a1d12;border:1px solid rgba(226,171,77,.45);color:#ffd897;font-weight:800;font-size:11.5px;white-space:nowrap;padding:0 8px}
+.saveddel.confirm{background:#c2553f;color:#fff3dc;border-color:#ffb29e}
+.emptyhint{font-size:11px;line-height:1.4;color:inherit;opacity:.72}
+
+/* ---------- 악보 만들기 ---------- */
+.makehead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
+.make-modes .stab{white-space:normal;line-height:1.2;padding:4px 5px;font-size:12.5px}
+.make-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+.makeblock{display:flex;flex-direction:column;gap:6px;min-width:0;background:rgba(255,240,214,.22);border:1px solid rgba(90,50,20,.22);border-radius:13px;padding:8px}
+@media (prefers-color-scheme: dark){.makeblock{background:rgba(20,12,8,.45);border-color:var(--line2)}}
+.measuregrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;min-width:0;max-height:226px;overflow-y:auto;padding:1px 1px 2px}
+.mchip{min-height:46px;min-width:0;border-radius:11px;background:#261711;border:1px solid var(--line2);color:var(--cream);display:flex;align-items:center;justify-content:center;gap:5px;padding:0 4px;white-space:nowrap;transition:border-color .12s,background .12s}
+.mchip .mno{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--muted);line-height:1}
+.mchip .mname{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--cream);line-height:1}
+.mchip:active{transform:translateY(1px)}
+.mchip.cur{border-color:var(--amber);background:linear-gradient(180deg,#4a2d20,#35201a);box-shadow:0 0 0 1px rgba(240,162,58,.45)}
+.mchip.cur .mname{color:#ffe1a1}
+.makePlayerTag{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 11px;border-radius:11px;background:#261711;border:1px solid var(--line2);color:var(--brass2);font-size:11.5px;font-weight:700;white-space:nowrap}
+/* 악보 만들기 탭에서는 연습하기 전용 컨트롤(주법·카포/BPM·메트로놈·속도)을 숨긴다 */
+body[data-main="make"] #versionTabs,
+body[data-main="make"] .optrow,
+body[data-main="make"] #metroBtn,
+body[data-main="make"] .speedrow{display:none!important}
+body[data-main="practice"] .makePlayerTag{display:none!important}
+.sbtn{min-height:44px;padding:0 12px;border-radius:11px;font-weight:700;font-size:12px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.sbtn.ghost{background:#261711;border:1px solid var(--line2);color:var(--cream2)}
+.sbtn.apply{background:linear-gradient(180deg,#f3c773,#d89a37);color:#2a1507;box-shadow:0 2px 0 #865317;font-weight:800;padding:0 18px}
+.sbtn:active{transform:translateY(1px)}
+.sbtn:disabled{opacity:.4}
+.saverow{display:flex;gap:6px;min-width:0}
+#scoreTitle{flex:1 1 auto;min-width:0;height:46px;border-radius:11px;background:#261711;color:var(--cream);border:1px solid var(--line2);padding:0 12px;font-size:13.5px;font-weight:600}
+#scoreTitle::placeholder{color:rgba(244,231,207,.4)}
+
+/* ---------- 전체 코드 표 모달 ---------- */
+body.modal-open{overflow:hidden}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(18,10,6,.76);display:flex;align-items:center;justify-content:center;padding:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.sheet{width:min(680px,100%);max-height:calc(100dvh - 20px);display:flex;flex-direction:column;background:linear-gradient(180deg,#35221b,var(--board));border:1px solid var(--line2);border-radius:18px;color:var(--cream);box-shadow:0 14px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);min-height:0}
+.sheethead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:10px 12px 6px}
+.sheethead h2{margin:0;font-family:var(--disp);font-weight:400;font-size:19px;line-height:1.15;letter-spacing:0;color:#fff3dc}
+.sheetsub{margin:2px 0 0;font-size:10.5px;color:var(--muted);line-height:1.3}
+.sheetclose{flex:0 0 44px;width:44px;height:44px;border-radius:12px;background:#261711;border:1px solid var(--line2);color:#ffe3ad;font-size:17px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.sheetclose:active{transform:translateY(1px)}
+.sheetbody{flex:1 1 auto;min-height:0;overflow:auto;padding:2px 10px 6px;-webkit-overflow-scrolling:touch}
+.chordtable{display:grid;grid-template-columns:40px repeat(6,minmax(0,1fr));gap:3px;min-width:0}
+.ctrow{display:contents}
+.ctheadcell{min-height:24px;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;color:var(--muted);white-space:nowrap;padding:0 1px}
+.ctroot{min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;font-family:var(--mono);font-weight:700;font-size:11px;color:var(--brass2);white-space:nowrap}
+.ctroot small{font-size:8px;color:var(--muted);font-weight:600}
+.ctcell{position:relative;min-height:44px;min-width:0;border-radius:9px;background:#33201a;border:1px solid rgba(226,171,77,.26);color:var(--cream);font-family:var(--mono);font-weight:700;font-size:10.5px;line-height:1;padding:0 1px;white-space:nowrap;display:flex;align-items:center;justify-content:center}
+.ctcell.on{background:linear-gradient(180deg,#f3c773,#d89a37);color:#2a1507;border-color:transparent;box-shadow:0 2px 0 #865317}
+.ctcell.on::after{content:"✓";position:absolute;top:1px;right:2px;font-size:8px;line-height:1;font-family:var(--read)}
+.ctcell:active{transform:translateY(1px)}
+.sheetfoot{display:flex;flex-direction:column;gap:5px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid rgba(226,171,77,.25)}
+.modalrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.modalcount{font-size:11.5px;font-weight:700;color:var(--brass2);white-space:nowrap}
+.modalorder{font-family:var(--mono);font-size:11.5px;font-weight:700;color:#ffe3ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:16px}
+.modalrow .spacer{flex:1 1 auto}
+.modalrow .mini-btn,.modalrow .sbtn{min-height:44px}
+.modalerr{min-height:0;font-size:11px}
+
+/* ---------- 전체 악보 보기 (풀스크린 시트) ---------- */
+.tabhead{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:0 2px}
+.tablbl{font-size:11.5px;font-weight:700;color:var(--ink);opacity:.88;white-space:nowrap}
+.fsopenbtn{flex:0 0 auto;min-height:44px;padding:0 13px;border-radius:11px;background:linear-gradient(180deg,#f3c773,#d89a37);color:#2a1507;font-weight:800;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;gap:5px;box-shadow:0 2px 0 #865317;white-space:nowrap}
+.fsopenbtn:active{transform:translateY(1px)}
+#fullSheetModal{padding:calc(6px + env(safe-area-inset-top)) 6px calc(6px + env(safe-area-inset-bottom));background:rgba(18,10,6,.86)}
+.fs-sheet{width:min(1180px,100%);height:100%;max-height:calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom));border-radius:16px}
+.fs-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px 8px;border-bottom:1px solid rgba(226,171,77,.25);flex:0 0 auto;min-width:0}
+.fs-headtxt{min-width:0;flex:1 1 auto}
+.fs-headtxt h2{margin:0;font-family:var(--disp);font-weight:400;font-size:18px;line-height:1.15;letter-spacing:0;color:#fff3dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs-headctl{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.fs-playbtn{min-height:46px;padding:0 14px;border-radius:12px;background:linear-gradient(180deg,#ffe1a3,#e4a441);color:#2a1507;font-weight:800;font-size:13px;white-space:nowrap;box-shadow:0 2px 0 #865317;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.fs-playbtn:active{transform:translateY(1px)}
+.fs-playbtn:disabled{opacity:.42;box-shadow:none;cursor:default}
+.fs-playbtn[data-state="playing"]{background:linear-gradient(180deg,#f3c773,#c9882c)}
+.fs-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:8px 8px calc(12px + env(safe-area-inset-bottom))}
+.fs-empty{color:var(--muted);font-size:12.5px;font-weight:600;text-align:center;padding:30px 12px;line-height:1.5}
+.fs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-width:0}
+.fs-measure{position:relative;display:flex;flex-direction:column;gap:3px;min-width:0;min-height:96px;text-align:left;border-radius:12px;background:#261711;border:1px solid rgba(226,171,77,.28);color:var(--cream);padding:6px 7px;transition:border-color .12s,background .12s,box-shadow .12s;cursor:pointer}
+.fs-measure:active{transform:translateY(1px)}
+.fs-measure.cur{border-color:var(--amber);background:linear-gradient(180deg,#4a2d20,#35201a);box-shadow:0 0 0 1px rgba(240,162,58,.55),0 0 16px rgba(240,162,58,.38)}
+.fs-mhead{display:flex;align-items:baseline;justify-content:space-between;gap:5px;min-width:0}
+.fs-mno{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--muted);line-height:1.1;white-space:nowrap}
+.fs-measure.cur .fs-mno{color:#ffd27a}
+.fs-mchord{font-family:var(--mono);font-weight:800;font-size:14px;line-height:1.1;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs-measure.cur .fs-mchord{color:#ffe1a1;text-shadow:0 0 10px rgba(240,162,58,.55)}
+.fs-tab{display:grid;grid-template-columns:10px repeat(8,minmax(0,1fr));grid-template-rows:13px repeat(6,10.5px);min-width:0;flex:1 1 auto;margin-top:1px;align-items:center}
+.fs-lbl{grid-column:1;font-family:var(--mono);font-size:8px;font-weight:700;color:var(--muted);line-height:1;display:flex;align-items:center;justify-content:flex-start;opacity:.85}
+.fs-str{grid-column:2 / -1;height:1px;align-self:center;background:var(--line);opacity:.42;pointer-events:none}
+.fs-barl{grid-column:2;grid-row:1 / -1;justify-self:start;width:1px;background:rgba(244,231,207,.4);pointer-events:none}
+.fs-beat{grid-row:1 / -1;justify-self:start;width:1px;background:rgba(244,231,207,.13);pointer-events:none}
+.fs-strum{grid-row:1;justify-self:center;align-self:center;font-family:var(--cond);font-weight:700;font-size:14px;line-height:1;color:var(--brass2);z-index:2}
+.fs-note{justify-self:center;align-self:center;font-family:var(--mono);font-weight:700;font-size:10px;line-height:1;color:var(--cream);background:#261711;padding:1px 2.5px;border-radius:4px;min-width:13px;text-align:center;z-index:2}
+.fs-measure.cur .fs-note{background:#3a221a}
+@media (min-width:720px){
+  .fs-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .fs-body{padding:12px 12px 16px}
+  .fs-head{padding:12px 14px 10px}
+  .fs-headtxt h2{font-size:20px}
+  .fs-sheet{border-radius:18px}
+  .fs-measure{min-height:112px;padding:8px 10px}
+  .fs-tab{grid-template-columns:12px repeat(8,minmax(0,1fr));grid-template-rows:15px repeat(6,12px)}
+  .fs-mchord{font-size:16px}
+  .fs-mno{font-size:11px}
+  .fs-lbl{font-size:9px}
+  .fs-note{font-size:12px;padding:2px 4px;min-width:16px}
+  .fs-strum{font-size:16px}
+}
+@media (min-width:640px){
+  .chordtable{grid-template-columns:56px repeat(6,minmax(0,1fr));gap:5px}
+  .ctcell{font-size:12px;min-height:46px}
+  .ctroot{font-size:12px;min-height:46px}
+}
+@media (min-width:640px) and (max-width:899px){
+  .make-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .make-audio,.make-mic,.make-score{grid-column:1 / -1}
+  .make-modes .stab{font-size:13px;padding:4px 8px}
+}
+@media (min-width:900px){
+  .make-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:start}
+  .make-modes .stab{font-size:13.5px;padding:4px 8px}
+  .measuregrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+
+/* ---------- picker (top: choose song · style · source) ---------- */
+.picker{display:flex;flex-direction:column;gap:7px;background:rgba(255,240,214,.34);border:1px solid rgba(90,50,20,.25);border-radius:16px;padding:8px 10px;color:var(--ink);min-width:0}
+@media (prefers-color-scheme: dark){.picker{background:rgba(20,12,8,.55);border-color:var(--line2);color:var(--cream)}}
+.pickblock{display:flex;flex-direction:column;gap:6px;min-width:0}
+.setrow{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.setrow>label,.blkhead{font-size:12.5px;font-weight:700;color:inherit;opacity:.92;white-space:nowrap}
+.songrow{flex-wrap:nowrap}
+.srcrow{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.srcrow .filebtn{flex:1 1 auto;min-width:0}
+.footnote{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;margin:0 3px}
+.footnote .localTag{margin-left:0}
+select#capoSelect{min-height:44px;min-width:118px;border-radius:11px;background-color:#261711;color:var(--cream);border:1px solid var(--line2);font:inherit;font-weight:700;padding:0 30px 0 12px;appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,#f4e7cf 50%),linear-gradient(135deg,#f4e7cf 50%,transparent 50%);
+  background-position:calc(100% - 17px) 19px,calc(100% - 12px) 19px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.chips{display:flex;flex-wrap:nowrap;gap:6px;min-width:0;flex:1 1 auto;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding:1px 0 3px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:44px;padding:0 12px;border-radius:999px;background:#261711;color:var(--cream);font-weight:600;font-size:12.5px;border:1px solid var(--line2);white-space:nowrap}
+.chip.on{background:linear-gradient(180deg,#f3c773,#d89a37);color:#2a1507;border-color:transparent;box-shadow:0 2px 0 #865317}
+.chip:active{transform:translateY(1px)}
+.apply{min-height:46px;padding:0 16px;border-radius:11px;background:linear-gradient(180deg,#f3c773,#d89a37);color:#2a1507;font-weight:800;font-size:13.5px;box-shadow:0 3px 0 #865317;white-space:nowrap}
+.apply:active{transform:translateY(2px);box-shadow:0 1px 0 #865317}
+.msg{font-size:11.5px;line-height:1.45;color:inherit;opacity:.88;min-height:16px;overflow-wrap:anywhere;white-space:pre-line}
+.msg:empty{display:none}
+.msg.err{color:#a9321c;font-weight:700;opacity:1}
+.msg.ok{color:#276b3c;font-weight:700;opacity:1}
+@media (prefers-color-scheme: dark){.msg.err{color:#ff9c86}.msg.ok{color:#8fe0a8}}
+.filebtn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 14px;border-radius:12px;background:#261711;color:#ffe3ad;border:1px dashed rgba(226,171,77,.6);font-weight:700;font-size:13px;cursor:pointer;text-align:center}
+.filebtn:active{transform:translateY(1px)}
+.fine{font-size:11px;line-height:1.45;color:inherit;opacity:.72;margin:0}
+.localTag{font-size:10.5px;font-weight:700;background:#261711;color:#ffd897;border-radius:999px;padding:2px 8px;margin-left:4px;white-space:nowrap}
+.micbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;padding:0 14px;border-radius:12px;background:linear-gradient(180deg,#4a2d20,#35201a);color:#ffe3ad;border:1px solid rgba(226,171,77,.65);font-weight:700;font-size:13px;text-align:center;box-shadow:0 3px 0 #1b0f0a,inset 0 0 0 1px rgba(226,171,77,.22);transition:transform .05s}
+.micbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #1b0f0a}
+.micbtn[data-state="starting"]{opacity:.72}
+.micbtn.listening{background:linear-gradient(180deg,#c2553f,#8f2f1d);color:#fff3dc;border-color:rgba(255,200,160,.75);box-shadow:0 3px 0 #4e1a0e,0 0 18px rgba(194,85,63,.45)}
+.micpanel{display:flex;flex-direction:column;gap:5px}
+.meter{position:relative;height:12px;border-radius:999px;background:rgba(38,23,17,.9);border:1px solid var(--line2);overflow:hidden}
+.meter i{display:block;height:100%;width:100%;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,#6fbf7a,#e2ab4d 58%,#ff7a4d 86%,#ff4d4d);transition:transform .09s linear}
+.meter::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 7px,rgba(38,23,17,.5) 7px 8px);pointer-events:none}
+.micstat{font-size:11px;font-weight:600;color:inherit;opacity:.9}
+.msg.micwarn{background:#3a1d12;color:#ffd897;border:1px solid rgba(226,171,77,.55);border-radius:10px;padding:8px 10px;font-weight:600;opacity:1;font-size:12px}
+.msg.miclive{color:#276b3c;font-weight:700;opacity:1}
+@media (prefers-color-scheme: dark){.msg.miclive{color:#8fe0a8}}
+.tabhint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12.5px;font-weight:600;text-align:center;padding:0 22px;pointer-events:none;line-height:1.45}
+.tabview.listening .playhead{display:none}
+.card.cur.listening{border-color:var(--amber);box-shadow:0 0 0 2px rgba(240,162,58,.32),0 0 18px rgba(240,162,58,.3),inset 0 1px 0 rgba(255,255,255,.08)}
+.card.next.listening .countNum{color:var(--cream)}
+.micwait{display:flex;align-items:center;justify-content:center;width:100%;min-height:150px;padding:0 14px;color:var(--muted);font-size:12.5px;font-weight:600;text-align:center;line-height:1.45}
+
+@media (min-width:900px){
+  .diagram svg{max-width:214px}
+  .diagram.mini svg{max-width:108px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <h1 data-i18n="appTitle">기타 코드·타브 연습</h1>
+      <p class="sub" data-i18n="brandSub">개인 연습용 · 표준 튜닝 e B G D A E</p>
+    </div>
+    <div class="headmeta">
+      <span id="headBpm">90 BPM</span>
+      <span id="headBar">1/1</span>
+      <div class="langseg" id="langSeg" role="group" aria-label="언어 선택" data-i18n-aria="langGroupAria">
+        <button type="button" data-lang="ko" class="on" aria-pressed="true">한글</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <nav class="maintabs" id="mainTabs" role="tablist" aria-label="메인 메뉴" data-i18n-aria="mainTabsAria">
+    <button class="mtab on" data-main="practice" type="button" role="tab" aria-selected="true" data-i18n="tabPractice">🎸 연습하기</button>
+    <button class="mtab" data-main="make" type="button" role="tab" aria-selected="false" data-i18n="tabMake">📝 악보 만들기</button>
+  </nav>
+  <div class="notice" role="note" data-i18n="noticeText">개인 연습 전용 · 생성된 악보의 무단 배포 및 공유 금지</div>
+
+  <main class="layout">
+    <section class="picker practice-top" id="practiceTop" aria-label="연습하기 고르기" data-i18n-aria="practiceTopAria">
+      <div class="subtabs" id="subTabs" role="tablist" aria-label="연습하기 메뉴" data-i18n-aria="subTabsAria">
+        <button class="stab on" data-sub="chords" type="button" role="tab" aria-selected="true" data-i18n="subChords">코드 고르기</button>
+        <button class="stab" data-sub="basics" type="button" role="tab" aria-selected="false" data-i18n="subBasics">기초 고르기</button>
+      </div>
+      <div class="pane" id="paneChords" role="tabpanel" aria-label="코드 고르기" data-i18n-aria="subChords">
+        <div class="pickhead">
+          <span class="blkhead" id="myChordsLbl" data-i18n="myChordsLbl">내 코드</span>
+          <button id="openCodeModal" class="codeviewbtn" type="button" aria-haspopup="dialog" aria-controls="codeModal">
+            <span data-i18n="openCodeModal">코드 보기</span><small data-i18n="openCodeSmall">전체 72개</small>
+          </button>
+        </div>
+        <div class="mychords" id="myChordChips" role="group" aria-labelledby="myChordsLbl"></div>
+        <div class="progblock" role="group" aria-labelledby="progLbl">
+          <div class="pickhead">
+            <span class="blkhead" id="progLbl" data-i18n="progLbl">선택한 진행</span>
+            <span class="progtext" id="progText">C</span>
+            <div class="progctls">
+              <button id="progUndoBtn" class="mini-btn" type="button" aria-label="마지막 마디 하나 지우기" data-i18n-aria="progUndoAria" data-i18n="progUndo">↶ 하나 지우기</button>
+              <button id="progClearBtn" class="mini-btn" type="button" aria-label="선택한 진행 비우기" data-i18n-aria="progClearAria" data-i18n="progClear">비우기</button>
+            </div>
+          </div>
+          <div class="progstrip">
+            <div class="proglist" id="progChips" role="group" aria-label="선택한 연습 진행 마디 (칩을 누르면 그 마디를 빼요)" data-i18n-aria="progChipsAria"></div>
+          </div>
+        </div>
+        <div class="myfoot">
+          <div class="msg" id="myChordsMsg" role="status"></div>
+          <button id="auditionBtn" class="mini-btn" type="button" data-i18n="auditionBtn">🔊 다시 듣기</button>
+        </div>
+      </div>
+      <div class="pane" id="paneBasics" role="tabpanel" aria-label="기초 고르기" data-i18n-aria="subBasics" hidden>
+        <div class="pickhead">
+          <span class="blkhead" data-i18n="basicsHeading">기초 진행 · 주법</span>
+          <span class="basicinfo" id="basicInfo">누르면 진행·스타일·BPM이 바뀌어요</span>
+        </div>
+        <div class="basic-grid" id="basicChips" role="group" aria-label="기초 진행 목록" data-i18n-aria="basicChipsAria"></div>
+        <div class="savedblock">
+          <div class="pickhead"><span class="blkhead" data-i18n="practiceSavedHeading">내 악보</span><span class="savedhint" data-i18n="practiceSavedHint">악보 만들기에서 저장한 악보</span></div>
+          <div class="savedlist" id="practiceSavedList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="picker make-top" id="makeTop" aria-label="악보 만들기" data-i18n-aria="makeTopAria" hidden>
+      <div class="makehead">
+        <span class="blkhead" data-i18n="makeHeading">악보 만들기</span>
+        <span class="savedhint" data-i18n="makeHeadingHint">음악 → 악보 → 마디 코드 수정</span>
+        <button id="previewJump" class="mini-btn" type="button" data-i18n="previewJump">미리보기 · 연주 ↓</button>
+      </div>
+      <div class="subtabs make-modes" id="makeModeTabs" role="tablist" aria-label="악보 만들기 듣기 방식" data-i18n-aria="makeModeTabsAria">
+        <button class="stab on" id="makeModeAudioBtn" data-mode="audio" type="button" role="tab" aria-selected="true" aria-controls="makeModeAudio" data-i18n="makeModeAudioBtn">내 음원으로 듣기</button>
+        <button class="stab" id="makeModeMicBtn" data-mode="mic" type="button" role="tab" aria-selected="false" aria-controls="makeModeMic" data-i18n="makeModeMicBtn">실시간 라이브 마이크로 듣기</button>
+      </div>
+      <div class="make-grid">
+        <div class="makeblock make-audio" id="makeModeAudio" role="tabpanel" aria-labelledby="makeModeAudioBtn">
+          <div class="blkhead" data-i18n="makeModeAudioBtn">내 음원으로 듣기</div>
+          <div class="srcrow">
+            <label class="filebtn" for="fileInput" data-i18n="fileBtnLabel">음원 파일 선택 (mp3 · wav · m4a)</label>
+            <input id="fileInput" type="file" accept="audio/*" class="sr-only" aria-label="음원 파일 선택" data-i18n-aria="fileInputAria">
+          </div>
+          <div class="msg" id="audioMsg" role="status" data-i18n="audioMsgInit">파일을 고르면 추정 BPM과 마디별 코드 타임라인을 분석합니다.</div>
+          <p class="fine" data-i18n="audioFine">▶ 를 누르면 내 음원이 실제로 재생되면서 아래 악보(지금 마디 코드 · 손가락 운지도 · 스크롤 타브)가 음악에 맞춰 함께 흘러가요.</p>
+        </div>
+        <div class="makeblock make-mic" id="makeModeMic" role="tabpanel" aria-labelledby="makeModeMicBtn" hidden>
+          <div class="blkhead" data-i18n="makeModeMicBtn">실시간 라이브 마이크로 듣기</div>
+          <button class="micbtn" id="micBtn" type="button" aria-pressed="false" data-state="idle" data-i18n="micBtnIdle">🎙️ 마이크 실시간 듣기</button>
+          <div class="micpanel" id="micPanel" hidden>
+            <div class="meter" id="micMeter" role="meter" aria-label="마이크 입력 레벨" data-i18n-aria="micMeterAria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="micMeterFill"></i></div>
+            <div class="micstat" id="micStat" role="status" data-i18n="micStatIdle">듣는 중…</div>
+          </div>
+          <div class="msg" id="micMsg" role="status" data-i18n="micMsgInit">듣기 시작을 누르고 기타를 연주하면 인식한 코드가 마디로 쌓여요. 중지하면 악보로 확정돼요.</div>
+        </div>
+        <div class="makeblock make-score" id="makeScoreBlock">
+          <div class="pickhead">
+            <span class="blkhead" data-i18n="makeScoreHead">악보 마디 · 코드 수정</span>
+            <span class="savedhint" id="measureCount">아직 마디 없음</span>
+          </div>
+          <div class="emptyhint" id="measureEmpty" data-i18n="measureEmptyInit">음원을 분석하거나 마이크로 듣고 중지하면 마디가 여기에 쌓여요. 마디를 누르면 그 마디 코드만 바꿀 수 있어요.</div>
+          <div class="measuregrid" id="measureChips" role="group" aria-label="악보 마디 (눌러서 코드 수정)" data-i18n-aria="measureChipsAria"></div>
+          <div class="msg" id="measureMsg" role="status"></div>
+          <div class="saverow">
+            <input id="scoreTitle" type="text" autocomplete="off" placeholder="악보 제목 (예: 내 연습곡)" data-i18n-placeholder="scoreTitlePlaceholder" aria-label="악보 제목" data-i18n-aria="scoreTitleAria">
+            <button id="saveScoreBtn" class="apply" type="button" data-i18n="saveScoreBtn">악보 저장</button>
+          </div>
+          <div class="msg" id="saveMsg" role="status"></div>
+        </div>
+      </div>
+      <div class="savedblock make-saved">
+        <div class="pickhead"><span class="blkhead" data-i18n="makeSavedHeading">저장한 내 악보</span><span class="savedhint" data-i18n="makeSavedHint">눌러서 불러와 바로 재생 · 연습하기에서도 불러와요</span></div>
+        <div class="savedlist" id="makeSavedList"></div>
+      </div>
+    </section>
+
+    <section class="stage" aria-label="운지 스테이지" data-i18n-aria="stageAria">
+      <div class="card cur" id="curCard">
+        <div class="cardhead"><span class="lbl" data-i18n="curCodeLbl">지금 코드</span><span class="capoTag" id="curCapoTag" hidden></span></div>
+        <div class="chordrow"><span class="chordName" id="curChordName">C</span><span class="soundTag" id="curSoundTag" hidden></span></div>
+        <div class="diagram" id="curDiagram"></div>
+        <div class="cardfoot" id="curFoot">다운 4번 + 마지막 업 스트로크</div>
+      </div>
+      <div class="card next" id="nextCard">
+        <div class="cardhead"><span class="lbl" id="nextCardLbl" data-i18n="nextCodeLbl">다음 코드</span><span class="capoTag" id="nextSoundTag" hidden></span></div>
+        <div class="chordrow"><span class="chordName sm" id="nextChordName">C</span></div>
+        <div class="diagram mini" id="nextDiagram"></div>
+        <div class="count"><span class="countLbl" data-i18n="countLbl">바뀌기까지</span><span class="countNum" id="countdown">4</span><span class="countUnit" data-i18n="countUnit">박</span></div>
+        <div class="countbar"><i id="countFill"></i></div>
+      </div>
+    </section>
+
+    <section class="practice" aria-label="타브 연주" data-i18n-aria="practiceAria">
+      <div class="versions" id="versionTabs" role="tablist" aria-label="타브 스타일" data-i18n-aria="versionTabsAria">
+        <button class="vtab on" data-v="beginner" type="button" role="tab" aria-selected="true" data-i18n="vtabBeginner">초보자 코드</button>
+        <button class="vtab" data-v="arpeggio" type="button" role="tab" aria-selected="false" data-i18n="vtabArpeggio">아르페지오</button>
+        <button class="vtab" data-v="fingerstyle" type="button" role="tab" aria-selected="false" data-i18n="vtabFingerstyle">핑거스타일</button>
+        <button class="vtab" data-v="bossa" type="button" role="tab" aria-selected="false" data-i18n="vtabBossa">보사노바</button>
+      </div>
+      <div class="setrow optrow">
+        <label for="capoSelect" data-i18n="capoLabel">카포</label>
+        <select id="capoSelect" aria-label="카포 프렛" data-i18n-aria="capoSelectAria">
+          <option value="0" data-i18n="capoNone">카포 없음 (0)</option>
+          <option value="1" data-i18n="capoFret" data-i18n-vars='{"n":1}'>카포 1프렛</option>
+          <option value="2" data-i18n="capoFret" data-i18n-vars='{"n":2}'>카포 2프렛</option>
+          <option value="3" data-i18n="capoFret" data-i18n-vars='{"n":3}'>카포 3프렛</option>
+          <option value="4" data-i18n="capoFret" data-i18n-vars='{"n":4}'>카포 4프렛</option>
+          <option value="5" data-i18n="capoFret" data-i18n-vars='{"n":5}'>카포 5프렛</option>
+          <option value="6" data-i18n="capoFret" data-i18n-vars='{"n":6}'>카포 6프렛</option>
+          <option value="7" data-i18n="capoFret" data-i18n-vars='{"n":7}'>카포 7프렛</option>
+        </select>
+        <div class="bpmstep" role="group" aria-label="BPM 조절" data-i18n-aria="bpmGroupAria">
+          <button id="bpmMinus" type="button" aria-label="BPM 낮추기" data-i18n-aria="bpmMinusAria">−</button>
+          <span class="bpm"><span id="bpmVal">90</span><small>BPM</small></span>
+          <button id="bpmPlus" type="button" aria-label="BPM 높이기" data-i18n-aria="bpmPlusAria">+</button>
+        </div>
+        <span class="bpmLock" id="bpmLock" hidden data-i18n="bpmLock">내 음원 기준으로 고정</span>
+      </div>
+      <div class="tabhead">
+        <span class="tablbl" data-i18n="tabLbl">흘러가는 타브</span>
+        <button id="openFullSheet" class="fsopenbtn" type="button" aria-haspopup="dialog" aria-controls="fullSheetModal" aria-label="전체 악보 보기" data-i18n-aria="openFullSheetAria" title="전체 마디 타브·코드를 한눈에" data-i18n-title="openFullSheetTitle" data-i18n="openFullSheet">📄 전체 악보</button>
+      </div>
+      <div class="tabview" id="tabView" aria-label="흘러가는 타브 악보" data-i18n-aria="tabViewAria">
+        <div class="playhead" id="playhead"></div>
+        <div class="tabstrip" id="tabStrip"></div>
+        <div class="tabhint" id="tabHint" hidden data-i18n="tabHint">🎙️ 기타를 연주하면 인식한 코드가 마디로 쌓여요</div>
+      </div>
+      <div class="transport">
+        <button class="tbtn" id="restartBtn" type="button" aria-label="처음부터" data-i18n-aria="restartAria">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.2v14H6zM20 5v14L9.4 12z"/></svg>
+          <span data-i18n="restartBtn">처음</span>
+        </button>
+        <button class="playBtn" id="playBtn" type="button" aria-label="재생"></button>
+        <button class="tbtn" id="metroBtn" type="button" aria-pressed="true" aria-label="메트로놈 켬/끔" data-i18n-aria="metroAria">
+          <span class="led" aria-hidden="true"></span><span data-i18n="metroBtn">메트로놈</span>
+        </button>
+        <span class="makePlayerTag" id="makePlayerTag" role="status">악보 기준 재생</span>
+      </div>
+      <div class="speedrow">
+        <span class="rowlbl" data-i18n="speedLbl">속도</span>
+        <div class="seg" id="speedSeg" role="group" aria-label="재생 속도" data-i18n-aria="speedSegAria">
+          <button data-s="0.5" type="button">0.5×</button>
+          <button data-s="0.75" type="button">0.75×</button>
+          <button data-s="1" type="button" class="on">1.0×</button>
+          <button data-s="1.25" type="button">1.25×</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="fine footnote"><span class="localTag" data-i18n="footTag">브라우저 안에서만 처리</span> <span data-i18n="footNoteBody">음원은 이 브라우저 안에서만 분석·재생되며 어디에도 업로드되거나 외부로 전송되지 않습니다. 저작권 곡 데이터베이스는 없습니다.</span></p>
+  </main>
+</div>
+
+<div class="modal" id="codeModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="codeModalTitle">
+    <div class="sheethead">
+      <div>
+        <h2 id="codeModalTitle" data-i18n="codeModalTitle">전체 코드 표</h2>
+        <p class="sheetsub" data-i18n="codeModalSub">근음 12 × 코드 종류 6 · 누른 순서대로 진행에 연결되고, 다시 누르면 해제돼요</p>
+      </div>
+      <button class="sheetclose" id="codeModalClose" type="button" aria-label="코드 표 닫기" data-i18n-aria="codeModalCloseAria">✕</button>
+    </div>
+    <div class="sheetbody">
+      <div class="chordtable" id="chordTable" role="group" aria-label="전체 코드 표" data-i18n-aria="chordTableAria"></div>
+    </div>
+    <div class="sheetfoot">
+      <div class="modalorder" id="modalOrder" aria-live="polite" data-i18n="modalOrderEmpty">아직 고른 코드가 없어요</div>
+      <div class="modalrow">
+        <span class="modalcount" id="modalCount" data-i18n="modalCountInit">선택 10개</span>
+        <button id="modalAuditionBtn" class="mini-btn" type="button" data-i18n="modalAuditionIdle">🔊 미리 듣기</button>
+        <span class="spacer"></span>
+        <button id="codeModalCancel" class="sbtn ghost" type="button" data-i18n="cancelBtn">취소</button>
+        <button id="codeModalApply" class="sbtn apply" type="button" data-i18n="applyBtn">적용</button>
+      </div>
+      <div class="msg modalerr" id="modalMsg" role="status"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="fullSheetModal" hidden>
+  <div class="sheet fs-sheet" role="dialog" aria-modal="true" aria-labelledby="fullSheetTitle">
+    <div class="fs-head">
+      <div class="fs-headtxt">
+        <h2 id="fullSheetTitle" data-i18n="fullSheetTitleDefault">전체 악보</h2>
+        <p class="sheetsub" id="fullSheetSub" data-i18n="fullSheetSubInit">총 0마디</p>
+      </div>
+      <div class="fs-headctl">
+        <button class="fs-playbtn" id="fullSheetPlay" type="button" aria-label="재생" data-i18n-aria="playAria">▶ 재생</button>
+        <button class="sheetclose" id="fullSheetClose" type="button" aria-label="전체 악보 닫기" data-i18n-aria="fullSheetCloseAria">✕</button>
+      </div>
+    </div>
+    <div class="fs-body" id="fullSheetBody">
+      <div class="fs-empty" id="fullSheetEmpty" hidden data-i18n="fullSheetEmpty">표시할 마디가 없어요. 코드를 고르거나 음원을 분석해 악보를 만든 뒤 다시 열어 보세요.</div>
+      <div class="fs-grid" id="fullSheetGrid" role="group" aria-label="전체 마디 악보" data-i18n-aria="fullSheetGridAria"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="measureModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="measureModalTitle">
+    <div class="sheethead">
+      <div>
+        <h2 id="measureModalTitle" data-i18n="measureModalTitle">마디 코드 수정</h2>
+        <p class="sheetsub" id="measureModalSub" data-i18n="measureModalSubInit">마디를 누르면 그 마디 코드가 바로 바뀌어요</p>
+      </div>
+      <button class="sheetclose" id="measureModalClose" type="button" aria-label="코드 수정 닫기" data-i18n-aria="measureModalCloseAria">✕</button>
+    </div>
+    <div class="sheetbody">
+      <div class="chordtable" id="measureChordTable" role="group" aria-label="바꿀 코드 선택" data-i18n-aria="measureChordTableAria"></div>
+    </div>
+    <div class="sheetfoot">
+      <div class="modalrow">
+        <span class="modalcount" id="measureModalNow" data-i18n="measureModalNowInit">지금 코드: —</span>
+        <span class="spacer"></span>
+        <button id="measureModalCancel" class="sbtn ghost" type="button" data-i18n="cancelBtn">취소</button>
+      </div>
+      <div class="msg modalerr" id="measureModalMsg" role="status"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* =========================================================
+   0.0 언어 전환 (한글 | EN) — localStorage gt_lang_v1
+   ========================================================= */
+const LANG_KEY = 'gt_lang_v1';
+const I18N = {
+  ko: {
+    appTitle: '기타 코드·타브 연습',
+    brandSub: '개인 연습용 · 표준 튜닝 e B G D A E',
+    langGroupAria: '언어 선택',
+    mainTabsAria: '메인 메뉴',
+    tabPractice: '🎸 연습하기',
+    tabMake: '📝 악보 만들기',
+    noticeText: '개인 연습 전용 · 생성된 악보의 무단 배포 및 공유 금지',
+    practiceTopAria: '연습하기 고르기',
+    subTabsAria: '연습하기 메뉴',
+    subChords: '코드 고르기',
+    subBasics: '기초 고르기',
+    myChordsLbl: '내 코드',
+    openCodeModal: '코드 보기',
+    openCodeSmall: '전체 72개',
+    progLbl: '선택한 진행',
+    progUndo: '↶ 하나 지우기',
+    progUndoAria: '마지막 마디 하나 지우기',
+    progClear: '비우기',
+    progClearAria: '선택한 진행 비우기',
+    progChipsAria: '선택한 연습 진행 마디 (칩을 누르면 그 마디를 빼요)',
+    auditionBtn: '🔊 다시 듣기',
+    basicsHeading: '기초 진행 · 주법',
+    basicChipsAria: '기초 진행 목록',
+    practiceSavedHeading: '내 악보',
+    practiceSavedHint: '악보 만들기에서 저장한 악보',
+    makeTopAria: '악보 만들기',
+    makeHeading: '악보 만들기',
+    makeHeadingHint: '음악 → 악보 → 마디 코드 수정',
+    previewJump: '미리보기 · 연주 ↓',
+    makeModeTabsAria: '악보 만들기 듣기 방식',
+    makeModeAudioBtn: '내 음원으로 듣기',
+    makeModeMicBtn: '실시간 라이브 마이크로 듣기',
+    fileBtnLabel: '음원 파일 선택 (mp3 · wav · m4a)',
+    fileInputAria: '음원 파일 선택',
+    audioFine: '▶ 를 누르면 내 음원이 실제로 재생되면서 아래 악보(지금 마디 코드 · 손가락 운지도 · 스크롤 타브)가 음악에 맞춰 함께 흘러가요.',
+    micBtnIdle: '🎙️ 마이크 실시간 듣기',
+    micMeterAria: '마이크 입력 레벨',
+    makeScoreHead: '악보 마디 · 코드 수정',
+    measureEmptyInit: '음원을 분석하거나 마이크로 듣고 중지하면 마디가 여기에 쌓여요. 마디를 누르면 그 마디 코드만 바꿀 수 있어요.',
+    measureChipsAria: '악보 마디 (눌러서 코드 수정)',
+    scoreTitlePlaceholder: '악보 제목 (예: 내 연습곡)',
+    scoreTitleAria: '악보 제목',
+    saveScoreBtn: '악보 저장',
+    makeSavedHeading: '저장한 내 악보',
+    makeSavedHint: '눌러서 불러와 바로 재생 · 연습하기에서도 불러와요',
+    stageAria: '운지 스테이지',
+    curCodeLbl: '지금 코드',
+    curFootInit: '다운 4번 + 마지막 업 스트로크',
+    nextCodeLbl: '다음 코드',
+    countLbl: '바뀌기까지',
+    countUnit: '박',
+    practiceAria: '타브 연주',
+    versionTabsAria: '타브 스타일',
+    vtabBeginner: '초보자 코드',
+    vtabArpeggio: '아르페지오',
+    vtabFingerstyle: '핑거스타일',
+    vtabBossa: '보사노바',
+    capoLabel: '카포',
+    capoSelectAria: '카포 프렛',
+    capoNone: '카포 없음 (0)',
+    capoFret: '카포 {n}프렛',
+    bpmGroupAria: 'BPM 조절',
+    bpmMinusAria: 'BPM 낮추기',
+    bpmPlusAria: 'BPM 높이기',
+    bpmLock: '내 음원 기준으로 고정',
+    tabLbl: '흘러가는 타브',
+    openFullSheet: '📄 전체 악보',
+    openFullSheetAria: '전체 악보 보기',
+    openFullSheetTitle: '전체 마디 타브·코드를 한눈에',
+    tabViewAria: '흘러가는 타브 악보',
+    tabHint: '🎙️ 기타를 연주하면 인식한 코드가 마디로 쌓여요',
+    restartAria: '처음부터',
+    restartBtn: '처음',
+    metroAria: '메트로놈 켬/끔',
+    metroBtn: '메트로놈',
+    speedLbl: '속도',
+    speedSegAria: '재생 속도',
+    footTag: '브라우저 안에서만 처리',
+    footNoteBody: '음원은 이 브라우저 안에서만 분석·재생되며 어디에도 업로드되거나 외부로 전송되지 않습니다. 저작권 곡 데이터베이스는 없습니다.',
+    codeModalTitle: '전체 코드 표',
+    codeModalSub: '근음 12 × 코드 종류 6 · 누른 순서대로 진행에 연결되고, 다시 누르면 해제돼요',
+    codeModalCloseAria: '코드 표 닫기',
+    chordTableAria: '전체 코드 표',
+    cancelBtn: '취소',
+    applyBtn: '적용',
+    playAria: '재생',
+    fullSheetCloseAria: '전체 악보 닫기',
+    fullSheetTitleDefault: '전체 악보',
+    fullSheetSubInit: '총 0마디',
+    fullSheetEmpty: '표시할 마디가 없어요. 코드를 고르거나 음원을 분석해 악보를 만든 뒤 다시 열어 보세요.',
+    fullSheetGridAria: '전체 마디 악보',
+    measureModalTitle: '마디 코드 수정',
+    measureModalSubInit: '마디를 누르면 그 마디 코드가 바로 바뀌어요',
+    measureModalNowInit: '지금 코드: —',
+    measureModalCloseAria: '코드 수정 닫기',
+    measureChordTableAria: '바꿀 코드 선택',
+    qualMaj: '메이저',
+    qualMin: '마이너',
+    styleBeginner: '기본',
+    styleArpeggio: '아르페지오',
+    styleFingerstyle: '핑거스타일',
+    styleBossa: '보사노바',
+    basicCanon: '캐논',
+    basicBallad: '발라드',
+    basicFolk: '포크',
+    basicBlues: '블루스 12마디',
+    basicBossa: '보사노바',
+    basicPop4: '팝 4코드',
+    basicArp: '아르페지오',
+    basicFinger: '핑거스타일',
+    hintBeginner: '다운 4번 + 마지막 업 스트로크',
+    hintArpeggio: '근음 → 3·2·1번줄 분산 화음',
+    hintFingerstyle: '베이스 교대 + 멜로디 핑거피킹',
+    hintBossa: '베이스 1·3박 + 당김음 화음 컴핑',
+    myChordsInit: '내 코드 {n}개 · 코드를 누르면 선택한 진행에 이어서 연결돼요',
+    audioMsgInit: '파일을 고르면 추정 BPM과 마디별 코드 타임라인을 분석합니다.',
+    micMsgInit: '듣기 시작을 누르고 기타를 연주하면 인식한 코드가 마디로 쌓여요. 중지하면 악보로 확정돼요.',
+    micStatIdle: '듣는 중…',
+    measureCountEmpty: '아직 마디 없음',
+    measureCount: '{n}마디 · 마디를 눌러 코드 수정',
+    modalCountInit: '선택 10개',
+    modalCount: '선택 {n}개',
+    modalOrder: '진행: {list}',
+    modalOrderEmpty: '아직 고른 코드가 없어요',
+    modalAudition: '🔊 {name} 듣기',
+    modalAuditionIdle: '🔊 미리 듣기',
+    modalErrEmpty: '코드를 하나 이상 골라 주세요.',
+    modalSame: '선택한 진행 그대로예요 · 코드를 추가하거나 빼고 적용해 보세요.',
+    modalApplied: '진행 적용: {prog} · {n}마디 · ▶ 로 이어서 연습',
+    progEmptyText: '코드를 눌러 이어 보세요',
+    progEmptyHint: '아직 고른 코드가 없어요 · 위 코드나 「코드 보기」에서 골라 이어 보세요',
+    progTitle: '{prog} · {n}마디',
+    myChordAriaOn: '{name} 선택됨 {n}마디 · 눌러서 진행에 추가',
+    myChordAriaOff: '{name} · 눌러서 진행에 추가',
+    pchipAria: '{m}마디 {name} · 눌러서 진행에서 빼기',
+    maxProgErr: '한 번에 64마디까지 연결할 수 있어요. 마디를 빼고 다시 추가해 주세요.',
+    addedMsg: '{name} 추가 · 진행 {prog} ({n}마디) · ▶ 로 이어서 연습',
+    removedMsg: '{m}마디 {name} 뺐어요 · 진행 {prog} ({n}마디)',
+    clearedMsg: '진행을 비웠어요 · 위 코드를 눌러 다시 이어 보세요',
+    rootHeader: '근음',
+    chordAriaSelect: '{name} 선택',
+    modalCellAriaOn: '{name} 선택 해제',
+    modalCellAriaOff: '{name} 진행에 추가',
+    measureChipAria: '{m}마디 {name} · 눌러서 코드 수정',
+    measureModalSub: '{m}마디 · 지금 {name} · 바꿀 코드를 누르면 바로 적용돼요',
+    measureModalNow: '지금 {m}마디 코드: {name}',
+    measureModalCellOn: '{name} 지금 코드',
+    measureModalCellOff: '{name} 로 바꾸기',
+    measureKept: '{m}마디 {name} · 그대로 두었어요.',
+    measureChanged: '{m}마디 {prev} → {name}로 수정했어요.',
+    measureChangedAudio: ' ▶ 내 음원에 맞춰 바로 확인해 보세요.',
+    titleMadeScore: '만든 악보',
+    titleSelectedProg: '선택한 진행',
+    fsSub: '총 {n}마디 · {source}',
+    fsSubCapo: ' · 카포 {n}프렛',
+    srcAudioSync: '♪ 내 음원 싱크 재생',
+    srcScore: '악보 기준 재생',
+    fsPlay: '▶ 재생',
+    fsPause: '⏸ 일시정지',
+    pauseAria: '일시정지',
+    fsMeasureAria: '{m}마디 {chord} · 눌러서 이 마디로 이동',
+    fsMeasureNo: '{m}마디',
+    fsTabAria: '{m}마디 {chord} 6줄 타브 악보',
+    stripMeasureAria: '마디 {m} {chord}(으)로 이동',
+    basicSaved: '내 악보 · {title}',
+    basicOne: '내 코드 · {name} · 코드 보기에서 목록을 고를 수 있어요',
+    basicEmpty: '진행을 골라 보세요',
+    saveEmptyErr: '악보가 비어 있어요. 먼저 음원을 분석하거나 마이크로 들어 악보를 만들어 주세요.',
+    defaultScoreTitle: '내 악보 {n}',
+    scoreTitleFallback: '내 악보',
+    savedMsg: '저장됨 · 「저장한 내 악보」를 누르면 바로 다시 불러와 재생할 수 있어요.',
+    saveErr: '저장하지 못했습니다. 이 화면에서는 저장 공간을 쓸 수 없어요.',
+    loadedMsg: '불러옴 · {title} · {n}마디 · ▶ 를 누르면 재생돼요.',
+    savedEmpty: '아직 저장한 악보가 없어요. 「악보 만들기」에서 악보를 저장하면 여기에 나타납니다.',
+    savedMeta: '{n}마디 · {bpm} BPM · {style}',
+    delBtn: '삭제',
+    delBtnConfirm: '삭제?',
+    delAria: '{title} 삭제',
+    deletedMsg: '악보를 삭제했어요.',
+    fingeringAria: '{name} 코드 운지도',
+    emptyWait: '코드를 골라 보세요',
+    emptyFoot: '악보 만들기에서 음원을 분석하면 여기에 악보가 보여요',
+    originalChord: '원곡 {name}',
+    capoTag: '카포 {n}프렛',
+    stageFootAudio: '♪ 내 음원에 맞춰 재생',
+    analysisNoAudio: '이 브라우저에서는 Web Audio를 쓸 수 없어 음원 분석을 할 수 없습니다.',
+    analysisReading: '음원을 읽는 중… ({name})',
+    analysisWorking: '코드·박자 분석 중… ({sec}초)',
+    analysisMeasureMsg: '음원에서 {n}마디를 만들었어요. 틀린 마디를 눌러 코드를 고치세요.',
+    analysisDone: '분석 완료 · 추정 BPM {bpm} · {n}마디',
+    analysisDoneTrim: ' (앞 24마디 표시)',
+    analysisErr: '음원을 분석하지 못했습니다. 짧은 mp3·wav 파일로 다시 시도해 보세요.',
+    myAudioFallback: '내 음원',
+    micFallback: '이 화면(미니앱)에서는 보안상 마이크가 제한돼 있어요. 웹(yeobylab.com)이나 안드로이드 앱으로 열면 스피커 소리를 바로 들을 수 있어요.',
+    micNoAudio: '이 브라우저에서는 실시간 오디오 분석(Web Audio)을 쓸 수 없어요. 웹(yeobylab.com)이나 안드로이드 앱에서 열면 스피커 소리를 바로 들을 수 있어요.',
+    micBtnStop: '■ 듣기 중지 & 악보로 보기',
+    micStatusLbl: '마이크 상태',
+    micCountLbl: '기록한 마디',
+    micCountUnit: '마디',
+    micPlayHint: '🎙️ 기타 코드를 연주해 보세요',
+    micFoot: '🎙️ 마이크로 듣는 중',
+    micListeningNext: '듣는 중',
+    micStatLive: '듣는 중 · 지금 코드 {chord} · 기록 {n}마디',
+    micChecking: '마이크 권한을 확인하는 중…',
+    micLiveMsg: '듣는 중 — 기타 코드를 연주해 보세요. 인식한 코드는 위 운지표와 타브 타임라인에 바로 쌓입니다.',
+    micNoDevice: '마이크를 찾을 수 없거나 다른 앱이 쓰고 있어요. 마이크 연결과 권한을 확인한 뒤 다시 눌러 주세요.',
+    micRecordedTitle: '마이크 기록 {n}마디',
+    micRecordedMsg: '마이크로 기록한 진행 · {n}마디: {names}',
+    micStoppedMsg: '듣기 중지 · {n}마디를 악보로 기록했어요. ▶ 를 누르면 악보 기준으로 재생돼요. 마디를 눌러 틀린 코드를 고칠 수 있어요.',
+    micEmptyMsg: '기록된 마디가 없어 이전 악보를 그대로 두었어요.',
+    parseEmpty: '코드 진행을 입력해 주세요. 예: C G Am Em F C Dm G',
+    parseTooMany: '한 번에 64마디까지 입력할 수 있습니다.',
+    parseUnsupported: '지원하지 않는 코드: “{tok}” — 예: C, Am, G7, Fmaj7, Csus4, Bb (지원: 메이저·m·7·m7·maj7·sus4)',
+    measureChangedWithAudio: '{m}마디 {prev} → {name}로 수정했어요. ▶ 내 음원에 맞춰 바로 확인해 보세요.',
+    analysisDoneBody: '분석 완료 · 추정 BPM {bpm} · {n}마디\n{shown}{more}',
+    analysisDoneBodyTrim: '분석 완료 · 추정 BPM {bpm} · {n}마디 (앞 24마디 표시)\n{shown} …'
+  },
+  en: {
+    appTitle: 'Guitar Chord & Tab',
+    brandSub: 'For personal practice · Standard tuning e B G D A E',
+    langGroupAria: 'Language',
+    mainTabsAria: 'Main menu',
+    tabPractice: '🎸 Practice',
+    tabMake: '📝 Make Score',
+    noticeText: 'Personal practice only · Do not redistribute or share generated scores',
+    practiceTopAria: 'Practice picker',
+    subTabsAria: 'Practice menu',
+    subChords: 'Pick Chords',
+    subBasics: 'Basics',
+    myChordsLbl: 'My Chords',
+    openCodeModal: 'All Chords',
+    openCodeSmall: '72 total',
+    progLbl: 'Selected Progression',
+    progUndo: '↶ Undo',
+    progUndoAria: 'Remove the last measure',
+    progClear: 'Clear',
+    progClearAria: 'Clear the selected progression',
+    progChipsAria: 'Selected progression measures (tap a chip to remove that measure)',
+    auditionBtn: '🔊 Play Again',
+    basicsHeading: 'Basic Progressions · Styles',
+    basicChipsAria: 'Basic progression list',
+    practiceSavedHeading: 'My Scores',
+    practiceSavedHint: 'Scores saved in Make Score',
+    makeTopAria: 'Make Score',
+    makeHeading: 'Make Score',
+    makeHeadingHint: 'Music → Score → Edit chords',
+    previewJump: 'Preview · Play ↓',
+    makeModeTabsAria: 'Make Score listening method',
+    makeModeAudioBtn: 'My Audio File',
+    makeModeMicBtn: 'Live Mic',
+    fileBtnLabel: 'Choose audio file (mp3 · wav · m4a)',
+    fileInputAria: 'Choose audio file',
+    audioFine: 'Press ▶ to play your audio while the score below (current chord · finger fingering · scrolling tab) follows along with the music.',
+    micBtnIdle: '🎙️ Start Live Mic',
+    micMeterAria: 'Microphone input level',
+    makeScoreHead: 'Score Measures · Edit Chords',
+    measureEmptyInit: 'Analyze an audio file or stop after listening with the mic, and measures will build up here. Tap a measure to change only that measure’s chord.',
+    measureChipsAria: 'Score measures (tap to edit chord)',
+    scoreTitlePlaceholder: 'Score title (e.g., My Practice Song)',
+    scoreTitleAria: 'Score title',
+    saveScoreBtn: 'Save Score',
+    makeSavedHeading: 'Saved Scores',
+    makeSavedHint: 'Tap to load and play · also available in Practice',
+    stageAria: 'Fingering stage',
+    curCodeLbl: 'Current Chord',
+    curFootInit: '4 downstrokes + final upstroke',
+    nextCodeLbl: 'Next Chord',
+    countLbl: 'Until change',
+    countUnit: 'beats',
+    practiceAria: 'Tab play',
+    versionTabsAria: 'Tab style',
+    vtabBeginner: 'Beginner',
+    vtabArpeggio: 'Arpeggio',
+    vtabFingerstyle: 'Fingerstyle',
+    vtabBossa: 'Bossa Nova',
+    capoLabel: 'Capo',
+    capoSelectAria: 'Capo fret',
+    capoNone: 'No capo (0)',
+    capoFret: 'Capo fret {n}',
+    bpmGroupAria: 'Adjust BPM',
+    bpmMinusAria: 'Decrease BPM',
+    bpmPlusAria: 'Increase BPM',
+    bpmLock: 'Locked to my audio',
+    tabLbl: 'Scrolling Tab',
+    openFullSheet: '📄 Full Sheet',
+    openFullSheetAria: 'View full sheet',
+    openFullSheetTitle: 'All measures’ tab and chords at a glance',
+    tabViewAria: 'Scrolling tab',
+    tabHint: '🎙️ Play your guitar and recognized chords build up by measure',
+    restartAria: 'From the beginning',
+    restartBtn: 'Start',
+    metroAria: 'Metronome on/off',
+    metroBtn: 'Metronome',
+    speedLbl: 'Speed',
+    speedSegAria: 'Playback speed',
+    footTag: 'Processed in-browser only',
+    footNoteBody: 'Audio is analyzed and played only in this browser; nothing is uploaded or sent anywhere. There is no copyrighted song database.',
+    codeModalTitle: 'All Chords',
+    codeModalSub: '12 roots × 6 chord types · Chords attach to the progression in the order tapped; tap again to remove',
+    codeModalCloseAria: 'Close chord table',
+    chordTableAria: 'All chords',
+    cancelBtn: 'Cancel',
+    applyBtn: 'Apply',
+    playAria: 'Play',
+    fullSheetCloseAria: 'Close full sheet',
+    fullSheetTitleDefault: 'Full Sheet',
+    fullSheetSubInit: '0 measures',
+    fullSheetEmpty: 'No measures to show. Pick chords or analyze audio to make a score, then open this again.',
+    fullSheetGridAria: 'Full score measures',
+    measureModalTitle: 'Edit Measure Chord',
+    measureModalSubInit: 'Tap a measure chord to change it right away',
+    measureModalNowInit: 'Current chord: —',
+    measureModalCloseAria: 'Close chord editor',
+    measureChordTableAria: 'Choose a chord',
+    qualMaj: 'Major',
+    qualMin: 'Minor',
+    styleBeginner: 'Basic',
+    styleArpeggio: 'Arpeggio',
+    styleFingerstyle: 'Fingerstyle',
+    styleBossa: 'Bossa Nova',
+    basicCanon: 'Canon',
+    basicBallad: 'Ballad',
+    basicFolk: 'Folk',
+    basicBlues: '12-Bar Blues',
+    basicBossa: 'Bossa Nova',
+    basicPop4: '4-Chord Pop',
+    basicArp: 'Arpeggio',
+    basicFinger: 'Fingerstyle',
+    hintBeginner: '4 downstrokes + final upstroke',
+    hintArpeggio: 'Bass → strings 3·2·1 arpeggio',
+    hintFingerstyle: 'Alternating bass + melody fingerpicking',
+    hintBossa: 'Bass on beats 1·3 + syncopated chord comping',
+    myChordsInit: '{n} my chords · Tap a chord to append it to the selected progression',
+    audioMsgInit: 'Pick a file to detect the estimated BPM and a chord timeline by measure.',
+    micMsgInit: 'Tap Start Live Mic and play your guitar; recognized chords build up by measure. Stop to finalize the score.',
+    micStatIdle: 'Listening…',
+    measureCountEmpty: 'No measures yet',
+    measureCount: '{n} measures · Tap to edit',
+    modalCountInit: 'Selected 10',
+    modalCount: 'Selected {n}',
+    modalOrder: 'Progression: {list}',
+    modalOrderEmpty: 'No chords selected yet',
+    modalAudition: '🔊 Play {name}',
+    modalAuditionIdle: '🔊 Preview',
+    modalErrEmpty: 'Please select at least one chord.',
+    modalSame: 'Progression unchanged · Add or remove chords and try Apply again.',
+    modalApplied: 'Progression applied: {prog} · {n} measures · Press ▶ to practice',
+    progEmptyText: 'Tap chords to build a progression',
+    progEmptyHint: 'No chords yet · Pick chords above or in “All Chords”',
+    progTitle: '{prog} · {n} measures',
+    myChordAriaOn: '{name} selected {n} measures · Tap to add to progression',
+    myChordAriaOff: '{name} · Tap to add to progression',
+    pchipAria: 'Measure {m} {name} · Tap to remove from progression',
+    maxProgErr: 'You can chain up to 64 measures at once. Remove a measure and add it again.',
+    addedMsg: '{name} added · Progression {prog} ({n} measures) · Press ▶ to practice',
+    removedMsg: 'Removed measure {m} ({name}) · Progression {prog} ({n} measures)',
+    clearedMsg: 'Progression cleared · Tap chords above to build it again',
+    rootHeader: 'Root',
+    chordAriaSelect: 'Select {name}',
+    modalCellAriaOn: '{name} selected · Tap to remove',
+    modalCellAriaOff: '{name} · Add to progression',
+    measureChipAria: 'Measure {m} {name} · Tap to edit chord',
+    measureModalSub: 'Measure {m} · Now {name} · Tap a chord to apply it right away',
+    measureModalNow: 'Measure {m} chord: {name}',
+    measureModalCellOn: '{name} · current chord',
+    measureModalCellOff: '{name} · change to this chord',
+    measureKept: 'Measure {m} · {name} kept as is.',
+    measureChanged: 'Measure {m}: {prev} → {name} changed.',
+    measureChangedAudio: ' Press ▶ to check it against your audio.',
+    titleMadeScore: 'Made Score',
+    titleSelectedProg: 'Selected Progression',
+    fsSub: '{n} measures · {source}',
+    fsSubCapo: ' · Capo fret {n}',
+    srcAudioSync: '♪ Audio sync playback',
+    srcScore: 'Score playback',
+    fsPlay: '▶ Play',
+    fsPause: '⏸ Pause',
+    pauseAria: 'Pause',
+    fsMeasureAria: 'Measure {m} {chord} · Tap to jump to this measure',
+    fsMeasureNo: 'M{m}',
+    fsTabAria: 'Measure {m} {chord} · 6-string tab',
+    stripMeasureAria: 'Go to measure {m} {chord}',
+    basicSaved: 'My Score · {title}',
+    basicOne: 'My chord · {name} · Pick more from All Chords',
+    basicEmpty: 'Pick a progression',
+    saveEmptyErr: 'This score is empty. Analyze audio or listen with the mic first.',
+    defaultScoreTitle: 'My Score {n}',
+    scoreTitleFallback: 'My Score',
+    savedMsg: 'Saved · Tap a score in “Saved Scores” to load and play it again.',
+    saveErr: 'Could not save. Storage is not available on this screen.',
+    loadedMsg: 'Loaded · {title} · {n} measures · Press ▶ to play.',
+    savedEmpty: 'No saved scores yet. Scores you save in “Make Score” will appear here.',
+    savedMeta: '{n} measures · {bpm} BPM · {style}',
+    delBtn: 'Delete',
+    delBtnConfirm: 'Delete?',
+    delAria: 'Delete {title}',
+    deletedMsg: 'Score deleted.',
+    fingeringAria: '{name} chord fingering',
+    emptyWait: 'Pick some chords',
+    emptyFoot: 'Analyze audio in Make Score to see the score here',
+    originalChord: 'Original {name}',
+    capoTag: 'Capo fret {n}',
+    stageFootAudio: '♪ Playing along with my audio',
+    analysisNoAudio: 'Web Audio is not available in this browser, so audio cannot be analyzed.',
+    analysisReading: 'Reading audio… ({name})',
+    analysisWorking: 'Analyzing chords and tempo… ({sec}s)',
+    analysisMeasureMsg: 'Created {n} measures from your audio. Tap any wrong measure to fix its chord.',
+    analysisDone: 'Analysis complete · Estimated BPM {bpm} · {n} measures',
+    analysisDoneTrim: ' (first 24 shown)',
+    analysisErr: 'Could not analyze the audio. Try again with a short mp3 or wav file.',
+    myAudioFallback: 'My Audio',
+    micFallback: 'Microphone access is restricted in this screen (mini-app) for security. Open the web version (yeobylab.com) or the Android app to listen directly.',
+    micNoAudio: 'Real-time audio analysis (Web Audio) is not available in this browser. Open the web version (yeobylab.com) or the Android app to listen directly.',
+    micBtnStop: '■ Stop & View Score',
+    micStatusLbl: 'Mic Status',
+    micCountLbl: 'Recorded',
+    micCountUnit: 'bars',
+    micPlayHint: '🎙️ Play a guitar chord',
+    micFoot: '🎙️ Listening with mic',
+    micListeningNext: 'Listening',
+    micStatLive: 'Listening · Now {chord} · {n} measures recorded',
+    micChecking: 'Checking microphone permission…',
+    micLiveMsg: 'Listening — play a guitar chord. Recognized chords appear live in the fingering above and in the tab timeline.',
+    micNoDevice: 'No microphone found, or another app is using it. Check the connection and permission, then try again.',
+    micRecordedTitle: 'Mic Recording {n} Bars',
+    micRecordedMsg: 'Recorded progression · {n} measures: {names}',
+    micStoppedMsg: 'Stopped · {n} measures recorded as a score. Press ▶ to play the score. Tap a measure to fix any wrong chord.',
+    micEmptyMsg: 'No measures recorded, so the previous score was kept.',
+    parseEmpty: 'Enter a chord progression. e.g. C G Am Em F C Dm G',
+    parseTooMany: 'You can enter up to 64 measures at a time.',
+    parseUnsupported: 'Unsupported chord: “{tok}” — e.g. C, Am, G7, Fmaj7, Csus4, Bb (supported: Major·m·7·m7·maj7·sus4)',
+    measureChangedWithAudio: 'Measure {m}: {prev} → {name} changed. Press ▶ to check it against your audio.',
+    analysisDoneBody: 'Analysis complete · Estimated BPM {bpm} · {n} measures\n{shown}{more}',
+    analysisDoneBodyTrim: 'Analysis complete · Estimated BPM {bpm} · {n} measures (first 24 shown)\n{shown} …'
+  }
+};
+let lang = 'ko';
+function t(key, vars){
+  const pack = I18N[lang] || I18N.ko;
+  let s = pack[key];
+  if(s == null) s = I18N.ko[key];
+  if(s == null) return key;
+  if(vars) s = s.replace(/\{(\w+)\}/g, function(_, k){ return vars[k] != null ? String(vars[k]) : ''; });
+  return s;
+}
+function parseVars(raw){ if(!raw) return null; try { return JSON.parse(raw); } catch(e){ return null; } }
+function qualityLabel(q){ return q === 'maj' ? t('qualMaj') : (q === 'min' ? t('qualMin') : q); }
+function styleShort(v){ return t('style' + v.charAt(0).toUpperCase() + v.slice(1)); }
+function versionHint(v){ return t('hint' + v.charAt(0).toUpperCase() + v.slice(1)); }
+
+/* =========================================================
+   0. 상수
+   ========================================================= */
+const NAMES = ['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
+const NOTE_PC = {C:0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,'A#':10,Bb:10,B:11};
+const SUFFIX = {maj:'', min:'m', '7':'7', m7:'m7', maj7:'maj7', sus4:'sus4'};
+const QUALITIES = ['maj','min','7','m7','maj7','sus4'];
+const QUALITY_LABELS = {maj:'메이저', min:'마이너', '7':'7', m7:'m7', maj7:'maj7', sus4:'sus4'};
+const ROOT_LABELS = ['C','C#/Db','D','D#/Eb','E','F','F#/Gb','G','G#/Ab','A','A#/Bb','B'];
+const ROOT_ALT = {1:'Db', 3:'D#', 6:'Gb', 8:'G#', 10:'A#'};
+const STYLE_SHORT = {beginner:'기본', arpeggio:'아르페지오', fingerstyle:'핑거스타일', bossa:'보사노바'};
+const DEFAULT_MY_CHORD_KEYS = ['C','D','E','F','G','A','B','Am','Dm','Em'];
+const MY_CHORDS_KEY = 'gt_my_chords_v1';
+const SCORE_PREFIX = 'gt_score_v1:';
+const BASICS = [
+  {id:'canon',  labelKey:'basicCanon',  chords:'C G Am Em F C F G',          bpm:96,  version:'beginner'},
+  {id:'ballad', labelKey:'basicBallad', chords:'C G Am F C G Am F',          bpm:74,  version:'beginner'},
+  {id:'folk',   labelKey:'basicFolk',   chords:'G C G D G C D G',            bpm:104, version:'beginner'},
+  {id:'blues',  labelKey:'basicBlues',  chords:'E7 E7 E7 E7 A7 A7 E7 E7 B7 A7 E7 B7', bpm:100, version:'beginner'},
+  {id:'bossa',  labelKey:'basicBossa',  chords:'Cmaj7 Am7 Dm7 G7 Cmaj7 Am7 Dm7 G7', bpm:118, version:'bossa'},
+  {id:'pop4',   labelKey:'basicPop4',   chords:'C G Am F',                   bpm:88,  version:'beginner'},
+  {id:'arp',    labelKey:'basicArp',    chords:'C G Am F',                   bpm:80,  version:'arpeggio'},
+  {id:'finger', labelKey:'basicFinger', chords:'C G Am F',                   bpm:84,  version:'fingerstyle'}
+];
+const OPEN_MIDI_DISP = [64, 59, 55, 50, 45, 40]; // display si 0=e(1번줄) ... 5=E(6번줄)
+const OPEN_PC_DISP   = [4, 11, 7, 2, 9, 4];
+const VERSION_HINTS = {
+  beginner: '다운 4번 + 마지막 업 스트로크',
+  arpeggio: '근음 → 3·2·1번줄 분산 화음',
+  fingerstyle: '베이스 교대 + 멜로디 핑거피킹',
+  bossa: '베이스 1·3박 + 당김음 화음 컴핑'
+};
+
+/* =========================================================
+   1. 코드 폼(운지) 사전  —  frets/fingers 는 lowE→highE 순 (-1 뮤트, 0 개방)
+   ========================================================= */
+const SHAPES = {};
+function addShape(pc, q, f, g, barre, base){
+  SHAPES[pc + ':' + q] = {
+    f, g, barre: barre || null,
+    base: base != null ? base : (barre ? barre.fret : 1)
+  };
+}
+// 메이저
+addShape(0,'maj',[-1,3,2,0,1,0],[0,3,2,0,1,0]);
+addShape(2,'maj',[-1,-1,0,2,3,2],[0,0,0,1,3,2]);
+addShape(4,'maj',[0,2,2,1,0,0],[0,2,3,1,0,0]);
+addShape(5,'maj',[1,3,3,2,1,1],[1,3,4,2,1,1],{fret:1,from:0,to:5,finger:1});
+addShape(7,'maj',[3,2,0,0,0,3],[3,2,0,0,0,4]);
+addShape(9,'maj',[-1,0,2,2,2,0],[0,0,1,2,3,0]);
+addShape(10,'maj',[-1,1,3,3,3,1],[0,1,2,3,4,1],{fret:1,from:1,to:5,finger:1});
+addShape(11,'maj',[-1,2,4,4,4,2],[0,1,2,3,4,1],{fret:2,from:1,to:5,finger:1});
+// 마이너
+addShape(9,'min',[-1,0,2,2,1,0],[0,0,2,3,1,0]);
+addShape(2,'min',[-1,-1,0,2,3,1],[0,0,0,2,3,1]);
+addShape(4,'min',[0,2,2,0,0,0],[0,2,3,0,0,0]);
+addShape(0,'min',[-1,3,5,5,4,3],[0,1,3,4,2,1],{fret:3,from:1,to:5,finger:1});
+addShape(1,'min',[-1,4,6,6,5,4],[0,1,3,4,2,1],{fret:4,from:1,to:5,finger:1});
+addShape(3,'min',[-1,-1,1,3,4,2],[0,0,1,3,4,2],{fret:1,from:2,to:5,finger:1});
+addShape(5,'min',[1,3,3,1,1,1],[1,3,4,1,1,1],{fret:1,from:0,to:5,finger:1});
+addShape(6,'min',[2,4,4,2,2,2],[1,3,4,1,1,1],{fret:2,from:0,to:5,finger:1});
+addShape(7,'min',[3,5,5,3,3,3],[1,3,4,1,1,1],{fret:3,from:0,to:5,finger:1});
+addShape(8,'min',[4,6,6,4,4,4],[1,3,4,1,1,1],{fret:4,from:0,to:5,finger:1});
+addShape(10,'min',[-1,1,3,3,2,1],[0,1,3,4,2,1],{fret:1,from:1,to:5,finger:1});
+addShape(11,'min',[-1,2,4,4,3,2],[0,1,3,4,2,1],{fret:2,from:1,to:5,finger:1});
+// 도미넌트 7
+addShape(0,'7',[-1,3,2,3,1,0],[0,3,2,4,1,0]);
+addShape(2,'7',[-1,-1,0,2,1,2],[0,0,0,2,1,3]);
+addShape(4,'7',[0,2,0,1,0,0],[0,2,0,1,0,0]);
+addShape(5,'7',[1,3,1,2,1,1],[1,3,1,2,1,1],{fret:1,from:0,to:5,finger:1});
+addShape(7,'7',[3,2,0,0,0,1],[3,2,0,0,0,1]);
+addShape(9,'7',[-1,0,2,0,2,0],[0,0,2,0,3,0]);
+addShape(11,'7',[-1,2,1,2,0,2],[0,2,1,3,0,4]);
+// 메이저 7
+addShape(0,'maj7',[-1,3,2,0,0,0],[0,3,2,0,0,0]);
+addShape(2,'maj7',[-1,-1,0,2,2,2],[0,0,0,1,2,3]);
+addShape(4,'maj7',[0,2,1,1,0,0],[0,3,1,2,0,0]);
+addShape(5,'maj7',[-1,-1,3,2,1,0],[0,0,3,2,1,0]);
+addShape(7,'maj7',[3,2,0,0,0,2],[3,2,0,0,0,1]);
+addShape(9,'maj7',[-1,0,2,1,2,0],[0,0,2,1,3,0]);
+addShape(11,'maj7',[-1,2,4,3,4,2],[0,1,3,2,4,1],{fret:2,from:1,to:5,finger:1});
+// 마이너 7
+addShape(9,'m7',[-1,0,2,0,1,0],[0,0,2,0,1,0]);
+addShape(2,'m7',[-1,-1,0,2,1,1],[0,0,0,2,1,1],{fret:1,from:4,to:5,finger:1});
+addShape(4,'m7',[0,2,2,0,3,0],[0,1,2,0,3,0]);
+// sus4 (열린 폼 몇 가지 — 나머지는 이동 가능한 폼으로 생성)
+addShape(0,'sus4',[-1,3,3,0,1,1],[0,3,4,0,1,1],{fret:1,from:4,to:5,finger:1});
+addShape(2,'sus4',[-1,-1,0,2,3,3],[0,0,0,1,2,3]);
+addShape(4,'sus4',[0,2,2,2,0,0],[0,2,3,4,0,0]);
+addShape(5,'sus4',[1,3,3,3,1,1],[1,2,3,4,1,1],{fret:1,from:0,to:5,finger:1});
+addShape(7,'sus4',[3,2,0,0,1,3],[3,2,0,0,1,4]);
+addShape(9,'sus4',[-1,0,2,2,3,0],[0,0,1,2,3,0]);
+addShape(10,'sus4',[-1,1,3,3,4,1],[0,1,2,3,4,1],{fret:1,from:1,to:5,finger:1});
+
+// 이동 가능한 바레 폼 생성기
+function wrap(f, g, barre){ return {f, g, barre, base: barre ? barre.fret : 1}; }
+function genMajor(pc){
+  const out = [];
+  let f = ((pc - 4) % 12 + 12) % 12; if(f === 0) f = 12;
+  if(f >= 1 && f <= 8) out.push(wrap([f,f+2,f+2,f+1,f,f],[1,3,4,2,1,1],{fret:f,from:0,to:5,finger:1}));
+  f = ((pc - 9) % 12 + 12) % 12; if(f === 0) f = 12;
+  if(f >= 1 && f <= 8) out.push(wrap([-1,f,f+2,f+2,f+2,f],[0,1,2,3,4,1],{fret:f,from:1,to:5,finger:1}));
+  return out;
+}
+function genMinor(pc){
+  const out = [];
+  let f = ((pc - 4) % 12 + 12) % 12; if(f === 0) f = 12;
+  if(f >= 1 && f <= 8) out.push(wrap([f,f+2,f+2,f,f,f],[1,3,4,1,1,1],{fret:f,from:0,to:5,finger:1}));
+  f = ((pc - 9) % 12 + 12) % 12; if(f === 0) f = 12;
+  if(f >= 1 && f <= 8) out.push(wrap([-1,f,f+2,f+2,f+1,f],[0,1,3,4,2,1],{fret:f,from:1,to:5,finger:1}));
+  f = ((pc - 2) % 12 + 12) % 12; if(f === 0) f = 12;
+  if(f >= 1 && f <= 8) out.push(wrap([-1,-1,f,f+2,f+3,f+1],[0,0,1,3,4,2],{fret:f,from:2,to:5,finger:1}));
+  return out;
+}
+function gen7(pc){
+  const out = [];
+  let f = ((pc - 4) % 12 + 12) % 12; if(f === 0) f = 12;
+  if(f >= 1 && f <= 8) out.push(wrap([f,f+2,f,f+1,f,f],[1,3,1,2,1,1],{fret:f,from:0,to:5,finger:1}));
+  f = ((pc - 9) % 12 + 12) % 12; if(f === 0) f = 12;
+  if(f >= 1 && f <= 8) out.push(wrap([-1,f,f+2,f,f+2,f],[0,1,2,1,3,1],{fret:f,from:1,to:5,finger:1}));
+  return out;
+}
+function genM7(pc){
+  const out = [];
+  let f = ((pc - 9) % 12 + 12) % 12; if(f === 0) f = 12;
+  if(f >= 1 && f <= 8) out.push(wrap([-1,f,f+2,f,f+1,f],[0,1,3,1,2,1],{fret:f,from:1,to:5,finger:1}));
+  f = ((pc - 4) % 12 + 12) % 12; if(f === 0) f = 12;
+  if(f >= 1 && f <= 8) out.push(wrap([f,f+2,f+2,f,f+3,f],[1,2,3,1,4,1],{fret:f,from:0,to:5,finger:1}));
+  f = ((pc - 2) % 12 + 12) % 12; if(f === 0) f = 12;
+  if(f >= 1 && f <= 8) out.push({f:[-1,-1,f,f+2,f+1,f+1], g:[0,0,1,3,2,2], barre:{fret:f+1,from:4,to:5,finger:2}, base:f});
+  return out;
+}
+function genMaj7(pc){
+  const out = [];
+  let f = ((pc - 4) % 12 + 12) % 12; if(f === 0) f = 12;
+  if(f >= 1 && f <= 8) out.push(wrap([f,f+2,f+1,f+1,f,f],[1,4,2,3,1,1],{fret:f,from:0,to:5,finger:1}));
+  f = ((pc - 9) % 12 + 12) % 12; if(f === 0) f = 12;
+  if(f >= 1 && f <= 8) out.push(wrap([-1,f,f+2,f+1,f+2,f],[0,1,3,2,4,1],{fret:f,from:1,to:5,finger:1}));
+  f = ((pc - 2) % 12 + 12) % 12; if(f === 0) f = 12;
+  if(f >= 1 && f <= 8) out.push({f:[-1,-1,f,f+2,f+2,f+2], g:[0,0,1,2,3,4], barre:null, base:f});
+  return out;
+}
+function genSus4(pc){
+  const out = [];
+  let f = ((pc - 4) % 12 + 12) % 12; if(f === 0) f = 12;
+  if(f >= 1 && f <= 8) out.push(wrap([f,f+2,f+2,f+2,f,f],[1,2,3,4,1,1],{fret:f,from:0,to:5,finger:1}));
+  f = ((pc - 9) % 12 + 12) % 12; if(f === 0) f = 12;
+  if(f >= 1 && f <= 8) out.push(wrap([-1,f,f+2,f+2,f+3,f],[0,1,2,3,4,1],{fret:f,from:1,to:5,finger:1}));
+  return out;
+}
+const QUAL_GENS = {maj:genMajor, min:genMinor, '7':gen7, m7:genM7, maj7:genMaj7, sus4:genSus4};
+function getShape(pc, q){
+  const key = pc + ':' + q;
+  if(SHAPES[key]) return SHAPES[key];
+  const gens = QUAL_GENS[q] || QUAL_GENS.maj;
+  const cands = gens(pc).slice().sort((a,b)=> a.base - b.base);
+  const c = cands[0] || {f:[0,2,2,1,0,0], g:[0,2,3,1,0,0], barre:null, base:1};
+  SHAPES[key] = {f:c.f, g:c.g, barre:c.barre || null, base:c.base};
+  return SHAPES[key];
+}
+
+/* =========================================================
+   2. 코드 파싱 · 진행
+   ========================================================= */
+function parseChordToken(tok){
+  const m = /^([A-Ga-g])([#b]?)(.*)$/.exec(tok);
+  if(!m) return null;
+  const root = m[1].toUpperCase() + m[2];
+  const q = m[3];
+  let quality;
+  if(q === '') quality = 'maj';
+  else if(q === 'm' || q === 'min' || q === 'minor') quality = 'min';
+  else if(q === '7' || q === 'dom7') quality = '7';
+  else if(q === 'm7' || q === 'min7') quality = 'm7';
+  else if(q === 'maj7' || q === 'M7' || q === 'Δ7') quality = 'maj7';
+  else if(q === 'sus4' || q === 'sus') quality = 'sus4';
+  else return null;
+  const pc = NOTE_PC[root];
+  if(pc === undefined) return null;
+  return {pc, quality, name: root + SUFFIX[quality]};
+}
+function parseProgression(text){
+  const raw = String(text || '').trim();
+  if(!raw) return {ok:false, error:t('parseEmpty')};
+  const tokens = raw.split(/[\s|,\-]+/).filter(Boolean);
+  if(!tokens.length) return {ok:false, error:t('parseEmpty')};
+  if(tokens.length > 64) return {ok:false, error:t('parseTooMany')};
+  const chords = [];
+  for(const t of tokens){
+    const c = parseChordToken(t);
+    if(!c) return {ok:false, error:t('parseUnsupported', {tok: t})};
+    chords.push(c);
+  }
+  return {ok:true, chords};
+}
+function chordStep(ch, capo){
+  const shapePc = ((ch.pc - capo) % 12 + 12) % 12;
+  const shapeName = capo === 0 ? ch.name : (NAMES[shapePc] + SUFFIX[ch.quality]);
+  return {shape: getShape(shapePc, ch.quality), shapeName, soundName: ch.name, soundPc: ch.pc, shapePc};
+}
+function chordNameOf(pc, q){ return NAMES[pc] + SUFFIX[q]; }
+function makeChord(pc, q){ return {pc, quality: q, name: chordNameOf(pc, q)}; }
+function chordKeyOf(c){ return c.pc + ':' + c.quality; }
+function chordFromKey(key){
+  const m = /^(\d+):([a-z0-9]+)$/.exec(key || '');
+  if(!m) return null;
+  const pc = parseInt(m[1], 10), q = m[2];
+  if(pc < 0 || pc > 11 || !Object.prototype.hasOwnProperty.call(SUFFIX, q)) return null;
+  return makeChord(pc, q);
+}
+
+/* =========================================================
+   3. 상태
+   ========================================================= */
+const state = {
+  mainTab: 'practice',
+  subTab: 'chords',
+  makeMode: 'audio',
+  selRoot: 0,
+  selType: 'maj',
+  myChords: [],
+  modalSel: new Set(),
+  modalOpenKeys: [],
+  modalLastKey: '',
+  editMeasure: null,
+  measureSelKey: '',
+  activeSavedId: null,
+  auditions: 0,
+  version: 'beginner',
+  capo: 0,
+  bpm: 90,
+  speed: 1,
+  metronome: true,
+  progression: [],
+  presetId: null,
+  playing: false,
+  curBeat: 0,
+  totalBeats: 0,
+  audioBuffer: null,
+  audioOffsetSec: 0,
+  audioName: '',
+  tab: {notes:[], strums:[], measures:[], totalBeats:0, pxPerBeat:46, x0:14, strTop:48, gapY:13},
+  ptr: {ev:0, beat:0},
+  hl: {idx:0, sIdx:0, active:[]}
+};
+const ui = {lastMeasure:-1, lastCount:-1, lastIm:false, lastFsMeasure:-1};
+
+/* =========================================================
+   4. DOM
+   ========================================================= */
+const el = id => document.getElementById(id);
+const headBpm = el('headBpm'), headBar = el('headBar');
+const curChordName = el('curChordName'), curSoundTag = el('curSoundTag'), curCapoTag = el('curCapoTag'),
+      curDiagram = el('curDiagram'), curFoot = el('curFoot');
+const nextCard = el('nextCard'), nextChordName = el('nextChordName'), nextSoundTag = el('nextSoundTag'),
+      nextDiagram = el('nextDiagram'), countdownEl = el('countdown'), countFill = el('countFill');
+const versionTabs = el('versionTabs'), tabView = el('tabView'), strip = el('tabStrip');
+const playBtn = el('playBtn'), restartBtn = el('restartBtn'), metroBtn = el('metroBtn');
+const speedSeg = el('speedSeg'), bpmMinus = el('bpmMinus'), bpmPlus = el('bpmPlus'), bpmVal = el('bpmVal'), bpmLock = el('bpmLock');
+const capoSelect = el('capoSelect');
+const fileInput = el('fileInput'), audioMsg = el('audioMsg');
+const micBtn = el('micBtn'), micPanel = el('micPanel'), micMeter = el('micMeter'), micMeterFill = el('micMeterFill'),
+      micStat = el('micStat'), micMsg = el('micMsg'), tabHint = el('tabHint');
+const mainTabs = el('mainTabs'), practiceTop = el('practiceTop'), makeTop = el('makeTop');
+const makeModeTabs = el('makeModeTabs'), makeModeAudio = el('makeModeAudio'), makeModeMic = el('makeModeMic');
+const subTabs = el('subTabs'), paneChords = el('paneChords'), paneBasics = el('paneBasics');
+const myChordChips = el('myChordChips'), myChordsMsg = el('myChordsMsg'), openCodeBtn = el('openCodeModal'), auditionBtn = el('auditionBtn');
+const progText = el('progText'), progChips = el('progChips'), progUndoBtn = el('progUndoBtn'), progClearBtn = el('progClearBtn');
+const basicChips = el('basicChips'), basicInfo = el('basicInfo'), practiceSavedList = el('practiceSavedList');
+const measureChips = el('measureChips'), measureCount = el('measureCount'), measureEmpty = el('measureEmpty'),
+      measureMsg = el('measureMsg'), makePlayerTag = el('makePlayerTag');
+const measureModal = el('measureModal'), measureChordTable = el('measureChordTable'), measureModalSub = el('measureModalSub'),
+      measureModalNow = el('measureModalNow'), measureModalClose = el('measureModalClose'),
+      measureModalCancel = el('measureModalCancel'), measureModalMsg = el('measureModalMsg');
+const scoreTitle = el('scoreTitle'), saveScoreBtn = el('saveScoreBtn'), saveMsg = el('saveMsg'), makeSavedList = el('makeSavedList');
+const fsModal = el('fullSheetModal'), fsTitle = el('fullSheetTitle'), fsSub = el('fullSheetSub'),
+      fsPlayBtn = el('fullSheetPlay'), fsCloseBtn = el('fullSheetClose'), fsBody = el('fullSheetBody'),
+      fsGrid = el('fullSheetGrid'), fsEmpty = el('fullSheetEmpty'), openFullSheetBtn = el('openFullSheet');
+const codeModal = el('codeModal'), chordTable = el('chordTable'), modalCount = el('modalCount'), modalOrder = el('modalOrder'),
+      modalAuditionBtn = el('modalAuditionBtn'), codeModalClose = el('codeModalClose'),
+      codeModalCancel = el('codeModalCancel'), codeModalApply = el('codeModalApply'), modalMsg = el('modalMsg');
+const nextCardLbl = nextCard.querySelector('.lbl');
+const countLblEl = nextCard.querySelector('.countLbl'), countUnitEl = nextCard.querySelector('.countUnit');
+
+/* =========================================================
+   4.1 언어 전환 헬퍼 · 동적 문구 재번역
+   ========================================================= */
+function readLang(){
+  try { const v = localStorage.getItem(LANG_KEY); return v === 'en' ? 'en' : 'ko'; } catch(e){ return 'ko'; }
+}
+function applyStaticI18n(){
+  document.documentElement.lang = lang === 'en' ? 'en' : 'ko';
+  document.title = t('appTitle');
+  document.querySelectorAll('[data-i18n]').forEach(n => { n.textContent = t(n.dataset.i18n, parseVars(n.dataset.i18nVars)); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(n => n.setAttribute('aria-label', t(n.dataset.i18nAria)));
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(n => n.setAttribute('placeholder', t(n.dataset.i18nPlaceholder)));
+  document.querySelectorAll('[data-i18n-title]').forEach(n => n.setAttribute('title', t(n.dataset.i18nTitle)));
+}
+function updateLangSegUI(){
+  const seg = el('langSeg');
+  if(!seg) return;
+  seg.querySelectorAll('button[data-lang]').forEach(b => {
+    const on = b.dataset.lang === lang;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+/* 텍스트 메시지를 key+vars 로 기억해 두었다가 언어가 바뀌면 다시 번역한다 */
+function say(node, key, vars, cls){
+  if(!node) return;
+  if(cls != null) node.className = cls;
+  if(key == null){
+    node.textContent = '';
+    delete node.dataset.txtKey; delete node.dataset.txtVars;
+    return;
+  }
+  node.textContent = t(key, vars);
+  node.dataset.txtKey = key;
+  if(vars) node.dataset.txtVars = JSON.stringify(vars); else delete node.dataset.txtVars;
+}
+function refreshSay(){
+  document.querySelectorAll('[data-txt-key]').forEach(n => {
+    n.textContent = t(n.dataset.txtKey, parseVars(n.dataset.txtVars));
+  });
+}
+function updateMeasureModalUI(){
+  measureChordTable.querySelectorAll('.ctcell').forEach(b => {
+    const on = b.dataset.key === state.measureSelKey;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-label', on ? t('measureModalCellOn', {name: b.dataset.name}) : t('measureModalCellOff', {name: b.dataset.name}));
+  });
+}
+function refreshChordTableCells(){
+  chordTable.querySelectorAll('.ctcell').forEach(b => {
+    const on = state.modalSel.has(b.dataset.key);
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-label', on ? t('modalCellAriaOn', {name: b.dataset.name}) : t('modalCellAriaOff', {name: b.dataset.name}));
+  });
+}
+function refreshDynamicText(){
+  buildChordTable();
+  buildMeasureChordTable();
+  if(!codeModal.hidden) updateModalUI(); else refreshChordTableCells();
+  updateMeasureModalUI();
+  buildBasics();
+  renderMyChords();
+  renderSavedScores();
+  renderMeasureChips();
+  updateBasicInfo();
+  updateVersionUI();
+  updateBpmUI();
+  updateSpeedUI();
+  setPlayIcon();
+  setListenChrome(listen.active);
+  rebuildTab();
+  if(!fsModal.hidden || (fsGrid && fsGrid.children.length)) renderFullSheet();
+  refreshSay();
+  if(listen.active) updateListenStatus();
+}
+function setLanguage(next, opts){
+  const l = next === 'en' ? 'en' : 'ko';
+  lang = l;
+  if(!(opts && opts.init)){
+    try { localStorage.setItem(LANG_KEY, l); } catch(e){}
+  }
+  applyStaticI18n();
+  updateLangSegUI();
+  if(!(opts && opts.init)) refreshDynamicText();
+}
+
+/* =========================================================
+   4.5 내 코드 · 코드 보기 모달 · 기초 고르기 · 악보 만들기 · 저장
+   ========================================================= */
+function loadMyChords(){
+  let names = DEFAULT_MY_CHORD_KEYS.slice();
+  try {
+    const raw = localStorage.getItem(MY_CHORDS_KEY);
+    if(raw){
+      const arr = JSON.parse(raw);
+      if(Array.isArray(arr) && arr.length) names = arr;
+    }
+  } catch(e){}
+  const out = [], seen = new Set();
+  names.forEach(n => {
+    const c = parseChordToken(String(n));
+    if(c && Object.prototype.hasOwnProperty.call(SUFFIX, c.quality)){
+      const k = c.pc + ':' + c.quality;
+      if(!seen.has(k)){ seen.add(k); out.push(makeChord(c.pc, c.quality)); }
+    }
+  });
+  if(out.length){ state.myChords = out; return; }
+  state.myChords = DEFAULT_MY_CHORD_KEYS.map(n => {
+    const c = parseChordToken(n);
+    return makeChord(c.pc, c.quality);
+  });
+}
+function progressionArrowText(prog){
+  return prog.map(c => c.name).join(' → ');
+}
+function renderMyChords(){
+  if(!myChordChips) return;
+  myChordChips.innerHTML = '';
+  const counts = new Map();
+  state.progression.forEach(c => { const k = chordKeyOf(c); counts.set(k, (counts.get(k) || 0) + 1); });
+  state.myChords.forEach(c => {
+    const k = chordKeyOf(c);
+    const n = counts.get(k) || 0;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'mychip' + (n > 0 ? ' on' : '');
+    b.dataset.key = k; b.dataset.name = c.name;
+    b.textContent = c.name;
+    if(n > 1){
+      const sup = document.createElement('span');
+      sup.className = 'mcount'; sup.setAttribute('aria-hidden', 'true'); sup.textContent = '×' + n;
+      b.appendChild(sup);
+    }
+    b.setAttribute('aria-pressed', n > 0 ? 'true' : 'false');
+    b.setAttribute('aria-label', n > 0 ? t('myChordAriaOn', {name: c.name, n: n}) : t('myChordAriaOff', {name: c.name}));
+    b.addEventListener('click', () => addChordByKey(k, true));
+    myChordChips.appendChild(b);
+  });
+  renderProgStrip();
+}
+function renderProgStrip(){
+  if(!progChips || !progText) return;
+  const prog = state.progression;
+  progChips.innerHTML = '';
+  if(!prog.length){
+    progText.textContent = t('progEmptyText');
+    progText.title = '';
+    const hint = document.createElement('span');
+    hint.className = 'progempty';
+    hint.textContent = t('progEmptyHint');
+    progChips.appendChild(hint);
+  } else {
+    progText.textContent = progressionArrowText(prog);
+    progText.title = t('progTitle', {prog: progressionArrowText(prog), n: prog.length});
+    prog.forEach((c, m) => {
+      if(m > 0){
+        const ar = document.createElement('span');
+        ar.className = 'parrow'; ar.setAttribute('aria-hidden', 'true'); ar.textContent = '→';
+        progChips.appendChild(ar);
+      }
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'pchip'; b.dataset.m = String(m); b.dataset.name = c.name;
+      b.setAttribute('aria-label', t('pchipAria', {m: m + 1, name: c.name}));
+      const no = document.createElement('span'); no.className = 'pno'; no.textContent = String(m + 1);
+      const nm = document.createElement('span'); nm.className = 'pname'; nm.textContent = c.name;
+      const x = document.createElement('span'); x.className = 'px'; x.setAttribute('aria-hidden', 'true'); x.textContent = '✕';
+      b.appendChild(no); b.appendChild(nm); b.appendChild(x);
+      b.addEventListener('click', () => removeProgressionAt(m));
+      progChips.appendChild(b);
+    });
+  }
+  if(progUndoBtn) progUndoBtn.disabled = !prog.length;
+  if(progClearBtn) progClearBtn.disabled = !prog.length;
+  markProgChipCur();
+}
+function markProgChipCur(m){
+  if(!progChips) return;
+  const prog = state.progression;
+  let cur = -1;
+  if(prog.length){
+    cur = (m != null && m >= 0) ? m : Math.max(0, Math.min(prog.length - 1, Math.floor(state.curBeat / 4 + 1e-9)));
+  }
+  progChips.querySelectorAll('.pchip').forEach(b => b.classList.toggle('cur', Number(b.dataset.m) === cur));
+}
+/* 기본 코드 칩을 누르면 현재 진행 뒤에 이어서 연결한다(같은 코드도 반복 추가 가능) */
+function addChordByKey(key, audition){
+  const c = chordFromKey(key); if(!c) return;
+  if(state.progression.length >= 64){
+    say(myChordsMsg, 'maxProgErr', null, 'msg err');
+    return;
+  }
+  pauseIfPlaying();
+  if(listen.active) stopListening(false);
+  clearAudioState();
+  state.selRoot = c.pc; state.selType = c.quality;
+  const next = state.progression.concat([{pc: c.pc, quality: c.quality, name: c.name}]);
+  applyProgression(next, {presetId:null, savedId:null});
+  say(myChordsMsg, 'addedMsg', {name: c.name, prog: progressionArrowText(next), n: next.length}, 'msg');
+  if(audition) auditionChord(c);
+}
+/* 진행 마디 칩을 누르면 그 마디를 뺀다 */
+function removeProgressionAt(m){
+  const prog = state.progression;
+  if(m < 0 || m >= prog.length) return;
+  pauseIfPlaying();
+  if(listen.active) stopListening(false);
+  clearAudioState();
+  const removed = prog[m];
+  const next = prog.filter((_, i) => i !== m);
+  applyProgression(next, {presetId:null, savedId:null});
+  myChordsMsg.className = 'msg';
+  if(next.length){
+    say(myChordsMsg, 'removedMsg', {m: m + 1, name: removed.name, prog: progressionArrowText(next), n: next.length}, 'msg');
+  } else {
+    say(myChordsMsg, 'clearedMsg', null, 'msg');
+  }
+}
+function clearProgression(){
+  if(!state.progression.length) return;
+  pauseIfPlaying();
+  if(listen.active) stopListening(false);
+  clearAudioState();
+  applyProgression([], {presetId:null, savedId:null});
+  say(myChordsMsg, 'clearedMsg', null, 'msg');
+}
+function auditionChord(chord){
+  const c = chord || makeChord(state.selRoot, state.selType);
+  if(!c) return;
+  const ctx = ensureCtx();
+  if(!ctx) return;
+  try { if(ctx.state === 'suspended'){ const pr = ctx.resume(); if(pr && pr.catch) pr.catch(function(){}); } } catch(e){}
+  const capo = viewCapo();
+  const shp = chordStep(c, capo).shape;
+  const openMidi = [40,45,50,55,59,64];
+  let k = 0;
+  const now = (ctx.currentTime || 0) + 0.02;
+  for(let i = 0; i < 6; i++){
+    const fret = shp.f[i];
+    if(fret < 0) continue;
+    playPluck(openMidi[i] + fret + capo, now + k * 0.016, 0.2);
+    k++;
+  }
+  state.auditions++;
+}
+
+/* ----- 전체 코드 표 모달 (근음 12 × 코드 종류 6) ----- */
+function buildChordGrid(container, onPick){
+  container.innerHTML = '';
+  const head = document.createElement('div'); head.className = 'ctrow';
+  const h0 = document.createElement('span'); h0.className = 'ctheadcell'; h0.textContent = t('rootHeader'); head.appendChild(h0);
+  QUALITIES.forEach(q => {
+    const h = document.createElement('span'); h.className = 'ctheadcell'; h.textContent = qualityLabel(q); head.appendChild(h);
+  });
+  container.appendChild(head);
+  for(let pc = 0; pc < 12; pc++){
+    const row = document.createElement('div'); row.className = 'ctrow'; row.dataset.pc = String(pc);
+    const rl = document.createElement('span'); rl.className = 'ctroot';
+    const main = document.createElement('span'); main.textContent = NAMES[pc]; rl.appendChild(main);
+    if(ROOT_ALT[pc]){ const sm = document.createElement('small'); sm.textContent = ROOT_ALT[pc]; rl.appendChild(sm); }
+    row.appendChild(rl);
+    QUALITIES.forEach(q => {
+      const ch = makeChord(pc, q), k = chordKeyOf(ch);
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'ctcell'; b.dataset.key = k; b.dataset.name = ch.name;
+      b.textContent = ch.name; b.setAttribute('aria-pressed', 'false');
+      b.setAttribute('aria-label', t('chordAriaSelect', {name: ch.name}));
+      b.addEventListener('click', () => onPick(k));
+      row.appendChild(b);
+    });
+    container.appendChild(row);
+  }
+}
+function buildChordTable(){ buildChordGrid(chordTable, toggleModalChord); }
+function buildMeasureChordTable(){ buildChordGrid(measureChordTable, pickMeasureChord); }
+function openChordModal(){
+  state.modalSel = new Set(state.progression.map(chordKeyOf));
+  state.modalOpenKeys = Array.from(state.modalSel);
+  const lastKey = state.progression.length ? chordKeyOf(state.progression[state.progression.length - 1]) : '';
+  state.modalLastKey = lastKey;
+  modalMsg.textContent = ''; modalMsg.className = 'msg modalerr';
+  say(modalMsg, null, null, 'msg modalerr');
+  updateModalUI();
+  codeModal.hidden = false;
+  document.body.classList.add('modal-open');
+  try { codeModalClose.focus({preventScroll:true}); } catch(e){}
+}
+function closeChordModal(){
+  if(codeModal.hidden) return;
+  codeModal.hidden = true;
+  document.body.classList.remove('modal-open');
+  try { openCodeBtn.focus({preventScroll:true}); } catch(e){}
+}
+function toggleModalChord(key){
+  if(!key) return;
+  if(state.modalSel.has(key)) state.modalSel.delete(key); else state.modalSel.add(key);
+  state.modalLastKey = key;
+  updateModalUI();
+  const c = chordFromKey(key);
+  if(c) auditionChord(c);
+}
+function updateModalUI(){
+  chordTable.querySelectorAll('.ctcell').forEach(b => {
+    const on = state.modalSel.has(b.dataset.key);
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-label', on ? t('modalCellAriaOn', {name: b.dataset.name}) : t('modalCellAriaOff', {name: b.dataset.name}));
+  });
+  const keys = Array.from(state.modalSel);
+  modalCount.textContent = t('modalCount', {n: keys.length});
+  const names = keys.map(k => { const c = chordFromKey(k); return c ? c.name : k; });
+  if(modalOrder){
+    modalOrder.textContent = names.length ? t('modalOrder', {list: names.join(' → ')}) : t('modalOrderEmpty');
+    modalOrder.title = names.join(' → ');
+  }
+  const last = state.modalLastKey ? chordFromKey(state.modalLastKey) : null;
+  if(last){
+    modalAuditionBtn.disabled = false;
+    modalAuditionBtn.textContent = t('modalAudition', {name: last.name});
+  } else {
+    modalAuditionBtn.disabled = true;
+    modalAuditionBtn.textContent = t('modalAuditionIdle');
+  }
+}
+function applyModalSelection(){
+  if(!state.modalSel.size){
+    say(modalMsg, 'modalErrEmpty', null, 'msg modalerr err');
+    return;
+  }
+  const keys = Array.from(state.modalSel);
+  const same = keys.length === state.modalOpenKeys.length && keys.every((k, i) => k === state.modalOpenKeys[i]);
+  if(same){
+    closeChordModal();
+    say(myChordsMsg, 'modalSame', null, 'msg');
+    return;
+  }
+  const chords = keys.map(chordFromKey).filter(Boolean);
+  if(!chords.length){
+    say(modalMsg, 'modalErrEmpty', null, 'msg modalerr err');
+    return;
+  }
+  pauseIfPlaying();
+  if(listen.active) stopListening(false);
+  clearAudioState();
+  const last = chords[chords.length - 1];
+  state.selRoot = last.pc; state.selType = last.quality;
+  applyProgression(chords, {presetId:null, savedId:null});
+  say(myChordsMsg, 'modalApplied', {prog: progressionArrowText(chords), n: chords.length}, 'msg ok');
+  closeChordModal();
+}
+
+/* ----- 마디 코드 수정 모달 (악보 만들기의 마디 칩을 눌러 그 마디 코드만 교체) ----- */
+function renderMeasureChips(){
+  if(!measureChips) return;
+  const prog = state.progression;
+  measureChips.innerHTML = '';
+  if(!prog.length){
+    measureChips.hidden = true;
+    if(measureEmpty) measureEmpty.hidden = false;
+    measureCount.textContent = t('measureCountEmpty');
+    return;
+  }
+  measureChips.hidden = false;
+  if(measureEmpty) measureEmpty.hidden = true;
+  measureCount.textContent = t('measureCount', {n: prog.length});
+  prog.forEach((c, m) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'mchip'; b.dataset.m = String(m);
+    const no = document.createElement('span'); no.className = 'mno'; no.textContent = String(m + 1);
+    const nm = document.createElement('span'); nm.className = 'mname'; nm.textContent = c.name;
+    b.appendChild(no); b.appendChild(nm);
+    b.setAttribute('aria-label', t('measureChipAria', {m: m + 1, name: c.name}));
+    b.addEventListener('click', () => openMeasureModal(m));
+    measureChips.appendChild(b);
+  });
+  markMeasureChipCur();
+}
+function markMeasureChipCur(){
+  if(!measureChips) return;
+  const n = state.progression.length;
+  const cur = n ? Math.max(0, Math.min(n - 1, Math.floor(state.curBeat / 4 + 1e-9))) : -1;
+  measureChips.querySelectorAll('.mchip').forEach(el => {
+    el.classList.toggle('cur', Number(el.dataset.m) === cur);
+  });
+}
+function openMeasureModal(m){
+  if(m < 0 || m >= state.progression.length) return;
+  if(listen.active) stopListening(true);
+  if(m < 0 || m >= state.progression.length) return;
+  pauseIfPlaying();
+  state.editMeasure = m;
+  const ch = state.progression[m];
+  state.measureSelKey = chordKeyOf(ch);
+  say(measureModalSub, 'measureModalSub', {m: m + 1, name: ch.name});
+  say(measureModalNow, 'measureModalNow', {m: m + 1, name: ch.name});
+  say(measureModalMsg, null, null, 'msg modalerr');
+  updateMeasureModalUI();
+  measureModal.hidden = false;
+  document.body.classList.add('modal-open');
+  try { measureModalClose.focus({preventScroll:true}); } catch(e){}
+}
+function closeMeasureModal(){
+  if(measureModal.hidden) return;
+  measureModal.hidden = true;
+  if(codeModal.hidden) document.body.classList.remove('modal-open');
+  state.editMeasure = null;
+  try {
+    const back = measureChips.querySelector('.mchip.cur') || measureChips.querySelector('.mchip');
+    if(back) back.focus({preventScroll:true});
+  } catch(e){}
+}
+function pickMeasureChord(key){
+  const m = state.editMeasure;
+  const c = chordFromKey(key);
+  if(m == null || !c || m < 0 || m >= state.progression.length){ closeMeasureModal(); return; }
+  auditionChord(c);
+  const prev = state.progression[m];
+  if(chordKeyOf(prev) === key){
+    closeMeasureModal();
+    say(measureMsg, 'measureKept', {m: m + 1, name: c.name}, 'msg');
+    return;
+  }
+  closeMeasureModal();
+  applyMeasureChord(m, c);
+}
+function applyMeasureChord(m, c){
+  pauseIfPlaying();
+  const prevName = state.progression[m].name;
+  state.progression = state.progression.map((x, i) => i === m ? {pc: c.pc, quality: c.quality, name: c.name} : {pc: x.pc, quality: x.quality, name: x.name});
+  state.presetId = null;
+  state.curBeat = m * 4;
+  rebuildTab();
+  updatePresetUI();
+  renderMeasureChips();
+  updateBasicInfo();
+  renderSavedScores();
+  say(measureMsg, playbackSource() === 'audio' ? 'measureChangedWithAudio' : 'measureChanged', {m: m + 1, prev: prevName, name: c.name}, 'msg ok');
+}
+
+/* ----- 전체 악보 보기 (풀스크린 시트) ----- */
+const FS_STR_LABELS = ['e','B','G','D','A','E'];
+function scoreDisplayTitle(){
+  if(state.activeSavedId){
+    const it = listSavedScores().find(x => x.id === state.activeSavedId);
+    if(it && it.title) return it.title;
+  }
+  if(state.presetId){
+    const p = BASICS.find(x => x.id === state.presetId);
+    if(p) return t(p.labelKey);
+  }
+  const typed = (scoreTitle && scoreTitle.value ? scoreTitle.value : '').trim();
+  if(typed) return typed;
+  return state.mainTab === 'make' ? t('titleMadeScore') : t('titleSelectedProg');
+}
+function updateFullSheetSub(){
+  if(!fsSub) return;
+  const n = state.progression.length;
+  let sub = t('fsSub', {n: n, source: playbackSource() === 'audio' ? t('srcAudioSync') : t('srcScore')});
+  const capo = viewCapo();
+  if(capo > 0) sub += t('fsSubCapo', {n: capo});
+  if(fsTitle) fsTitle.textContent = scoreDisplayTitle();
+  fsSub.textContent = sub;
+}
+function updateFsPlayBtn(){
+  if(!fsPlayBtn) return;
+  if(state.playing){
+    fsPlayBtn.textContent = t('fsPause');
+    fsPlayBtn.setAttribute('aria-label', t('pauseAria'));
+    fsPlayBtn.dataset.state = 'playing';
+  } else {
+    fsPlayBtn.textContent = t('fsPlay');
+    fsPlayBtn.setAttribute('aria-label', t('playAria'));
+    fsPlayBtn.dataset.state = 'paused';
+  }
+  fsPlayBtn.disabled = !state.progression.length;
+}
+function fsCurMeasure(){
+  const n = state.progression.length;
+  if(!n) return -1;
+  return Math.max(0, Math.min(n - 1, Math.floor(state.curBeat / 4 + 1e-9)));
+}
+function scrollFsToMeasure(m){
+  if(!fsBody) return;
+  const card = fsGrid.querySelector('.fs-measure[data-m="' + m + '"]');
+  if(!card) return;
+  const cr = card.getBoundingClientRect(), br = fsBody.getBoundingClientRect();
+  if(cr.top < br.top + 4 || cr.bottom > br.bottom - 4){
+    const target = fsBody.scrollTop + (cr.top - br.top) - (br.height - cr.height) / 2;
+    try { fsBody.scrollTo({top: Math.max(0, target), behavior: 'smooth'}); } catch(e){ fsBody.scrollTop = Math.max(0, target); }
+  }
+}
+function updateFsHighlight(forceScroll){
+  if(!fsModal || fsModal.hidden) return;
+  const cur = fsCurMeasure();
+  if(ui.lastFsMeasure !== cur || forceScroll){
+    fsGrid.querySelectorAll('.fs-measure').forEach(c => {
+      const on = Number(c.dataset.m) === cur;
+      c.classList.toggle('cur', on);
+      if(on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
+    });
+    ui.lastFsMeasure = cur;
+    if(cur >= 0) scrollFsToMeasure(cur);
+  }
+}
+function buildFullSheetGrid(){
+  if(!fsGrid) return;
+  const tab = state.tab;
+  fsGrid.innerHTML = '';
+  const n = state.progression.length;
+  if(fsEmpty) fsEmpty.hidden = n > 0;
+  if(!n) return;
+  const frag = document.createDocumentFragment();
+  (tab.measures || []).forEach((md, m) => {
+    const card = document.createElement('div');
+    card.className = 'fs-measure';
+    card.dataset.m = String(m);
+    card.setAttribute('role', 'button');
+    card.tabIndex = 0;
+    card.setAttribute('aria-label', t('fsMeasureAria', {m: m + 1, chord: md.chordLabel}));
+    const head = document.createElement('div'); head.className = 'fs-mhead';
+    const no = document.createElement('span'); no.className = 'fs-mno'; no.textContent = t('fsMeasureNo', {m: m + 1});
+    const nm = document.createElement('span'); nm.className = 'fs-mchord'; nm.textContent = md.chordLabel;
+    head.appendChild(no); head.appendChild(nm);
+    card.appendChild(head);
+    const tabEl = document.createElement('div');
+    tabEl.className = 'fs-tab';
+    tabEl.setAttribute('role', 'img');
+    tabEl.setAttribute('aria-label', t('fsTabAria', {m: m + 1, chord: md.chordLabel}));
+    FS_STR_LABELS.forEach((lb, si) => {
+      const l = document.createElement('span'); l.className = 'fs-lbl'; l.style.gridRow = String(si + 2); l.textContent = lb; tabEl.appendChild(l);
+      const line = document.createElement('span'); line.className = 'fs-str'; line.style.gridRow = String(si + 2); tabEl.appendChild(line);
+    });
+    const barl = document.createElement('span'); barl.className = 'fs-barl'; tabEl.appendChild(barl);
+    [3, 5, 7].forEach(col => {
+      const b = document.createElement('span'); b.className = 'fs-beat'; b.style.gridColumn = String(col); tabEl.appendChild(b);
+    });
+    const beatCol = delta => Math.max(1, Math.min(8, Math.round(delta * 2) + 1));
+    (md.strums || []).forEach(s => {
+      const el = document.createElement('span');
+      el.className = 'fs-strum';
+      el.style.gridRow = '1';
+      el.style.gridColumn = String(beatCol(s.b - md.b));
+      el.textContent = s.dir === 'D' ? '↓' : '↑';
+      tabEl.appendChild(el);
+    });
+    (md.notes || []).forEach(nt => {
+      const el = document.createElement('span');
+      el.className = 'fs-note';
+      el.style.gridRow = String(nt.si + 2);
+      el.style.gridColumn = String(beatCol(nt.b - md.b));
+      el.dataset.si = String(nt.si);
+      el.textContent = String(nt.fret);
+      tabEl.appendChild(el);
+    });
+    card.appendChild(tabEl);
+    card.addEventListener('click', () => fsSeekTo(m));
+    card.addEventListener('keydown', e => {
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fsSeekTo(m); }
+    });
+    frag.appendChild(card);
+  });
+  fsGrid.appendChild(frag);
+}
+function renderFullSheet(){
+  if(!fsModal) return;
+  updateFullSheetSub();
+  buildFullSheetGrid();
+  updateFsPlayBtn();
+  ui.lastFsMeasure = -1;
+  updateFsHighlight(true);
+}
+function fsSeekTo(m){
+  if(m < 0 || m >= state.progression.length) return;
+  seekUser(m * 4);
+  updateFsHighlight();
+}
+function openFullSheet(){
+  if(!fsModal || !fsModal.hidden) return;
+  if(listen.active) stopListening(true);
+  fsModal.hidden = false;
+  document.body.classList.add('modal-open');
+  ui.lastFsMeasure = -1;
+  renderFullSheet();
+  try { fsCloseBtn.focus({preventScroll:true}); } catch(e){}
+}
+function closeFullSheet(){
+  if(!fsModal || fsModal.hidden) return;
+  fsModal.hidden = true;
+  if(codeModal.hidden && measureModal.hidden) document.body.classList.remove('modal-open');
+  ui.lastFsMeasure = -1;
+  try { if(openFullSheetBtn) openFullSheetBtn.focus({preventScroll:true}); } catch(e){}
+}
+
+/* ----- 기초 고르기 ----- */
+function buildBasics(){
+  basicChips.innerHTML = '';
+  BASICS.forEach(p => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'basic' + (p.id === state.presetId ? ' on' : '');
+    b.dataset.p = p.id;
+    const nm = document.createElement('span'); nm.className = 'bname'; nm.textContent = t(p.labelKey);
+    const mt = document.createElement('span'); mt.className = 'bmeta'; mt.textContent = styleShort(p.version) + ' · ' + p.bpm + ' BPM';
+    b.appendChild(nm); b.appendChild(mt);
+    b.addEventListener('click', () => applyBasic(p));
+    basicChips.appendChild(b);
+  });
+}
+function applyBasic(p){
+  const r = parseProgression(p.chords);
+  if(!r.ok) return;
+  pauseIfPlaying();
+  if(listen.active) stopListening(false);
+  clearAudioState();
+  state.version = p.version;
+  state.capo = 0; capoSelect.value = '0';
+  state.bpm = p.bpm;
+  applyProgression(r.chords, {presetId: p.id});
+  updateVersionUI();
+  updatePresetUI();
+}
+function updatePresetUI(){
+  if(!basicChips) return;
+  basicChips.querySelectorAll('.basic').forEach(b => b.classList.toggle('on', b.dataset.p === state.presetId));
+}
+function updateBasicInfo(){
+  if(!basicInfo) return;
+  if(state.presetId){
+    const p = BASICS.find(x => x.id === state.presetId);
+    basicInfo.textContent = p ? (t(p.labelKey) + ' · ' + p.chords) : '';
+  } else if(state.activeSavedId){
+    const it = listSavedScores().find(x => x.id === state.activeSavedId);
+    basicInfo.textContent = t('basicSaved', {title: it ? it.title : ''});
+  } else if(state.progression.length === 1){
+    basicInfo.textContent = t('basicOne', {name: state.progression[0].name});
+  } else if(state.progression.length){
+    basicInfo.textContent = state.progression.map(c => c.name).join(' ');
+  } else {
+    basicInfo.textContent = t('basicEmpty');
+  }
+}
+
+/* ----- 저장한 내 악보 (localStorage 개별 키) ----- */
+function listSavedScores(){
+  const out = [];
+  try {
+    for(let i = 0; i < localStorage.length; i++){
+      const k = localStorage.key(i);
+      if(!k || k.indexOf(SCORE_PREFIX) !== 0) continue;
+      try {
+        const it = JSON.parse(localStorage.getItem(k));
+        if(it && it.id && Array.isArray(it.chords) && it.chords.length) out.push(it);
+      } catch(e){}
+    }
+  } catch(e){}
+  out.sort((a,b) => String(b.savedAt || '').localeCompare(String(a.savedAt || '')));
+  return out;
+}
+function saveMyScore(){
+  const names = state.progression.map(c => c.name);
+  if(!names.length){ say(saveMsg, 'saveEmptyErr', null, 'msg err'); return; }
+  let title = (scoreTitle.value || '').trim();
+  if(!title){
+    const cur = BASICS.find(p => p.id === state.presetId);
+    title = cur ? t(cur.labelKey) : t('defaultScoreTitle', {n: listSavedScores().length + 1});
+    scoreTitle.value = title;
+  }
+  const id = state.activeSavedId || ('s' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+  const item = {id, title, chords: names, version: state.version, capo: state.capo, bpm: state.bpm, savedAt: new Date().toISOString()};
+  try {
+    localStorage.setItem(SCORE_PREFIX + id, JSON.stringify(item));
+    state.activeSavedId = id;
+    say(saveMsg, 'savedMsg', null, 'msg ok');
+    renderSavedScores();
+  } catch(e){
+    say(saveMsg, 'saveErr', null, 'msg err');
+  }
+}
+function loadSavedScore(id){
+  const item = listSavedScores().find(x => x.id === id);
+  if(!item) return;
+  const r = parseProgression((item.chords || []).join(' '));
+  if(!r.ok) return;
+  pauseIfPlaying();
+  if(listen.active) stopListening(false);
+  clearAudioState();
+  state.version = VERSION_HINTS[item.version] ? item.version : 'beginner';
+  state.bpm = parseInt(item.bpm, 10) || 90;
+  state.capo = Math.max(0, Math.min(7, parseInt(item.capo, 10) || 0));
+  capoSelect.value = String(state.capo);
+  scoreTitle.value = item.title || '';
+  applyProgression(r.chords, {presetId:null, savedId:item.id});
+  updateVersionUI();
+  renderSavedScores();
+  say(measureMsg, null, null, 'msg');
+  say(saveMsg, 'loadedMsg', {title: item.title || t('scoreTitleFallback'), n: item.chords.length}, 'msg ok');
+}
+function renderSavedScores(){
+  const list = listSavedScores();
+  [practiceSavedList, makeSavedList].forEach(container => {
+    if(!container) return;
+    container.innerHTML = '';
+    if(!list.length){
+      const e = document.createElement('div'); e.className = 'emptyhint';
+      e.textContent = t('savedEmpty');
+      container.appendChild(e);
+      return;
+    }
+    list.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'savedrow' + (item.id === state.activeSavedId ? ' on' : '');
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'savedbtn'; b.dataset.id = item.id;
+      const ttl = document.createElement('span'); ttl.className = 'stitle'; ttl.textContent = item.title || t('scoreTitleFallback');
+      const m = document.createElement('span'); m.className = 'smeta';
+      m.textContent = t('savedMeta', {n: item.chords.length, bpm: item.bpm || '', style: styleShort(item.version)});
+      b.appendChild(ttl); b.appendChild(m);
+      b.addEventListener('click', () => loadSavedScore(item.id));
+      const del = document.createElement('button');
+      del.type = 'button'; del.className = 'saveddel'; del.dataset.id = item.id;
+      del.textContent = t('delBtn'); del.setAttribute('aria-label', t('delAria', {title: item.title || t('scoreTitleFallback')}));
+      del.addEventListener('click', () => {
+        if(del.dataset.confirm !== item.id){
+          container.querySelectorAll('.saveddel.confirm').forEach(x => {
+            x.classList.remove('confirm'); x.textContent = t('delBtn'); delete x.dataset.confirm;
+          });
+          del.dataset.confirm = item.id; del.classList.add('confirm'); del.textContent = t('delBtnConfirm');
+          return;
+        }
+        try { localStorage.removeItem(SCORE_PREFIX + item.id); } catch(e){}
+        if(state.activeSavedId === item.id) state.activeSavedId = null;
+        say(saveMsg, 'deletedMsg', null, 'msg ok');
+        renderSavedScores();
+      });
+      row.appendChild(b); row.appendChild(del);
+      container.appendChild(row);
+    });
+  });
+}
+
+function setMainTab(tab){
+  if(tab !== 'practice' && tab !== 'make') return;
+  if(state.mainTab === tab) return;
+  pauseIfPlaying();
+  if(listen.active) stopListening(true);
+  state.mainTab = tab;
+  document.body.setAttribute('data-main', tab);
+  practiceTop.hidden = tab !== 'practice';
+  makeTop.hidden = tab !== 'make';
+  mainTabs.querySelectorAll('.mtab').forEach(b => {
+    const on = b.dataset.main === tab;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  if(tab === 'make'){
+    say(saveMsg, null, null, 'msg');
+    renderSavedScores(); renderMeasureChips();
+  } else {
+    renderMyChords(); renderSavedScores();
+  }
+  state.curBeat = clampBeat(state.curBeat);
+  updateBpmUI();
+  rebuildTab();
+  try { window.scrollTo(0, 0); } catch(e){}
+}
+function setMakeMode(mode){
+  if(mode !== 'audio' && mode !== 'mic') return;
+  if(state.makeMode === mode) return;
+  // 마이크로 듣는 중에 음원 모드로 바꾸면 지금까지 인식한 마디를 악보에 반영하고 중지
+  if(listen.active) stopListening(true);
+  state.makeMode = mode;
+  renderMakeMode();
+}
+function renderMakeMode(){
+  const audioOn = state.makeMode === 'audio';
+  makeModeAudio.hidden = !audioOn;
+  makeModeMic.hidden = audioOn;
+  makeModeTabs.querySelectorAll('.stab').forEach(b => {
+    const on = b.dataset.mode === state.makeMode;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+}
+function setSubTab(sub){
+  if(sub !== 'chords' && sub !== 'basics') return;
+  if(state.subTab === sub) return;
+  state.subTab = sub;
+  paneChords.hidden = sub !== 'chords';
+  paneBasics.hidden = sub !== 'basics';
+  subTabs.querySelectorAll('.stab').forEach(b => {
+    const on = b.dataset.sub === sub;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  if(sub === 'chords'){ renderMyChords(); }
+  if(sub === 'basics'){ renderSavedScores(); updateBasicInfo(); }
+}
+
+/* =========================================================
+   5. SVG 운지도
+   ========================================================= */
+function fingerColor(f){
+  return ['#dd8731','#3d9d92','#c75b7a','#8b7ad8'][Math.min(3, Math.max(0, (f || 1) - 1))];
+}
+function chordSVG(shape, name, mini){
+  const W = mini ? 108 : 200, H = mini ? 114 : 214;
+  const left = mini ? 14 : 34, right = mini ? 8 : 14;
+  const top = mini ? 20 : 38, fretH = mini ? 15 : 29.5;
+  const gridW = W - left - right, gap = gridW / 5;
+  const base = shape.base || 1;
+  const r = mini ? 6.2 : 12;
+  const x = i => left + i * gap;
+  const yc = row => top + row * fretH + fretH / 2;
+  let g = '';
+  for(let i = 0; i < 6; i++){
+    g += '<line x1="' + x(i).toFixed(1) + '" y1="' + top + '" x2="' + x(i).toFixed(1) + '" y2="' + (top + 5 * fretH) + '" stroke="rgba(244,231,207,' + (mini ? '.5' : '.62') + ')" stroke-width="' + (mini ? ((i === 0 || i === 5) ? 1.5 : 1.1) : ((i === 0 || i === 5) ? 2 : 1.25)) + '"/>';
+  }
+  for(let k = 0; k <= 5; k++){
+    const y = top + k * fretH;
+    g += '<line x1="' + left + '" y1="' + y.toFixed(1) + '" x2="' + (left + gridW) + '" y2="' + y.toFixed(1) + '" stroke="rgba(244,231,207,.42)" stroke-width="1"/>';
+  }
+  if(base === 1){
+    g += '<rect x="' + (left - 1.5) + '" y="' + (top - 3) + '" width="' + (gridW + 3) + '" height="' + (mini ? 3.5 : 4.5) + '" rx="1.5" fill="#f4e7cf"/>';
+  } else {
+    const fs = mini ? 9 : 12.5;
+    g += '<text x="' + (left - 4) + '" y="' + (yc(0) + fs * 0.35).toFixed(1) + '" text-anchor="end" font-family="JetBrains Mono, monospace" font-weight="700" font-size="' + fs + '" fill="#f8d488">' + base + 'fr</text>';
+  }
+  const mY = top - (mini ? 8.5 : 12.5);
+  for(let i = 0; i < 6; i++){
+    const f = shape.f[i], xi = x(i);
+    if(f < 0){
+      const z = mini ? 3.2 : 4.6;
+      g += '<path d="M' + (xi - z).toFixed(1) + ' ' + (mY - z).toFixed(1) + ' L' + (xi + z).toFixed(1) + ' ' + (mY + z).toFixed(1) + ' M' + (xi + z).toFixed(1) + ' ' + (mY - z).toFixed(1) + ' L' + (xi - z).toFixed(1) + ' ' + (mY + z).toFixed(1) + '" stroke="#e5806c" stroke-width="' + (mini ? 1.6 : 2.1) + '" stroke-linecap="round"/>';
+    } else if(f === 0){
+      g += '<circle cx="' + xi.toFixed(1) + '" cy="' + mY.toFixed(1) + '" r="' + (mini ? 3.6 : 5.4) + '" fill="none" stroke="#f8d488" stroke-width="' + (mini ? 1.6 : 2.1) + '"/>';
+    }
+  }
+  const bar = shape.barre;
+  if(bar && bar.fret >= base && bar.fret <= base + 4){
+    const row = bar.fret - base;
+    const bx1 = x(bar.from) - r * 0.9, bx2 = x(bar.to) + r * 0.9, by = yc(row);
+    const bh = r * 1.5;
+    g += '<rect class="barre" x="' + bx1.toFixed(1) + '" y="' + (by - bh / 2).toFixed(1) + '" width="' + (bx2 - bx1).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="' + (bh / 2).toFixed(1) + '" fill="' + fingerColor(bar.finger) + '"/>';
+    if(!mini){
+      g += '<text x="' + x(bar.from).toFixed(1) + '" y="' + (by + 4.5).toFixed(1) + '" text-anchor="middle" font-family="Pretendard, sans-serif" font-weight="800" font-size="13" fill="#fff">' + bar.finger + '</text>';
+    }
+  }
+  for(let i = 0; i < 6; i++){
+    const f = shape.f[i];
+    if(f <= 0) continue;
+    if(bar && f === bar.fret && i >= bar.from && i <= bar.to) continue;
+    const row = f - base;
+    if(row < 0 || row > 4) continue;
+    const xi = x(i), yi = yc(row);
+    const fg = shape.g[i] || 1;
+    g += '<circle class="dot" cx="' + xi.toFixed(1) + '" cy="' + yi.toFixed(1) + '" r="' + r + '" fill="' + fingerColor(fg) + '" stroke="rgba(0,0,0,.25)" stroke-width="1"/>';
+    if(!mini){
+      g += '<text x="' + xi.toFixed(1) + '" y="' + (yi + 4.6).toFixed(1) + '" text-anchor="middle" font-family="Pretendard, sans-serif" font-weight="800" font-size="13.5" fill="#fff">' + fg + '</text>';
+    }
+  }
+  if(!mini){
+    const labels = ['E','A','D','G','B','e'];
+    for(let i = 0; i < 6; i++){
+      g += '<text x="' + x(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="rgba(244,231,207,.55)">' + labels[i] + '</text>';
+    }
+  }
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + t('fingeringAria', {name: name}) + '">' + g + '</svg>';
+}
+
+/* =========================================================
+   6. 타브 데이터 생성 (4개 버전 + 카포)
+   ========================================================= */
+const PPB = 46, X0 = 14, STR_TOP = 48, GAP_Y = 13;
+
+function buildTabData(){
+  const prog = state.progression;
+  const ver = state.mainTab === 'make' ? 'score' : state.version;
+  const capoNow = viewCapo();
+  const notes = [], strums = [], measures = [];
+  prog.forEach((ch, m) => {
+    const step = chordStep(ch, capoNow);
+    const shape = step.shape;
+    const sf = [shape.f[5], shape.f[4], shape.f[3], shape.f[2], shape.f[1], shape.f[0]];
+    const shapePc = step.shapePc;
+    const notePc = si => (OPEN_PC_DISP[si] + sf[si] + 12) % 12;
+    let bassIdx = -1;
+    for(let si = 5; si >= 0; si--){ if(sf[si] > -1 && notePc(si) === shapePc){ bassIdx = si; break; } }
+    if(bassIdx < 0){ for(let si = 5; si >= 0; si--){ if(sf[si] > -1){ bassIdx = si; break; } } }
+    let altIdx = -1;
+    for(let si = 5; si >= 0; si--){ if(si !== bassIdx && sf[si] > -1 && notePc(si) === (shapePc + 7) % 12){ altIdx = si; break; } }
+    if(altIdx < 0) altIdx = bassIdx;
+
+    const baseB = m * 4;
+    const md = {b: baseB, chordLabel: step.shapeName, soundLabel: step.soundName, notes: [], strums: [], el: null};
+    const mk = (off, dur, si, kind, dir, ord) => {
+      if(si < 0 || si > 5) return null;
+      const fret = sf[si];
+      if(fret < 0) return null;
+      const midi = OPEN_MIDI_DISP[si] + fret + capoNow;
+      let vol = 0.2;
+      if(kind === 'bass') vol = 0.3;
+      else if(kind === 'strum') vol = dir === 'U' ? 0.075 : 0.09;
+      else if(kind === 'block') vol = 0.08;
+      const n = {b: baseB + off, dur, si, fret, midi, kind, dir: dir || null, ord: ord || 0, vol, el: null, m};
+      notes.push(n); md.notes.push(n); return n;
+    };
+
+    if(ver === 'beginner'){
+      const evs = [[0,'D',0.95],[1,'D',0.95],[2,'D',0.95],[3,'D',0.5],[3.5,'U',0.45]];
+      for(const [off, dir, dur] of evs){
+        const valid = [];
+        for(let si = 0; si < 6; si++) if(sf[si] > -1) valid.push(si);
+        const order = dir === 'D' ? valid.slice().reverse() : valid.slice();
+        order.forEach((si, k) => mk(off, dur, si, 'strum', dir, k));
+        const s = {b: baseB + off, dir, el: null};
+        strums.push(s); md.strums.push(s);
+      }
+    } else if(ver === 'arpeggio'){
+      const pat = [
+        [0, bassIdx, 1.5, 'bass'], [0.5, 2, 0.85, 'pick'], [1, 1, 0.9, 'pick'], [1.5, 0, 0.9, 'pick'],
+        [2, 2, 0.85, 'pick'], [2.5, 1, 0.9, 'pick'], [3, 0, 0.9, 'pick'], [3.5, 1, 0.9, 'pick']
+      ];
+      for(const [off, si, dur, kind] of pat) mk(off, dur, si, kind, null, 0);
+    } else if(ver === 'fingerstyle'){
+      const pat = [
+        [0, bassIdx, 1.7, 'bass'], [0.5, 1, 0.5, 'pick'], [1, 0, 0.95, 'pinch'], [1, 2, 0.95, 'pinch'],
+        [1.5, 1, 0.5, 'pick'], [2, altIdx, 1.7, 'bass'], [2.5, 0, 0.5, 'pick'],
+        [3, 1, 0.95, 'pinch'], [3, 2, 0.95, 'pinch'], [3.5, 0, 0.5, 'pick']
+      ];
+      for(const [off, si, dur, kind] of pat) mk(off, dur, si, kind, null, 0);
+    } else if(ver === 'bossa'){ // bossa
+      mk(0, 1.4, bassIdx, 'bass', null, 0);
+      mk(2, 1.4, altIdx, 'bass', null, 0);
+      for(const off of [0.5, 1.5, 2.5, 3.5]){
+        const comp = [];
+        for(let si = 3; si >= 0; si--) if(sf[si] > -1) comp.push(si);
+        comp.forEach((si, k) => mk(off, 0.35, si, 'strum', 'D', k));
+        const s = {b: baseB + off, dir: 'D', el: null};
+        strums.push(s); md.strums.push(s);
+      }
+    } else { // score (악보 만들기): 마디마다 4분음표 코드 블록
+      for(const off of [0, 1, 2, 3]){
+        const valid = [];
+        for(let si = 5; si >= 0; si--) if(sf[si] > -1) valid.push(si);
+        valid.forEach((si, k) => mk(off, 0.9, si, 'block', null, k));
+      }
+    }
+    measures.push(md);
+  });
+  notes.sort((a, b) => (a.b - b.b) || (a.ord - b.ord) || (a.si - b.si));
+  strums.sort((a, b) => a.b - b.b);
+  return {notes, strums, measures, totalBeats: prog.length * 4, pxPerBeat: PPB, x0: X0, strTop: STR_TOP, gapY: GAP_Y};
+}
+
+function lowerBound(arr, beat){
+  let lo = 0, hi = arr.length;
+  while(lo < hi){ const mid = (lo + hi) >> 1; if(arr[mid].b < beat) lo = mid + 1; else hi = mid; }
+  return lo;
+}
+
+function renderTabStrip(){
+  const tab = state.tab, MW = tab.pxPerBeat * 4;
+  const frag = document.createDocumentFragment();
+  tab.measures.forEach((md, m) => {
+    const mEl = document.createElement('div');
+    mEl.className = 'measure';
+    mEl.style.left = (m * MW) + 'px';
+    mEl.style.width = MW + 'px';
+    mEl.dataset.m = m;
+    mEl.setAttribute('role', 'button');
+    mEl.tabIndex = 0;
+    mEl.setAttribute('aria-label', t('stripMeasureAria', {m: m + 1, chord: md.chordLabel}));
+    let html = '<div class="mno">' + (m + 1) + '</div><div class="mchord">' + md.chordLabel + '</div>';
+    for(let i = 0; i < 6; i++) html += '<div class="mline" style="top:' + (STR_TOP + i * GAP_Y) + 'px"></div>';
+    html += '<div class="mbar" style="left:0"></div>';
+    for(let bt = 1; bt < 4; bt++) html += '<div class="mbeat" style="left:' + (X0 + bt * PPB) + 'px"></div>';
+    mEl.innerHTML = html;
+    md.strums.forEach(s => {
+      const sEl = document.createElement('span');
+      sEl.className = 'mstrum';
+      sEl.textContent = s.dir === 'D' ? '↓' : '↑';
+      sEl.style.left = (X0 + (s.b - md.b) * PPB) + 'px';
+      sEl.style.top = '32px';
+      mEl.appendChild(sEl); s.el = sEl;
+    });
+    md.notes.forEach(n => {
+      const nEl = document.createElement('span');
+      nEl.className = 'mnote';
+      nEl.textContent = String(n.fret);
+      nEl.style.left = (X0 + (n.b - md.b) * PPB) + 'px';
+      nEl.style.top = (STR_TOP + n.si * GAP_Y) + 'px';
+      mEl.appendChild(nEl); n.el = nEl;
+    });
+    mEl.addEventListener('click', () => seekUser(m * 4));
+    mEl.addEventListener('keydown', e => {
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); seekUser(m * 4); }
+    });
+    md.el = mEl;
+    frag.appendChild(mEl);
+  });
+  strip.innerHTML = '';
+  strip.style.width = (tab.measures.length * MW) + 'px';
+  strip.appendChild(frag);
+  if(fsModal && !fsModal.hidden) renderFullSheet();
+}
+
+/* =========================================================
+   7. 스테이지 · 카운트다운 렌더
+   ========================================================= */
+function renderEmptyStage(){
+  curChordName.textContent = '—';
+  curSoundTag.hidden = true; curCapoTag.hidden = true;
+  curDiagram.innerHTML = '<div class="micwait">' + t('emptyWait') + '</div>';
+  curFoot.textContent = t('emptyFoot');
+  nextChordName.textContent = '—';
+  nextSoundTag.hidden = true;
+  nextDiagram.innerHTML = '';
+  el('curCard').dataset.chord = '';
+  nextCard.dataset.chord = '';
+  headBar.textContent = '0/0';
+  countdownEl.textContent = '0'; countdownEl.dataset.beats = '0';
+  countFill.style.width = '0%';
+  nextCard.classList.remove('imminent', 'listening');
+  playBtn.disabled = true;
+  playBtn.setAttribute('aria-label', t('playAria'));
+  markMeasureChipCur();
+  markProgChipCur();
+}
+function renderStage(m){
+  const prog = state.progression;
+  if(!prog.length){ renderEmptyStage(); return; }
+  playBtn.disabled = false;
+  const cur = chordStep(prog[m], viewCapo());
+  const nx = chordStep(prog[(m + 1) % prog.length], viewCapo());
+  curChordName.textContent = cur.shapeName;
+  if(viewCapo() > 0){
+    curSoundTag.hidden = false; curSoundTag.textContent = t('originalChord', {name: cur.soundName});
+    curCapoTag.hidden = false; curCapoTag.textContent = t('capoTag', {n: viewCapo()});
+  } else {
+    curSoundTag.hidden = true; curCapoTag.hidden = true;
+  }
+  curDiagram.innerHTML = chordSVG(cur.shape, cur.shapeName, false);
+  curFoot.textContent = state.mainTab === 'make'
+    ? (playbackSource() === 'audio' ? t('stageFootAudio') : t('srcScore'))
+    : versionHint(state.version);
+  nextChordName.textContent = nx.shapeName;
+  if(viewCapo() > 0){ nextSoundTag.hidden = false; nextSoundTag.textContent = t('originalChord', {name: nx.soundName}); }
+  else nextSoundTag.hidden = true;
+  nextDiagram.innerHTML = chordSVG(nx.shape, nx.shapeName, true);
+  el('curCard').dataset.chord = cur.shapeName;
+  nextCard.dataset.chord = nx.shapeName;
+  markMeasureChipCur();
+  markProgChipCur(m);
+}
+function renderStageForBeat(beat){
+  const prog = state.progression;
+  if(!prog.length){ renderEmptyStage(); return; }
+  const m = Math.max(0, Math.min(prog.length - 1, Math.floor(beat / 4 + 1e-9)));
+  renderStage(m);
+  headBar.textContent = (m + 1) + '/' + prog.length;
+  ui.lastCount = -1; ui.lastIm = null;
+  updateCountdown(m, beat);
+}
+function updateCountdown(m, c){
+  const rem = (m + 1) * 4 - c;
+  const left = Math.max(1, Math.ceil(rem - 0.0001));
+  if(ui.lastCount !== left){ countdownEl.textContent = String(left); ui.lastCount = left; }
+  const im = rem <= 1.0 && rem > 0;
+  if(ui.lastIm !== im){ nextCard.classList.toggle('imminent', im); ui.lastIm = im; }
+  countFill.style.width = Math.max(0, Math.min(100, (1 - rem / 4) * 100)).toFixed(1) + '%';
+  countdownEl.dataset.beats = String(left);
+}
+
+/* =========================================================
+   8. 재생 하이라이트 · 스크롤
+   ========================================================= */
+function resetHighlight(beat){
+  state.hl.active.forEach(a => { if(a.el) a.el.classList.remove('on'); });
+  (state.tab.measures || []).forEach(md => { if(md.el) md.el.classList.remove('cur'); });
+  state.hl = {
+    idx: lowerBound(state.tab.notes, beat - 0.45),
+    sIdx: lowerBound(state.tab.strums, beat - 0.45),
+    active: []
+  };
+  ui.lastMeasure = -1;
+}
+function updateVisuals(){
+  const c = state.curBeat, tab = state.tab;
+  const PPBv = tab.pxPerBeat;
+  const vw = tabView.clientWidth || 360;
+  strip.style.transform = 'translate3d(' + (vw / 2 - c * PPBv).toFixed(2) + 'px,0,0)';
+  updateFsHighlight();
+  if(!tab.measures.length){ ui.lastMeasure = -1; return; }
+  if(listen.active){
+    // 마이크 듣기 중: 타브 타임라인은 끝(가장 최근 마디)을 가운데에 두고 강조만 갱신
+    const lm = Math.max(0, Math.min(tab.measures.length - 1, Math.floor(c / 4 + 1e-9)));
+    if(lm !== ui.lastMeasure){
+      if(ui.lastMeasure >= 0 && tab.measures[ui.lastMeasure] && tab.measures[ui.lastMeasure].el) tab.measures[ui.lastMeasure].el.classList.remove('cur');
+      if(tab.measures[lm] && tab.measures[lm].el) tab.measures[lm].el.classList.add('cur');
+      ui.lastMeasure = lm;
+    }
+    return;
+  }
+
+  const notes = tab.notes, hl = state.hl;
+  while(hl.idx < notes.length && notes[hl.idx].b <= c + 0.001){
+    const n = notes[hl.idx++];
+    const exp = n.b + Math.max(n.dur, 0.3);
+    if(c <= exp && n.el){
+      if(!n.el.classList.contains('on')) n.el.classList.add('on');
+      hl.active.push({el: n.el, exp, b: n.b});
+    }
+  }
+  const strums = tab.strums;
+  while(hl.sIdx < strums.length && strums[hl.sIdx].b <= c + 0.001){
+    const s = strums[hl.sIdx++];
+    if(s.el){
+      if(!s.el.classList.contains('on')) s.el.classList.add('on');
+      hl.active.push({el: s.el, exp: s.b + 0.45, b: s.b});
+    }
+  }
+  for(let i = hl.active.length - 1; i >= 0; i--){
+    const a = hl.active[i];
+    if(c > a.exp || c < a.b - 0.05){ if(a.el) a.el.classList.remove('on'); hl.active.splice(i, 1); }
+  }
+  const m = Math.max(0, Math.min(tab.measures.length - 1, Math.floor(c / 4 + 1e-9)));
+  if(m !== ui.lastMeasure){
+    if(ui.lastMeasure >= 0 && tab.measures[ui.lastMeasure] && tab.measures[ui.lastMeasure].el){
+      tab.measures[ui.lastMeasure].el.classList.remove('cur');
+    }
+    if(tab.measures[m] && tab.measures[m].el) tab.measures[m].el.classList.add('cur');
+    ui.lastMeasure = m;
+    if(!listen.active){
+      renderStage(m);
+      headBar.textContent = (m + 1) + '/' + tab.measures.length;
+    }
+  }
+  if(!listen.active) updateCountdown(m, c);
+}
+
+/* =========================================================
+   9. 오디오 엔진 (Web Audio · Karplus-Strong · 메트로놈 · 내 음원)
+   ========================================================= */
+let ac = null, master = null;
+let b0 = 0, t0 = 0, rafId = 0, playToken = 0;
+const activeSources = new Set();
+const ksCache = new Map();
+const audioStats = {plucks:0, clicks:0, audioStarts:0};
+
+function hasAudioCtx(){ return !!(window.AudioContext || window.webkitAudioContext); }
+function ensureCtx(){
+  if(!hasAudioCtx()) return null;
+  if(!ac){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    ac = new AC();
+    master = ac.createGain();
+    master.gain.value = 0.82;
+    let comp = null;
+    try { comp = ac.createDynamicsCompressor(); } catch(e){ comp = null; }
+    if(comp){ master.connect(comp); comp.connect(ac.destination); }
+    else master.connect(ac.destination);
+  }
+  return ac;
+}
+function clockNow(){
+  if(ac && ac.state === 'running') return ac.currentTime;
+  return performance.now() / 1000;
+}
+/* 재생 음원: 악보 만들기 + 내 음원이 있으면 원곡 싱크, 그 외는 악보 기준(기타 신스) */
+function playbackSource(){
+  return (state.mainTab === 'make' && state.audioBuffer) ? 'audio' : 'synth';
+}
+function effSpeed(){ return state.mainTab === 'make' ? 1 : state.speed; }
+/* 악보 만들기에는 카포 조절이 없으므로 분석된 실제 코드(카포 0) 그대로 보여 준다 */
+function viewCapo(){ return state.mainTab === 'make' ? 0 : state.capo; }
+function updatePlayerTag(){
+  if(!makePlayerTag) return;
+  makePlayerTag.textContent = playbackSource() === 'audio' ? t('srcAudioSync') : t('srcScore');
+}
+function bpsNow(){ return (state.bpm / 60) * effSpeed(); }
+function clampBeat(b){ return Math.max(0, Math.min(b, Math.max(0, state.totalBeats - 0.0001))); }
+
+function stopAllSources(){
+  activeSources.forEach(s => { try { s.stop(); } catch(e){} });
+  activeSources.clear();
+}
+function ksBuffer(midi){
+  if(ksCache.has(midi)) return ksCache.get(midi);
+  const sr = ac.sampleRate;
+  const freq = 440 * Math.pow(2, (midi - 69) / 12);
+  const delay = Math.max(2, Math.round(sr / freq - 0.5));
+  const len = Math.floor(sr * 1.45);
+  const buf = ac.createBuffer(1, len, sr);
+  const d = buf.getChannelData(0);
+  let seed = Math.abs(Math.sin((midi + 1) * 12.9898) * 43758.5453) % 1;
+  const rnd = () => { seed = (seed * 9301 + 49297) % 233280 / 233280; return seed * 2 - 1; };
+  const ring = new Float32Array(delay);
+  let lp = 0, absSum = 0;
+  for(let i = 0; i < delay; i++){
+    const w = rnd();
+    lp = lp * 0.55 + w * 0.45;
+    ring[i] = lp; absSum += Math.abs(lp);
+  }
+  const scale = 0.6 / (absSum / delay + 1e-5);
+  for(let i = 0; i < delay; i++){ ring[i] *= scale; d[i] = ring[i]; }
+  const decay = Math.pow(0.994, 1 / delay);
+  let ptr = 0;
+  for(let i = delay; i < len; i++){
+    const a = ring[ptr], b = ring[(ptr + 1) % delay];
+    const v = decay * 0.5 * (a + b);
+    ring[ptr] = v; d[i] = v; ptr = (ptr + 1) % delay;
+  }
+  const fade = Math.max(1, Math.floor(sr * 0.06));
+  for(let i = 0; i < fade; i++) d[len - 1 - i] *= i / fade;
+  ksCache.set(midi, buf);
+  return buf;
+}
+function playPluck(midi, when, vol){
+  if(!ac) return;
+  try {
+    const src = ac.createBufferSource();
+    src.buffer = ksBuffer(midi);
+    const g = ac.createGain();
+    g.gain.value = vol;
+    src.connect(g); g.connect(master);
+    src.start(Math.max(when, ac.currentTime));
+    audioStats.plucks++;
+    activeSources.add(src);
+    src.onended = () => { activeSources.delete(src); try { g.disconnect(); } catch(e){} };
+  } catch(e){}
+}
+function playClick(when, accent){
+  if(!ac) return;
+  try {
+    const w = Math.max(when, ac.currentTime);
+    const osc = ac.createOscillator();
+    const g = ac.createGain();
+    osc.type = 'square';
+    osc.frequency.value = accent ? 1760 : 1175;
+    g.gain.setValueAtTime(0.0001, w);
+    g.gain.exponentialRampToValueAtTime(accent ? 0.13 : 0.085, w + 0.002);
+    g.gain.exponentialRampToValueAtTime(0.0001, w + 0.045);
+    osc.connect(g); g.connect(master);
+    osc.start(w); osc.stop(w + 0.07);
+    audioStats.clicks++;
+  } catch(e){}
+}
+function startAudioNode(beat){
+  if(!ac || !state.audioBuffer) return;
+  try {
+    const src = ac.createBufferSource();
+    src.buffer = state.audioBuffer;
+    src.playbackRate.value = effSpeed();
+    const g = ac.createGain();
+    g.gain.value = 0.95;
+    src.connect(g); g.connect(master);
+    const offset = state.audioOffsetSec + beat * (60 / state.bpm);
+    if(offset < state.audioBuffer.duration - 0.01){
+      src.start(Math.max(t0, ac.currentTime), Math.max(0, offset));
+      audioStats.audioStarts++;
+      activeSources.add(src);
+      src.onended = () => { activeSources.delete(src); try { g.disconnect(); } catch(e){} };
+    }
+  } catch(e){}
+}
+
+function startClockAt(beat){
+  stopAllSources();
+  state.curBeat = clampBeat(beat);
+  b0 = state.curBeat;
+  t0 = clockNow() + 0.05;
+  state.ptr.ev = lowerBound(state.tab.notes, b0 - 0.0005);
+  state.ptr.beat = Math.ceil(b0 - 1e-6);
+  resetHighlight(b0);
+  if(playbackSource() === 'audio' && state.audioBuffer) startAudioNode(b0);
+  renderStageForBeat(b0);
+  updateVisuals();
+}
+function scheduleNotes(now){
+  if(!ac) { state.ptr.ev = state.tab.notes.length; return; }
+  const notes = state.tab.notes, bps = bpsNow();
+  const limit = Math.max(b0, b0 + (now - t0) * bps) + 0.14 * bps + 0.06;
+  while(state.ptr.ev < notes.length && notes[state.ptr.ev].b <= limit){
+    const ev = notes[state.ptr.ev++];
+    let t = t0 + (ev.b - b0) / bps;
+    if(ev.kind === 'strum' || ev.kind === 'block') t += ev.ord * 0.011;
+    if(t < now - 0.06) continue;
+    playPluck(ev.midi, Math.max(t, now), ev.vol);
+  }
+}
+function scheduleClicks(now){
+  if(!(state.metronome && state.mainTab !== 'make')) return;
+  const bps = bpsNow();
+  const limit = Math.max(b0, b0 + (now - t0) * bps) + 0.14 * bps + 0.03;
+  while(state.ptr.beat < state.totalBeats && state.ptr.beat <= limit){
+    const t = t0 + (state.ptr.beat - b0) / bps;
+    const beatNo = state.ptr.beat;
+    state.ptr.beat += 1;
+    if(t < now - 0.03) continue;
+    playClick(Math.max(t, now), (((beatNo % 4) + 4) % 4) === 0);
+  }
+}
+function currentBeatNow(){
+  if(!state.playing) return state.curBeat;
+  const cb = b0 + (clockNow() - t0) * bpsNow();
+  return Math.max(b0, Math.min(cb, state.totalBeats));
+}
+function frame(){
+  rafId = 0;
+  if(!state.playing) return;
+  const now = clockNow();
+  const cb = b0 + (now - t0) * bpsNow();
+  if(state.totalBeats <= 0){ state.playing = false; setPlayIcon(); return; }
+  if(cb >= state.totalBeats){
+    const wrap = ((cb - state.totalBeats) % state.totalBeats + state.totalBeats) % state.totalBeats;
+    state.curBeat = wrap;
+    startClockAt(wrap);
+    rafId = requestAnimationFrame(frame);
+    return;
+  }
+  state.curBeat = clampBeat(Math.max(b0, cb));
+  if(playbackSource() === 'synth') scheduleNotes(now);
+  scheduleClicks(now);
+  updateVisuals();
+  rafId = requestAnimationFrame(frame);
+}
+function setPlayIcon(){
+  if(state.playing){
+    playBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.4" height="14" rx="1.2"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.2"/></svg>';
+    playBtn.setAttribute('aria-label', t('pauseAria'));
+    playBtn.dataset.state = 'playing';
+  } else {
+    playBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l12-7z"/></svg>';
+    playBtn.setAttribute('aria-label', t('playAria'));
+    playBtn.dataset.state = 'paused';
+  }
+  updateFsPlayBtn();
+}
+async function startPlay(){
+  if(state.playing) return;
+  if(!state.progression.length || state.totalBeats <= 0) return;
+  if(listen.active) stopListening(true);
+  ensureCtx();
+  const tok = ++playToken;
+  if(ac && ac.state === 'suspended'){ try { await ac.resume(); } catch(e){} }
+  if(tok !== playToken) return;
+  state.playing = true;
+  setPlayIcon();
+  startClockAt(state.curBeat);
+  if(!rafId) rafId = requestAnimationFrame(frame);
+}
+function pausePlay(){
+  if(!state.playing) return;
+  playToken++;
+  state.curBeat = clampBeat(currentBeatNow());
+  state.playing = false;
+  if(rafId){ cancelAnimationFrame(rafId); rafId = 0; }
+  stopAllSources();
+  setPlayIcon();
+  resetHighlight(state.curBeat);
+  updateVisuals();
+}
+function seekUser(beat){
+  const b = clampBeat(beat);
+  if(listen.active){
+    state.curBeat = b;
+    resetHighlight(b);
+    updateVisuals();
+    return;
+  }
+  if(state.playing){ startClockAt(b); }
+  else {
+    stopAllSources();
+    state.curBeat = b;
+    resetHighlight(b);
+    renderStageForBeat(b);
+    updateVisuals();
+  }
+}
+function reanchor(){ // 속도·BPM·버전·카포가 바뀌었을 때 현재 박자에서 다시 출발
+  const b = clampBeat(state.playing ? currentBeatNow() : state.curBeat);
+  state.curBeat = b;
+  if(state.playing){ startClockAt(b); }
+  else { updateVisuals(); }
+}
+
+/* =========================================================
+   10. 진행 · UI 반영
+   ========================================================= */
+function rebuildTab(){
+  const tab = buildTabData();
+  state.tab = tab;
+  state.totalBeats = tab.totalBeats;
+  state.curBeat = clampBeat(state.curBeat);
+  renderTabStrip();
+  resetHighlight(state.curBeat);
+  renderStageForBeat(state.curBeat);
+  updateVisuals();
+  if(listen.active) renderLiveStage();
+}
+function updateBpmUI(){
+  bpmVal.textContent = String(state.bpm);
+  headBpm.textContent = state.bpm + ' BPM';
+  const locked = playbackSource() === 'audio';
+  bpmMinus.disabled = locked; bpmPlus.disabled = locked;
+  bpmLock.hidden = !locked;
+  updatePlayerTag();
+}
+function updateVersionUI(msg){
+  versionTabs.querySelectorAll('.vtab').forEach(b => {
+    const on = b.dataset.v === state.version;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  if(msg) curFoot.textContent = msg;
+}
+function updateSpeedUI(){
+  speedSeg.querySelectorAll('button').forEach(b => {
+    b.classList.toggle('on', Math.abs(parseFloat(b.dataset.s) - state.speed) < 1e-6);
+  });
+}
+function clearAudioState(){
+  state.audioBuffer = null; state.audioOffsetSec = 0; state.audioName = '';
+  try { fileInput.value = ''; } catch(e){}
+  updateBpmUI();
+  say(audioMsg, 'audioMsgInit', null, 'msg');
+}
+function pauseIfPlaying(){
+  if(state.playing) pausePlay();
+}
+function applyProgression(chords, opts){
+  opts = opts || {};
+  state.progression = chords.map(c => ({pc: c.pc, quality: c.quality, name: c.name}));
+  state.presetId = opts.presetId || null;
+  state.activeSavedId = opts.savedId || null;
+  state.curBeat = 0;
+  if(opts.bpm) state.bpm = opts.bpm;
+  rebuildTab();
+  updatePresetUI();
+  updateBpmUI();
+  updateVersionUI();
+  setPlayIcon();
+  renderMeasureChips();
+  updateBasicInfo();
+  renderMyChords();
+  renderSavedScores();
+  if(state.playing) startClockAt(0);
+  else { resetHighlight(0); renderStageForBeat(0); updateVisuals(); }
+}
+
+/* =========================================================
+   11. 음원 로컬 분석 (Web Audio + FFT 크로마 · 온셋 · BPM)
+   ========================================================= */
+function fft(re, im){
+  const n = re.length;
+  for(let i = 1, j = 0; i < n; i++){
+    let bit = n >> 1;
+    for(; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if(i < j){
+      let t = re[i]; re[i] = re[j]; re[j] = t;
+      t = im[i]; im[i] = im[j]; im[j] = t;
+    }
+  }
+  for(let len = 2; len <= n; len <<= 1){
+    const ang = -2 * Math.PI / len;
+    const wr = Math.cos(ang), wi = Math.sin(ang);
+    for(let i = 0; i < n; i += len){
+      let cr = 1, ci = 0;
+      const half = len >> 1;
+      for(let j = 0; j < half; j++){
+        const ur = re[i + j], ui = im[i + j];
+        const xr = re[i + j + half], xi = im[i + j + half];
+        const vr = xr * cr - xi * ci;
+        const vi = xr * ci + xi * cr;
+        re[i + j] = ur + vr; im[i + j] = ui + vi;
+        re[i + j + half] = ur - vr; im[i + j + half] = ui - vi;
+        const ncr = cr * wr - ci * wi;
+        ci = cr * wi + ci * wr; cr = ncr;
+      }
+    }
+  }
+}
+function downsampleToMono(buffer, targetSr){
+  const srcSr = buffer.sampleRate;
+  const nCh = Math.min(2, buffer.numberOfChannels);
+  const chs = [];
+  for(let c = 0; c < nCh; c++) chs.push(buffer.getChannelData(c));
+  const frames = buffer.length;
+  const outLen = Math.max(1, Math.floor(buffer.duration * targetSr));
+  const out = new Float32Array(outLen);
+  const step = srcSr / targetSr;
+  for(let i = 0; i < outLen; i++){
+    const s0 = Math.floor(i * step);
+    const s1 = Math.min(frames, Math.max(s0 + 1, Math.floor((i + 1) * step)));
+    let sum = 0;
+    for(let c = 0; c < nCh; c++){
+      const d = chs[c];
+      for(let j = s0; j < s1; j++) sum += d[j];
+    }
+    out[i] = sum / ((s1 - s0) * nCh);
+  }
+  return out;
+}
+function estimateTempo(onset, envRate){
+  const n = onset.length;
+  const lagMin = Math.max(2, Math.floor(envRate * 60 / 200));
+  const lagMax = Math.min(n - 2, Math.ceil(envRate * 60 / 50));
+  const sc = new Float32Array(lagMax + 2);
+  for(let L = lagMin; L <= lagMax; L++){
+    let s = 0;
+    for(let i = 0; i + L < n; i++) s += onset[i] * onset[i + L];
+    sc[L] = s;
+  }
+  let best = -1, bestL = lagMin;
+  for(let L = lagMin; L <= lagMax; L++){
+    let s = sc[L];
+    if(2 * L <= lagMax) s += 0.5 * sc[2 * L];
+    const bpmC = 60 * envRate / L;
+    const prior = Math.exp(-0.5 * Math.pow(Math.log2(bpmC / 105) / 0.55, 2));
+    const v = s * prior;
+    if(v > best){ best = v; bestL = L; }
+  }
+  let d = 0;
+  if(bestL - 1 >= lagMin && bestL + 1 <= lagMax){
+    const a = sc[bestL - 1], b = sc[bestL], c = sc[bestL + 1];
+    const den = a - 2 * b + c;
+    if(Math.abs(den) > 1e-9){ d = 0.5 * (a - c) / den; d = Math.max(-0.5, Math.min(0.5, d)); }
+  }
+  let period = bestL + d;
+  let bpm = 60 * envRate / period;
+  while(bpm < 68){ bpm *= 2; period /= 2; }
+  while(bpm > 170){ bpm /= 2; period *= 2; }
+  const P = 60 / bpm * envRate;
+  let bestPh = 0, bestS = -1;
+  const phSteps = Math.max(1, Math.round(P));
+  for(let ph = 0; ph < phSteps; ph++){
+    let s = 0;
+    for(let pos = ph; pos < n; pos += P){
+      const k = Math.round(pos);
+      if(k < n) s += onset[k];
+    }
+    if(s > bestS){ bestS = s; bestPh = ph; }
+  }
+  return {bpm, phaseFrames: bestPh};
+}
+function analyzeAudio(buffer){
+  const SR = 11025;
+  const mono = downsampleToMono(buffer, SR);
+  const dur = mono.length / SR;
+  if(dur < 1.2) throw new Error('음원이 너무 짧습니다');
+
+  // --- 온셋 봉투 (에너지 상승분)
+  const hopE = 128, winE = 512, envRate = SR / hopE;
+  const nEnv = Math.max(1, Math.floor((mono.length - winE) / hopE) + 1);
+  const env = new Float32Array(nEnv);
+  for(let i = 0; i < nEnv; i++){
+    const st = i * hopE; let s = 0;
+    for(let j = 0; j < winE; j += 2){ const v = mono[st + j]; s += v * v; }
+    env[i] = Math.sqrt(s / (winE / 2));
+  }
+  const onset = new Float32Array(nEnv);
+  for(let i = 2; i < nEnv; i++){
+    const d = env[i] - env[i - 1];
+    onset[i] = d > 0 ? Math.min(3, d / (env[i - 1] + 0.02)) : 0;
+  }
+  let maxOn = 0;
+  for(let i = 0; i < nEnv; i++) maxOn = Math.max(maxOn, onset[i]);
+  if(maxOn > 1e-6) for(let i = 0; i < nEnv; i++) onset[i] /= maxOn;
+
+  const tempo = estimateTempo(onset, envRate);
+  const bpm = Math.max(50, Math.min(200, tempo.bpm));
+  const phaseSec = tempo.phaseFrames / envRate;
+
+  // --- 크로마 (FFT 2048, hop 1024)
+  const N = 2048, hopC = 1024;
+  const hann = new Float32Array(N);
+  for(let i = 0; i < N; i++) hann[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (N - 1));
+  const binPc = new Int8Array(N / 2);
+  const kMin = Math.max(1, Math.floor(60 * N / SR)), kMax = Math.min(N / 2 - 1, Math.ceil(2500 * N / SR));
+  for(let k = 0; k < N / 2; k++){
+    const f = k * SR / N;
+    if(f < 60 || f > 2500){ binPc[k] = -1; continue; }
+    const midi = 69 + 12 * Math.log2(f / 440);
+    binPc[k] = ((Math.round(midi) % 12) + 12) % 12;
+  }
+  const re = new Float64Array(N), im = new Float64Array(N);
+  const cTimes = [], cVecs = [];
+  for(let st = 0; st + N <= mono.length; st += hopC){
+    for(let i = 0; i < N; i++){ re[i] = mono[st + i] * hann[i]; im[i] = 0; }
+    fft(re, im);
+    const ch = new Float32Array(12);
+    for(let k = kMin; k <= kMax; k++){
+      const pc = binPc[k]; if(pc < 0) continue;
+      ch[pc] += re[k] * re[k] + im[k] * im[k];
+    }
+    let norm = 0;
+    for(let i = 0; i < 12; i++) norm += ch[i] * ch[i];
+    norm = Math.sqrt(norm) || 1;
+    for(let i = 0; i < 12; i++) ch[i] /= norm;
+    cTimes.push((st + N / 2) / SR);
+    cVecs.push(ch);
+  }
+  // --- 코드 템플릿 (12 메이저 + 12 마이너)
+  const T = [];
+  for(let pc = 0; pc < 12; pc++){
+    const maj = new Float64Array(12), min = new Float64Array(12);
+    maj[pc] = 1; maj[(pc + 4) % 12] = 0.9; maj[(pc + 7) % 12] = 0.85;
+    min[pc] = 1; min[(pc + 3) % 12] = 0.9; min[(pc + 7) % 12] = 0.85;
+    for(const v of [maj, min]){
+      let n = 0; for(let i = 0; i < 12; i++) n += v[i] * v[i];
+      n = Math.sqrt(n) || 1; for(let i = 0; i < 12; i++) v[i] /= n;
+    }
+    T.push({name: NAMES[pc], q: 'maj', v: maj});
+    T.push({name: NAMES[pc] + 'm', q: 'min', v: min});
+  }
+  // --- 마디별 코드
+  const barDur = 4 * 60 / bpm;
+  let bars = Math.floor(dur / barDur + 0.12);
+  bars = Math.max(1, Math.min(64, bars));
+  let start0 = Math.min(phaseSec, Math.max(0, dur - barDur));
+  if(start0 + bars * barDur > dur) start0 = Math.max(0, Math.min(start0, dur - bars * barDur));
+  if(start0 + bars * barDur > dur) start0 = 0;
+  const chords = [], confs = [];
+  let fi = 0;
+  for(let b = 0; b < bars; b++){
+    const tA = start0 + b * barDur, tB = tA + barDur;
+    while(fi < cTimes.length && cTimes[fi] < tA) fi++;
+    const acc = new Float64Array(12);
+    let cnt = 0, j = fi;
+    while(j < cTimes.length && cTimes[j] < tB){
+      const v = cVecs[j];
+      for(let k = 0; k < 12; k++) acc[k] += v[k];
+      cnt++; j++;
+    }
+    if(cnt === 0){
+      chords.push(chords.length ? chords[chords.length - 1] : 'C');
+      confs.push(0);
+      continue;
+    }
+    let n = 0; for(let k = 0; k < 12; k++) n += acc[k] * acc[k];
+    n = Math.sqrt(n) || 1; for(let k = 0; k < 12; k++) acc[k] /= n;
+    let bestI = 0, bestS = -1, second = -1;
+    for(let ti = 0; ti < T.length; ti++){
+      let s = 0; const tv = T[ti].v;
+      for(let k = 0; k < 12; k++) s += acc[k] * tv[k];
+      if(s > bestS){ second = bestS; bestS = s; bestI = ti; }
+      else if(s > second){ second = s; }
+    }
+    chords.push(T[bestI].name);
+    confs.push(bestS - Math.max(0, second));
+  }
+  // --- 1마디짜리 이상치 완화
+  for(let i = 1; i < chords.length - 1; i++){
+    if(chords[i] !== chords[i - 1] && chords[i - 1] === chords[i + 1]) chords[i] = chords[i - 1];
+  }
+  return {bpm, beatsPerMinute: bpm, chords, confs, phaseSec: start0, bars};
+}
+function decodeAudio(ab){
+  return new Promise((res, rej) => {
+    let done = false;
+    const ok = b => { if(!done){ done = true; res(b); } };
+    const bad = e => { if(!done){ done = true; rej(e); } };
+    try {
+      const p = ac.decodeAudioData(ab, ok, bad);
+      if(p && typeof p.then === 'function') p.then(ok, bad);
+    } catch(e){ bad(e); }
+  });
+}
+async function handleFile(file){
+  if(!file) return;
+  if(!hasAudioCtx()){ say(audioMsg, 'analysisNoAudio', null, 'msg err'); return; }
+  ensureCtx();
+  if(ac.state === 'suspended'){ try { await ac.resume(); } catch(e){} }
+  pauseIfPlaying();
+  if(listen.active) stopListening(false);
+  say(audioMsg, 'analysisReading', {name: file.name}, 'msg');
+  try {
+    const ab = await file.arrayBuffer();
+    const buf = await decodeAudio(ab);
+    say(audioMsg, 'analysisWorking', {sec: Math.round(buf.duration)}, 'msg');
+    await new Promise(r => setTimeout(r, 30));
+    const res = analyzeAudio(buf);
+    if(!res.chords || !res.chords.length) throw new Error('no chords');
+    const chords = res.chords.map(name => {
+      const c = parseChordToken(name);
+      return c || {pc: 0, quality: 'maj', name: 'C'};
+    });
+    state.audioBuffer = buf;
+    state.audioOffsetSec = res.phaseSec;
+    state.audioName = file.name;
+    state.bpm = Math.round(res.bpm);
+    state.presetId = null;
+    state.curBeat = 0;
+    applyProgression(chords, {presetId: null});
+    scoreTitle.value = (file.name || t('myAudioFallback')).replace(/\.[^.]+$/, '');
+    say(saveMsg, null, null, 'msg');
+    say(measureMsg, 'analysisMeasureMsg', {n: res.chords.length}, 'msg ok');
+    const shown = res.chords.slice(0, 24).join(' ');
+    say(audioMsg, res.chords.length > 24 ? 'analysisDoneBodyTrim' : 'analysisDoneBody', {bpm: state.bpm, n: res.chords.length, shown: shown, more: res.chords.length > 24 ? ' …' : ''}, 'msg ok');
+  } catch(err){
+    say(audioMsg, 'analysisErr', null, 'msg err');
+  }
+}
+
+/* =========================================================
+   11.5 마이크 실시간 듣기 (코드 인식 · 타브 기록)
+   - getUserMedia → AudioContext + AnalyserNode(fftSize=4096)
+   - 200ms마다 12음계 크로마 → 코드 템플릿 매칭(C, Dm, G7 …)
+   - 상단 「지금 코드」 운지표 실시간 갱신, 마디 단위 타브 타임라인 누적
+   - 미니앱(WebView) 등에서 마이크가 막히면 조용히 폴백 안내
+   ========================================================= */
+const MIC_FALLBACK_MSG = 'micFallback';
+const MIC_NO_AUDIO_MSG = 'micNoAudio';
+const MIC_TICK_MS = 200;
+const MIC_FFT = 4096;
+const MIC_QUALS = ['maj','min','7','m7','maj7'];
+const MIC_TEMPLATES = (function(){
+  const defs = {
+    maj:  [[0,1],[4,0.9],[7,0.85]],
+    min:  [[0,1],[3,0.9],[7,0.85]],
+    '7':  [[0,1],[4,0.9],[7,0.78],[10,0.9]],
+    m7:   [[0,1],[3,0.9],[7,0.78],[10,0.9]],
+    maj7: [[0,1],[4,0.88],[7,0.75],[11,0.9]]
+  };
+  const out = [];
+  for(let pc = 0; pc < 12; pc++){
+    for(let qi = 0; qi < MIC_QUALS.length; qi++){
+      const q = MIC_QUALS[qi];
+      const v = new Float64Array(12);
+      defs[q].forEach(function(p){ v[(pc + p[0]) % 12] = p[1]; });
+      let n = 0;
+      for(let i = 0; i < 12; i++) n += v[i] * v[i];
+      n = Math.sqrt(n) || 1;
+      for(let i = 0; i < 12; i++) v[i] /= n;
+      const bias = (q === '7' || q === 'm7' || q === 'maj7') ? 0.97 : 1;
+      out.push({pc, quality: q, name: NAMES[pc] + SUFFIX[q], v, bias});
+    }
+  }
+  return out;
+})();
+
+const listen = {
+  active: false, starting: false,
+  stream: null, srcNode: null, analyser: null,
+  freqBuf: null, timeBuf: null, sampleRate: 48000,
+  timer: 0, startedAt: 0, measureDur: 2.5, measureIdx: 0,
+  recorded: [], votes: new Map(),
+  curChord: null, pending: null, pendingCount: 0,
+  smooth: new Float32Array(12),
+  level: 0, touched: false, sig: '',
+  snapshot: null
+};
+
+function setMicMsg(key, vars, cls, kind){
+  say(micMsg, key, vars, cls || 'msg');
+  if(kind) micMsg.dataset.kind = kind; else delete micMsg.dataset.kind;
+}
+function updateMeter(level){
+  const lv = Math.max(0, Math.min(1, level || 0));
+  micMeterFill.style.transform = 'scaleX(' + lv.toFixed(3) + ')';
+  micMeter.setAttribute('aria-valuenow', String(Math.round(lv * 100)));
+}
+function setListenChrome(on){
+  micBtn.textContent = on ? t('micBtnStop') : t('micBtnIdle');
+  micBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  micBtn.classList.toggle('listening', on);
+  micBtn.dataset.state = on ? 'listening' : 'idle';
+  micPanel.hidden = !on;
+  tabView.classList.toggle('listening', on);
+  el('curCard').classList.toggle('listening', on);
+  nextCard.classList.toggle('listening', on);
+  nextCard.classList.remove('imminent');
+  nextCardLbl.textContent = on ? t('micStatusLbl') : t('nextCodeLbl');
+  countLblEl.textContent = on ? t('micCountLbl') : t('countLbl');
+  countUnitEl.textContent = on ? t('micCountUnit') : t('countUnit');
+}
+function listenTimeline(){
+  const list = listen.recorded.slice();
+  if(listen.touched && listen.curChord) list.push(listen.curChord);
+  return list;
+}
+function syncListenTimeline(force){
+  const list = listenTimeline();
+  const sig = list.map(function(c){ return c.name; }).join('|');
+  if(tabHint){
+    if(listen.active && !list.length) tabHint.hidden = false; else tabHint.hidden = true;
+  }
+  if(!force && sig === listen.sig){ updateListenStatus(); return; }
+  listen.sig = sig;
+  state.progression = list;
+  const tab = buildTabData();
+  state.tab = tab;
+  state.totalBeats = tab.totalBeats;
+  state.curBeat = list.length ? clampBeat(list.length * 4 - 2) : 0;
+  renderTabStrip();
+  renderMeasureChips();
+  resetHighlight(state.curBeat);
+  updateVisuals();
+  if(listen.active) renderLiveStage();
+  updateListenStatus();
+}
+function renderLiveStage(){
+  const n = state.progression.length;
+  const cur = listen.curChord;
+  if(cur){
+    const st = chordStep(cur, viewCapo());
+    curChordName.textContent = st.shapeName;
+    if(viewCapo() > 0){
+      curSoundTag.hidden = false; curSoundTag.textContent = t('originalChord', {name: st.soundName});
+      curCapoTag.hidden = false; curCapoTag.textContent = t('capoTag', {n: viewCapo()});
+    } else {
+      curSoundTag.hidden = true; curCapoTag.hidden = true;
+    }
+    curDiagram.innerHTML = chordSVG(st.shape, st.shapeName, false);
+    el('curCard').dataset.chord = st.shapeName;
+  } else {
+    curChordName.textContent = '…';
+    curSoundTag.hidden = true; curCapoTag.hidden = true;
+    curDiagram.innerHTML = '<div class="micwait">' + t('micPlayHint') + '</div>';
+    el('curCard').dataset.chord = '';
+  }
+  curFoot.textContent = t('micFoot');
+  headBar.textContent = n ? (n + '/' + n) : '0/0';
+  nextCard.dataset.chord = '';
+  nextSoundTag.hidden = true;
+  nextChordName.textContent = t('micListeningNext');
+  nextDiagram.innerHTML = '';
+  nextCard.classList.remove('imminent');
+  nextCard.classList.toggle('listening', true);
+  markMeasureChipCur();
+}
+function updateListenStatus(){
+  if(!listen.active) return;
+  const n = state.progression.length;
+  countdownEl.textContent = String(n);
+  countdownEl.dataset.beats = String(n);
+  const elapsed = Math.max(0, (performance.now() - listen.startedAt) / 1000);
+  const inMeasure = listen.measureDur > 0 ? (elapsed % listen.measureDur) / listen.measureDur : 0;
+  countFill.style.width = Math.max(0, Math.min(100, inMeasure * 100)).toFixed(1) + '%';
+  const chordTxt = listen.curChord ? listen.curChord.name : '…';
+  say(micStat, 'micStatLive', {chord: chordTxt, n: n});
+}
+function commitMeasure(){
+  if(listen.votes.size){
+    let bestName = null, bestN = 0;
+    listen.votes.forEach(function(cnt, name){
+      if(cnt >= bestN){ bestN = cnt; bestName = name; }
+    });
+    const ch = bestName ? parseChordToken(bestName) : null;
+    if(ch) listen.recorded.push({pc: ch.pc, quality: ch.quality, name: ch.name});
+    listen.votes.clear();
+  }
+  listen.touched = false;
+}
+function computeChromaFromSpectrum(freqDb, fftSize, sampleRate){
+  // 4096 FFT(48kHz)는 저음역 빈 간격이 넓어(11.7Hz) 빈을 반음에 바로 배정하면 이웃 반음으로 샌다.
+  // 국소 피크를 골라 포물선 보간으로 주파수를 정밀 추정한 뒤 12피치클래스에 누적한다.
+  const chroma = new Float32Array(12);
+  const hzPerBin = sampleRate / Math.max(1, fftSize);
+  const nBins = freqDb.length;
+  const kMin = Math.max(2, Math.floor(60 / hzPerBin));
+  const kMax = Math.min(nBins - 3, Math.ceil(2200 / hzPerBin));
+  const floorDb = -96;
+  for(let k = kMin; k <= kMax; k++){
+    const y0 = freqDb[k - 1], y1 = freqDb[k], y2 = freqDb[k + 1];
+    if(!isFinite(y1) || y1 < floorDb) continue;
+    if(!(y1 > y0 && y1 >= y2)) continue;
+    const a = (isFinite(y0) && y0 > floorDb) ? y0 : floorDb;
+    const c = (isFinite(y2) && y2 > floorDb) ? y2 : floorDb;
+    const den = a - 2 * y1 + c;
+    let delta = 0;
+    if(Math.abs(den) > 1e-6) delta = Math.max(-0.5, Math.min(0.5, 0.5 * (a - c) / den));
+    const f = (k + delta) * hzPerBin;
+    if(f < 60 || f > 2200) continue;
+    const midi = 69 + 12 * Math.log2(f / 440);
+    const nearest = Math.round(midi);
+    const dev = Math.abs(midi - nearest);
+    if(dev > 0.4) continue;
+    const w = 1 - dev / 0.4;
+    const pc = ((nearest % 12) + 12) % 12;
+    const amp = Math.pow(10, y1 / 20);
+    if(!isFinite(amp)) continue;
+    chroma[pc] += amp * amp * w * w;
+  }
+  return chroma;
+}
+function matchChord(chroma){
+  let norm = 0;
+  for(let i = 0; i < 12; i++) norm += chroma[i] * chroma[i];
+  if(!(norm > 1e-12)) return null;
+  norm = Math.sqrt(norm);
+  const c = new Float32Array(12);
+  for(let i = 0; i < 12; i++) c[i] = chroma[i] / norm;
+  let best = null, bestS = -1;
+  for(let ti = 0; ti < MIC_TEMPLATES.length; ti++){
+    const t = MIC_TEMPLATES[ti];
+    let s = 0;
+    for(let i = 0; i < 12; i++) s += c[i] * t.v[i];
+    s *= t.bias;
+    if(s > bestS){ bestS = s; best = t; }
+  }
+  return best ? {pc: best.pc, quality: best.quality, name: best.name, score: bestS} : null;
+}
+function listenTick(){
+  if(!listen.active || !listen.analyser || !listen.freqBuf || !listen.timeBuf) return;
+  const analyser = listen.analyser;
+  // 1) 입력 레벨 (RMS → dB → 0..1)
+  analyser.getFloatTimeDomainData(listen.timeBuf);
+  const td = listen.timeBuf;
+  let sum = 0;
+  for(let i = 0; i < td.length; i++){ const v = td[i]; sum += v * v; }
+  const rms = Math.sqrt(sum / Math.max(1, td.length));
+  const db = 20 * Math.log10(rms + 1e-8);
+  const lvlTarget = Math.max(0, Math.min(1, (db + 58) / 52));
+  listen.level += (lvlTarget - listen.level) * 0.6;
+  updateMeter(listen.level);
+
+  // 2) 마디 경계 → 이번 마디의 다수 코드를 타임라인에 커밋
+  const elapsed = Math.max(0, (performance.now() - listen.startedAt) / 1000);
+  const idx = Math.floor(elapsed / listen.measureDur);
+  if(idx > listen.measureIdx){
+    commitMeasure();
+    listen.measureIdx = idx;
+  }
+
+  // 3) 신호가 있을 때만 크로마 계산 (무음이면 코드 유지)
+  if(rms >= 0.0035){
+    analyser.getFloatFrequencyData(listen.freqBuf);
+    const chroma = computeChromaFromSpectrum(listen.freqBuf, analyser.fftSize || MIC_FFT, listen.sampleRate);
+    for(let i = 0; i < 12; i++) listen.smooth[i] = listen.smooth[i] * 0.45 + chroma[i] * 0.55;
+    const m = matchChord(listen.smooth);
+    if(m && m.score >= 0.6){
+      listen.touched = true;
+      listen.votes.set(m.name, (listen.votes.get(m.name) || 0) + 1);
+      if(listen.pending && listen.pending.name === m.name){
+        listen.pendingCount++;
+      } else {
+        listen.pending = m;
+        listen.pendingCount = 1;
+      }
+      const need = (listen.curChord && listen.curChord.name === m.name) ? 1 : 2;
+      if(listen.pendingCount >= need && (!listen.curChord || listen.curChord.name !== m.name)){
+        listen.curChord = {pc: m.pc, quality: m.quality, name: m.name, score: m.score};
+      }
+    } else {
+      listen.pending = null;
+      listen.pendingCount = 0;
+    }
+  } else {
+    listen.pending = null;
+    listen.pendingCount = 0;
+    for(let i = 0; i < 12; i++) listen.smooth[i] *= 0.9;
+  }
+  syncListenTimeline();
+}
+function stopStreamTracks(stream){
+  try {
+    if(stream && typeof stream.getTracks === 'function'){
+      stream.getTracks().forEach(function(t){ try { if(t && t.stop) t.stop(); } catch(_e){} });
+    }
+  } catch(_e){}
+}
+async function startListening(){
+  if(listen.active || listen.starting) return;
+  listen.starting = true;
+  micBtn.dataset.state = 'starting';
+  setMicMsg('micChecking', null, 'msg');
+  let stream = null;
+  try {
+    const md = (typeof navigator !== 'undefined') ? navigator.mediaDevices : null;
+    if(!md || typeof md.getUserMedia !== 'function'){
+      const e = new Error('getUserMedia unavailable');
+      e.name = 'NotSupportedError';
+      throw e;
+    }
+    stream = await md.getUserMedia({ audio: true });
+    if(!stream) throw Object.assign(new Error('no stream'), {name:'NotAllowedError'});
+    if(!hasAudioCtx()){
+      stopStreamTracks(stream);
+      listen.starting = false;
+      micBtn.dataset.state = 'blocked';
+      setMicMsg(MIC_NO_AUDIO_MSG, null, 'msg micwarn', 'no-audio');
+      return;
+    }
+    const ctx = ensureCtx();
+    if(!ctx) throw Object.assign(new Error('no AudioContext'), {name:'NotSupportedError'});
+    if(ctx.state === 'suspended'){ try { await ctx.resume(); } catch(_e){} }
+    const srcNode = ctx.createMediaStreamSource(stream);
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = MIC_FFT;
+    try { analyser.smoothingTimeConstant = 0.55; } catch(_e){}
+    srcNode.connect(analyser);
+
+    pauseIfPlaying();
+    listen.snapshot = {
+      progression: state.progression.map(function(c){ return {pc: c.pc, quality: c.quality, name: c.name}; }),
+      presetId: state.presetId,
+      savedId: state.activeSavedId
+    };
+    listen.starting = false;
+    listen.active = true;
+    listen.stream = stream;
+    listen.srcNode = srcNode;
+    listen.analyser = analyser;
+    listen.freqBuf = new Float32Array(analyser.frequencyBinCount || (MIC_FFT / 2));
+    listen.timeBuf = new Float32Array(analyser.fftSize || MIC_FFT);
+    listen.sampleRate = ctx.sampleRate || 48000;
+    listen.recorded = [];
+    listen.votes = new Map();
+    listen.curChord = null;
+    listen.pending = null;
+    listen.pendingCount = 0;
+    listen.smooth = new Float32Array(12);
+    listen.level = 0;
+    listen.touched = false;
+    listen.sig = null;
+    listen.startedAt = performance.now();
+    listen.measureIdx = 0;
+    listen.measureDur = Math.max(0.6, 4 * 60 / Math.max(30, state.bpm));
+    setListenChrome(true);
+    updateMeter(0);
+    say(micStat, 'micStatLive', {chord: '…', n: 0});
+    setMicMsg('micLiveMsg', null, 'msg miclive', 'live');
+    syncListenTimeline(true);
+    listen.timer = setInterval(listenTick, MIC_TICK_MS);
+  } catch(err){
+    listen.starting = false;
+    stopStreamTracks(stream);
+    micBtn.dataset.state = 'blocked';
+    const nm = (err && err.name) || '';
+    if(nm === 'NotFoundError' || nm === 'DevicesNotFoundError' || nm === 'NotReadableError' || nm === 'TrackStartError' || nm === 'OverconstrainedError' || nm === 'AbortError'){
+      setMicMsg('micNoDevice', null, 'msg micwarn', 'no-device');
+    } else {
+      setMicMsg(MIC_FALLBACK_MSG, null, 'msg micwarn', 'blocked');
+    }
+  }
+}
+function stopListening(apply){
+  if(!listen.active) return;
+  listen.active = false;
+  if(listen.timer){ clearInterval(listen.timer); listen.timer = 0; }
+  if(apply && listen.touched) commitMeasure();
+  const recorded = listen.recorded.slice();
+  const snapshot = listen.snapshot;
+  try { if(listen.srcNode && listen.srcNode.disconnect) listen.srcNode.disconnect(); } catch(_e){}
+  try { if(listen.analyser && listen.analyser.disconnect) listen.analyser.disconnect(); } catch(_e){}
+  stopStreamTracks(listen.stream);
+  listen.stream = null; listen.srcNode = null; listen.analyser = null;
+  listen.freqBuf = null; listen.timeBuf = null;
+  listen.pending = null; listen.pendingCount = 0;
+  listen.curChord = null; listen.recorded = []; listen.votes = new Map();
+  listen.level = 0; listen.touched = false; listen.sig = '';
+  listen.snapshot = null;
+  updateMeter(0);
+  tabHint.hidden = true;
+  setListenChrome(false);
+  say(micStat, null, null);
+  if(apply && recorded.length){
+    clearAudioState();
+    applyProgression(recorded, {presetId: null});
+    const names = recorded.map(function(c){ return c.name; });
+    if(!scoreTitle.value.trim() || /^(마이크 기록 |Mic Recording )/.test(scoreTitle.value)) scoreTitle.value = t('micRecordedTitle', {n: names.length});
+    say(measureMsg, 'micRecordedMsg', {n: names.length, names: names.join(' ')}, 'msg ok');
+    setMicMsg('micStoppedMsg', {n: names.length}, 'msg ok', 'done');
+  } else if(apply){
+    if(snapshot) applyProgression(snapshot.progression, {presetId: snapshot.presetId, savedId: snapshot.savedId});
+    setMicMsg('micEmptyMsg', null, 'msg', 'empty');
+  } else {
+    if(snapshot) applyProgression(snapshot.progression, {presetId: snapshot.presetId, savedId: snapshot.savedId});
+    setMicMsg(null, null, 'msg');
+  }
+}
+
+/* =========================================================
+   12. 이벤트 연결 · 시작
+   ========================================================= */
+mainTabs.addEventListener('click', e => {
+  const b = e.target.closest('.mtab'); if(!b) return;
+  setMainTab(b.dataset.main);
+});
+el('langSeg').addEventListener('click', e => {
+  const b = e.target.closest('button[data-lang]'); if(!b) return;
+  if(b.dataset.lang === lang) return;
+  setLanguage(b.dataset.lang);
+});
+subTabs.addEventListener('click', e => {
+  const b = e.target.closest('.stab'); if(!b) return;
+  setSubTab(b.dataset.sub);
+});
+makeModeTabs.addEventListener('click', e => {
+  const b = e.target.closest('.stab'); if(!b) return;
+  setMakeMode(b.dataset.mode);
+});
+openCodeBtn.addEventListener('click', openChordModal);
+openFullSheetBtn.addEventListener('click', openFullSheet);
+fsCloseBtn.addEventListener('click', closeFullSheet);
+fsPlayBtn.addEventListener('click', () => { if(state.playing) pausePlay(); else startPlay(); });
+fsModal.addEventListener('click', e => { if(e.target === fsModal) closeFullSheet(); });
+codeModalClose.addEventListener('click', closeChordModal);
+codeModalCancel.addEventListener('click', closeChordModal);
+codeModalApply.addEventListener('click', applyModalSelection);
+modalAuditionBtn.addEventListener('click', () => {
+  const c = chordFromKey(state.modalLastKey); if(c) auditionChord(c);
+});
+codeModal.addEventListener('click', e => { if(e.target === codeModal) closeChordModal(); });
+measureModalClose.addEventListener('click', closeMeasureModal);
+measureModalCancel.addEventListener('click', closeMeasureModal);
+measureModal.addEventListener('click', e => { if(e.target === measureModal) closeMeasureModal(); });
+document.addEventListener('keydown', e => {
+  if(e.key !== 'Escape') return;
+  if(!fsModal.hidden) closeFullSheet();
+  else if(!measureModal.hidden) closeMeasureModal();
+  else if(!codeModal.hidden) closeChordModal();
+});
+auditionBtn.addEventListener('click', () => {
+  const c = (state.progression.length === 1) ? state.progression[0] : makeChord(state.selRoot, state.selType);
+  auditionChord(c);
+});
+saveScoreBtn.addEventListener('click', saveMyScore);
+scoreTitle.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); saveMyScore(); } });
+el('previewJump').addEventListener('click', () => {
+  const target = document.querySelector('.stage') || document.querySelector('.practice');
+  if(target && target.scrollIntoView) target.scrollIntoView({behavior:'smooth', block:'start'});
+});
+if(progUndoBtn) progUndoBtn.addEventListener('click', () => {
+  if(state.progression.length) removeProgressionAt(state.progression.length - 1);
+});
+if(progClearBtn) progClearBtn.addEventListener('click', clearProgression);
+
+versionTabs.addEventListener('click', e => {
+  const b = e.target.closest('.vtab'); if(!b) return;
+  const v = b.dataset.v; if(v === state.version) return;
+  state.version = v;
+  updateVersionUI(versionHint(v));
+  const keep = state.playing ? currentBeatNow() : state.curBeat;
+  state.curBeat = clampBeat(keep);
+  rebuildTab();
+  if(state.playing) startClockAt(state.curBeat);
+});
+capoSelect.addEventListener('change', () => {
+  state.capo = parseInt(capoSelect.value, 10) || 0;
+  const keep = state.playing ? currentBeatNow() : state.curBeat;
+  state.curBeat = clampBeat(keep);
+  rebuildTab();
+  if(state.playing) startClockAt(state.curBeat);
+});
+speedSeg.addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  const s = parseFloat(b.dataset.s);
+  if(!(s > 0) || s === state.speed) return;
+  const keep = state.playing ? currentBeatNow() : state.curBeat;
+  state.speed = s;
+  updateSpeedUI();
+  state.curBeat = clampBeat(keep);
+  if(state.playing) startClockAt(state.curBeat);
+});
+bpmMinus.addEventListener('click', () => changeBpm(-1));
+bpmPlus.addEventListener('click', () => changeBpm(1));
+function changeBpm(d){
+  if(playbackSource() === 'audio') return;
+  const v = Math.max(40, Math.min(200, state.bpm + d));
+  if(v === state.bpm) return;
+  const keep = state.playing ? currentBeatNow() : state.curBeat;
+  state.bpm = v;
+  updateBpmUI();
+  state.curBeat = clampBeat(keep);
+  if(state.playing) startClockAt(state.curBeat);
+}
+playBtn.addEventListener('click', () => {
+  if(state.playing) pausePlay(); else startPlay();
+});
+restartBtn.addEventListener('click', () => seekUser(0));
+metroBtn.addEventListener('click', () => {
+  state.metronome = !state.metronome;
+  metroBtn.setAttribute('aria-pressed', state.metronome ? 'true' : 'false');
+  if(state.metronome && state.playing){ state.ptr.beat = Math.ceil(state.curBeat - 1e-6); }
+});
+fileInput.addEventListener('change', () => {
+  const f = fileInput.files && fileInput.files[0];
+  if(f) handleFile(f);
+});
+micBtn.addEventListener('click', () => {
+  if(listen.active){ stopListening(true); return; }
+  if(listen.starting) return;
+  // 탭(사용자 제스처) 안에서 AudioContext를 먼저 깨워 둠
+  try {
+    const c = ensureCtx();
+    if(c && c.state === 'suspended'){ const pr = c.resume(); if(pr && pr.catch) pr.catch(function(){}); }
+  } catch(e){}
+  startListening();
+});
+window.addEventListener('resize', () => { updateVisuals(); });
+
+// 디버그/테스트용 읽기 전용 훅
+window.__gt = {
+  getState: () => ({
+    lang: lang, title: document.title,
+    mainTab: state.mainTab, subTab: state.subTab, makeMode: state.makeMode,
+    selRoot: state.selRoot, selType: state.selType,
+    presetId: state.presetId, activeSavedId: state.activeSavedId,
+    myChords: state.myChords.map(c => c.name),
+    auditions: state.auditions,
+    modalOpen: !codeModal.hidden,
+    fullSheetOpen: !fsModal.hidden,
+    fullSheetTitle: fsTitle ? fsTitle.textContent : '',
+    fullSheetSub: fsSub ? fsSub.textContent : '',
+    fullSheetPlay: fsPlayBtn ? fsPlayBtn.textContent : '',
+    fullSheetCount: document.querySelectorAll('#fullSheetGrid .fs-measure').length,
+    modalSel: Array.from(state.modalSel).map(k => { const c = chordFromKey(k); return c ? c.name : k; }),
+    savedCount: listSavedScores().length,
+    basicCount: BASICS.length,
+    version: state.version, capo: state.capo, bpm: state.bpm, speed: state.speed,
+    metronome: state.metronome, source: playbackSource(), playing: state.playing,
+    editMeasure: state.editMeasure, measureModalOpen: !measureModal.hidden,
+    makePlayerTag: makePlayerTag ? makePlayerTag.textContent : '',
+    curBeat: state.curBeat, totalBeats: state.totalBeats,
+    progression: state.progression.map(c => c.name),
+    measures: state.tab.measures.length,
+    noteCount: state.tab.notes.length,
+    strumCount: state.tab.strums.length,
+    currentChord: curChordName.textContent,
+    nextChord: nextChordName.textContent,
+    countdown: countdownEl.textContent,
+    audio: state.audioBuffer ? {name: state.audioName, duration: state.audioBuffer.duration} : null,
+    audioStats: {plucks: audioStats.plucks, clicks: audioStats.clicks, audioStarts: audioStats.audioStarts},
+    mic: {
+      active: listen.active, starting: listen.starting,
+      state: micBtn.dataset.state,
+      chord: listen.curChord ? listen.curChord.name : null,
+      recorded: listen.recorded.map(c => c.name),
+      timeline: state.progression.map(c => c.name),
+      level: Math.round(listen.level * 1000) / 1000,
+      message: micMsg.textContent,
+      kind: micMsg.dataset.kind || ''
+    }
+  }),
+  analyzePlan: () => null,
+  shapeOf: (name, capo) => {
+    const c = parseChordToken(name); if(!c) return null;
+    const st = chordStep(c, capo || 0);
+    return {shapeName: st.shapeName, f: st.shape.f.slice(), g: st.shape.g.slice(), barre: st.shape.barre ? Object.assign({}, st.shape.barre) : null, base: st.shape.base};
+  },
+  seek: b => seekUser(b)
+};
+
+// 초기 구동: 연습하기 > 코드 고르기 (내 코드의 첫 번째 코드)
+(function init(){
+  lang = readLang();
+  applyStaticI18n();
+  updateLangSegUI();
+  loadMyChords();
+  document.body.setAttribute('data-main', state.mainTab);
+  buildChordTable();
+  buildMeasureChordTable();
+  buildBasics();
+  const firstChord = state.myChords.find(c => c.name === 'C') || state.myChords[0] || makeChord(0, 'maj');
+  state.selRoot = firstChord.pc; state.selType = firstChord.quality;
+  state.version = 'beginner';
+  state.capo = 0;
+  state.bpm = 90;
+  state.presetId = null;
+  state.activeSavedId = null;
+  state.progression = [{pc: firstChord.pc, quality: firstChord.quality, name: firstChord.name}];
+  myChordsMsg.className = 'msg';
+  say(myChordsMsg, 'myChordsInit', {n: state.myChords.length}, 'msg');
+  updateVersionUI();
+  updateSpeedUI();
+  updateBpmUI();
+  updatePresetUI();
+  renderMyChords();
+  renderSavedScores();
+  renderMakeMode();
+  renderMeasureChips();
+  updateBasicInfo();
+  setPlayIcon();
+  rebuildTab();
+  updateVisuals();
+  // 폰트/레이아웃 안정 후 위치 한 번 더 보정
+  requestAnimationFrame(() => { if(!state.playing) updateVisuals(); });
+})();
+
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "36504d9d83b846b29b586ef7e3382df4"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
