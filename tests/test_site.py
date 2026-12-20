@@ -168,6 +168,71 @@ def main():
         check("한글 복귀: lang ko · 제목 기타 코드·타브 연습 · gt_lang_v1=ko",
               ko["lang"] == "ko" and ko["title"] == "기타 코드·타브 연습" and ko["stored"] == "ko", ko)
 
+        #디 가사·마디 삭제·마이크 박자 UI (배포본에 개편 내용 포함 확인)
+        page.click('#mainTabs button[data-main="practice"]')
+        page.wait_for_timeout(200)
+        for nm in ('G', 'Am'):
+            page.click('#myChordChips .mychip[data-name="%s"]' % nm)
+            page.wait_for_timeout(120)
+        page.click('#mainTabs button[data-main="make"]')
+        page.wait_for_timeout(250)
+        bulk_btn = page.inner_text('#lyricBulkToggle').strip()
+        check("악보 만들기: 「📝 가사 일괄 넣기」 버튼·마이크 박자 칩(2·4·8박) 포함",
+              bulk_btn == "📝 가사 일괄 넣기" and page.evaluate(
+                  "[...document.querySelectorAll('#micBeats .mbeat')].map(b => b.textContent.trim())") == ["2박", "4박", "8박"], bulk_btn)
+        page.click('#lyricBulkToggle')
+        page.wait_for_timeout(120)
+        page.fill('#lyricBulkInput', '첫 줄 가사\nSecond line lyric\n셋째 줄 가사')
+        page.click('#lyricBulkApply')
+        page.wait_for_timeout(220)
+        ly = {
+            "strip": page.eval_on_selector_all('#tabStrip .measure .mlyric', 'els=>els.map(e=>e.textContent)'),
+            "cur": page.inner_text('#curLyric').strip(),
+            "stored": page.evaluate("window.__gt.getState().lyrics"),
+        }
+        check("가사 일괄 넣기 → 타브 스트립 마디 아래 가사 줄·지금 코드 카드 가사 표시",
+              ly["strip"] == ["첫 줄 가사", "Second line lyric", "셋째 줄 가사"] and ly["cur"] == "첫 줄 가사"
+              and ly["stored"] == ly["strip"] and page.evaluate("document.getElementById('tabView').classList.contains('has-lyrics')"), ly)
+        page.click('#lyricBulkToggle')
+        page.wait_for_timeout(100)
+        page.click('#openFullSheet')
+        page.wait_for_timeout(220)
+        check("전체 악보 시트: 마디 카드마다 가사 표시",
+              page.eval_on_selector_all('#fullSheetGrid .fs-measure .fs-lyric', 'els=>els.map(e=>e.textContent)')
+              == ["첫 줄 가사", "Second line lyric", "셋째 줄 가사"])
+        page.click('#fullSheetClose')
+        page.wait_for_timeout(120)
+        page.click('#measureChips .mchip[data-m="1"]')
+        page.wait_for_timeout(180)
+        mm2 = {
+            "lbl": page.inner_text('#measureModal .lyriclbl').strip(),
+            "val": page.input_value('#measureLyricInput'),
+            "save": page.inner_text('#measureLyricSave').strip(),
+            "del": page.inner_text('#measureModalDelete').strip(),
+            "dis": page.evaluate("document.getElementById('measureModalDelete').disabled"),
+        }
+        check("마디 코드 수정 모달: 가사 입력칸·가사 저장·활성 「🗑️ 이 마디 삭제」 버튼",
+              mm2["lbl"] == "이 마디 가사 (한글/English)" and mm2["val"] == "Second line lyric"
+              and mm2["save"] == "가사 저장" and mm2["del"] == "🗑️ 이 마디 삭제" and mm2["dis"] is False, mm2)
+        page.click('#measureModalCancel')
+        page.wait_for_timeout(120)
+        # EN 모드에서 가사·삭제·박자 UI 라벨 영문 확인
+        page.click('#langSeg button[data-lang="en"]')
+        page.wait_for_timeout(260)
+        en_ui = page.evaluate("""() => ({
+            bulk: document.getElementById('lyricBulkToggle').textContent.trim(),
+            save: document.getElementById('measureLyricSave').textContent.trim(),
+            del: document.getElementById('measureModalDelete').textContent.trim(),
+            beats: [...document.querySelectorAll('#micBeats .mbeat')].map(b => b.textContent.trim()),
+            gapVal: document.getElementById('micGapVal').textContent.trim()
+        })""")
+        check("EN: Add Lyrics in Bulk · Save Lyric · Delete Measure · 2/4/8 beats · 2.4s",
+              en_ui["bulk"] == "📝 Add Lyrics in Bulk" and en_ui["save"] == "Save Lyric"
+              and en_ui["del"] == "🗑️ Delete Measure" and en_ui["beats"] == ["2 beats", "4 beats", "8 beats"]
+              and en_ui["gapVal"] == "2.4s", en_ui)
+        page.click('#langSeg button[data-lang="ko"]')
+        page.wait_for_timeout(240)
+
         # 악보 만들기 탭 · 마이크 UI
         page.click('#mainTabs button[data-main="make"]')
         page.wait_for_timeout(400)

@@ -147,6 +147,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:10p
 .diagram{display:flex;justify-content:center;margin-top:2px}
 .diagram svg{display:block;width:100%;height:auto;max-width:196px}
 .diagram.mini svg{max-width:100px}
+.curlyric{margin-top:3px;font-family:var(--read);font-size:13px;font-weight:700;line-height:1.3;color:#ffe1a1;background:rgba(240,162,58,.14);border:1px solid rgba(240,162,58,.32);border-radius:9px;padding:3px 8px;word-break:keep-all;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .cardfoot{font-size:11px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card.next .count{display:flex;align-items:baseline;justify-content:center;gap:4px;margin-top:3px}
 .countLbl{font-size:11px;color:var(--muted)}
@@ -185,6 +186,10 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:10p
 .measure .mnote{position:absolute;font-family:var(--mono);font-weight:700;font-size:12.5px;line-height:1;color:var(--cream);background:var(--board);padding:2px 4px;border-radius:5px;transform:translate(-50%,-50%);z-index:2;transition:color .08s,background .08s}
 .measure .mnote.on{color:var(--amber-ink);background:var(--brass2);box-shadow:0 0 12px rgba(248,212,136,.8)}
 .measure .mstrum.on{color:var(--amber-ink);background:var(--brass2)}
+.measure .mlyric{position:absolute;left:6px;right:6px;top:113px;font-family:var(--read);font-weight:600;font-size:11px;line-height:1.3;color:rgba(244,231,207,.82);white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all;pointer-events:none}
+.measure.cur .mlyric{color:#ffe1a1;text-shadow:0 0 8px rgba(240,162,58,.45)}
+.tabview.has-lyrics{height:176px}
+.tabview.has-lyrics .measure{height:156px}
 
 .transport{display:flex;align-items:center;gap:8px;padding:2px 2px 0}
 .tbtn{min-width:52px;min-height:48px;padding:0 11px;border-radius:13px;background:linear-gradient(180deg,#4a2d20,#35201a);color:#ffe3ad;box-shadow:0 3px 0 #1b0f0a,inset 0 0 0 1px rgba(226,171,77,.4);font-weight:700;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;transition:transform .05s}
@@ -294,6 +299,8 @@ body[data-main="practice"] .makePlayerTag{display:none!important}
 .sbtn.apply{background:linear-gradient(180deg,#f3c773,#d89a37);color:#2a1507;box-shadow:0 2px 0 #865317;font-weight:800;padding:0 18px}
 .sbtn:active{transform:translateY(1px)}
 .sbtn:disabled{opacity:.4}
+.sbtn.danger{background:#3a1a16;border:1px solid #a34a3a;color:#ffc2b3;font-weight:800}
+.sbtn.danger:disabled{background:#2a1a16;border-color:var(--line2);color:var(--muted)}
 .saverow{display:flex;gap:6px;min-width:0}
 #scoreTitle{flex:1 1 auto;min-width:0;height:46px;border-radius:11px;background:#261711;color:var(--cream);border:1px solid var(--line2);padding:0 12px;font-size:13.5px;font-weight:600}
 #scoreTitle::placeholder{color:rgba(244,231,207,.4)}
@@ -324,6 +331,12 @@ body.modal-open{overflow:hidden}
 .modalrow .spacer{flex:1 1 auto}
 .modalrow .mini-btn,.modalrow .sbtn{min-height:44px}
 .modalerr{min-height:0;font-size:11px}
+.lyricedit{display:flex;flex-direction:column;gap:4px;margin-top:6px;padding-top:6px;border-top:1px solid rgba(226,171,77,.22);min-width:0}
+.lyriclbl{font-size:10.5px;font-weight:700;color:var(--brass2);line-height:1.25}
+.lyricrow{display:flex;align-items:center;gap:6px;min-width:0}
+.lyricrow input{flex:1 1 auto;min-width:0;min-height:44px;border-radius:10px;background:#261711;border:1px solid var(--line2);color:var(--cream);padding:0 10px;font-size:13px;font-weight:600}
+.lyricrow input::placeholder{color:rgba(244,231,207,.4)}
+.lyricrow .sbtn{flex:0 0 auto}
 
 /* ---------- 전체 악보 보기 (풀스크린 시트) ---------- */
 .tabhead{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:0 2px}
@@ -359,6 +372,8 @@ body.modal-open{overflow:hidden}
 .fs-strum{grid-row:1;justify-self:center;align-self:center;font-family:var(--cond);font-weight:700;font-size:14px;line-height:1;color:var(--brass2);z-index:2}
 .fs-note{justify-self:center;align-self:center;font-family:var(--mono);font-weight:700;font-size:10px;line-height:1;color:var(--cream);background:#261711;padding:1px 2.5px;border-radius:4px;min-width:13px;text-align:center;z-index:2}
 .fs-measure.cur .fs-note{background:#3a221a}
+.fs-lyric{font-family:var(--read);font-weight:600;font-size:11px;line-height:1.3;color:rgba(244,231,207,.82);word-break:keep-all;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.fs-measure.cur .fs-lyric{color:#ffe1a1;text-shadow:0 0 8px rgba(240,162,58,.4)}
 @media (min-width:720px){
   .fs-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
   .fs-body{padding:12px 12px 16px}
@@ -428,6 +443,24 @@ select#capoSelect{min-height:44px;min-width:118px;border-radius:11px;background-
 .meter i{display:block;height:100%;width:100%;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,#6fbf7a,#e2ab4d 58%,#ff7a4d 86%,#ff4d4d);transition:transform .09s linear}
 .meter::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 7px,rgba(38,23,17,.5) 7px 8px);pointer-events:none}
 .micstat{font-size:11px;font-weight:600;color:inherit;opacity:.9}
+.micgap{display:flex;flex-direction:column;gap:5px;background:rgba(38,23,17,.94);color:var(--cream);border:1px solid var(--line2);border-radius:12px;padding:7px 10px;min-width:0}
+.micgaprow{display:flex;align-items:center;gap:8px;min-width:0}
+.micgaplbl{font-size:11px;font-weight:700;color:var(--brass2);white-space:nowrap;flex:0 0 auto}
+.micbeats{display:flex;gap:5px;margin-left:auto;min-width:0}
+.mbeat{min-height:44px;min-width:54px;padding:0 9px;border-radius:10px;background:#261711;border:1px solid var(--line2);color:var(--cream2);font-weight:800;font-size:12.5px;white-space:nowrap;transition:border-color .12s,background .12s}
+.mbeat.on{border-color:var(--amber);background:linear-gradient(180deg,#4a2d20,#35201a);color:#ffe1a1;box-shadow:0 0 0 1px rgba(240,162,58,.45)}
+.mbeat:active{transform:translateY(1px)}
+.micgapctl{display:flex;align-items:center;gap:6px;margin-left:auto}
+.micgapbtn{min-height:44px;min-width:44px;padding:0;border-radius:10px;background:#261711;border:1px solid var(--line2);color:var(--cream);font-weight:900;font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.micgapbtn:active{transform:translateY(1px)}
+.micgapbtn:disabled{opacity:.35}
+.micgapval{font-family:var(--mono);font-size:14px;font-weight:800;color:#ffe3ad;min-width:4.4em;text-align:center;white-space:nowrap}
+.miclyric{font-size:11.5px;font-weight:700;color:#bff2c8;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(38,23,17,.9);border:1px solid rgba(143,224,168,.4);border-radius:10px;padding:5px 9px}
+.lyricbulk{display:flex;flex-direction:column;gap:5px;min-width:0}
+.lyricbulkpanel{display:flex;flex-direction:column;gap:5px;background:#261711;border:1px solid var(--line2);border-radius:11px;padding:7px 8px;min-width:0}
+.lyricbulkpanel textarea{width:100%;min-height:84px;resize:vertical;border-radius:10px;background:#1c110d;border:1px solid var(--line2);color:var(--cream);padding:7px 9px;font-size:13px;line-height:1.4;font-weight:600}
+.lyricbulkpanel textarea::placeholder{color:rgba(244,231,207,.4)}
+.lyricbulkrow{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:0}
 .miclive{display:flex;flex-direction:column;gap:6px;background:rgba(38,23,17,.94);color:var(--cream);border:1px solid rgba(226,171,77,.5);border-radius:12px;padding:8px 10px}
 .micnowrow{display:flex;align-items:center;gap:8px;min-width:0}
 .micnowlbl{font-size:11px;font-weight:700;color:var(--brass2);white-space:nowrap;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
@@ -572,6 +605,25 @@ select#capoSelect{min-height:44px;min-width:118px;border-radius:11px;background-
               </div>
               <div class="microw" id="micAccumRow" role="list" aria-label="실시간으로 쌓이는 마디 목록" data-i18n-aria="micAccumAria"></div>
             </div>
+            <div class="micgap" id="micGap">
+              <div class="micgaprow">
+                <span class="micgaplbl" data-i18n="micBeatsLbl">박자</span>
+                <div class="micbeats" id="micBeats" role="group" aria-label="마디 박자 선택" data-i18n-aria="micBeatsAria">
+                  <button type="button" class="mbeat" data-beats="2" aria-pressed="false" data-i18n="micBeats2">2박</button>
+                  <button type="button" class="mbeat on" data-beats="4" aria-pressed="true" data-i18n="micBeats4">4박</button>
+                  <button type="button" class="mbeat" data-beats="8" aria-pressed="false" data-i18n="micBeats8">8박</button>
+                </div>
+              </div>
+              <div class="micgaprow">
+                <span class="micgaplbl" data-i18n="micGapLbl">마디 간격</span>
+                <div class="micgapctl">
+                  <button type="button" class="micgapbtn" id="micGapMinus" aria-label="마디 간격 줄이기" data-i18n-aria="micGapMinusAria">−</button>
+                  <span class="micgapval" id="micGapVal" aria-live="polite">2.4초</span>
+                  <button type="button" class="micgapbtn" id="micGapPlus" aria-label="마디 간격 늘리기" data-i18n-aria="micGapPlusAria">+</button>
+                </div>
+              </div>
+            </div>
+            <div class="miclyric" id="micLyric" hidden></div>
             <div class="meter" id="micMeter" role="meter" aria-label="마이크 입력 레벨" data-i18n-aria="micMeterAria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="micMeterFill"></i></div>
             <div class="micstat" id="micStat" role="status" data-i18n="micStatIdle">듣는 중…</div>
           </div>
@@ -584,6 +636,16 @@ select#capoSelect{min-height:44px;min-width:118px;border-radius:11px;background-
           </div>
           <div class="emptyhint" id="measureEmpty" data-i18n="measureEmptyInit">음원을 분석하거나 마이크로 듣고 중지하면 마디가 여기에 쌓여요. 마디를 누르면 그 마디 코드만 바꿀 수 있어요.</div>
           <div class="measuregrid" id="measureChips" role="group" aria-label="악보 마디 (눌러서 코드 수정)" data-i18n-aria="measureChipsAria"></div>
+          <div class="lyricbulk">
+            <button id="lyricBulkToggle" class="mini-btn" type="button" aria-expanded="false" aria-controls="lyricBulkPanel" data-i18n="lyricBulkBtn">📝 가사 일괄 넣기</button>
+            <div class="lyricbulkpanel" id="lyricBulkPanel" hidden>
+              <label class="lyriclbl" for="lyricBulkInput" data-i18n="lyricBulkLbl">한 줄에 한 마디씩 가사를 넣어 주세요 (1마디부터 차례대로)</label>
+              <textarea id="lyricBulkInput" rows="3" placeholder="1마디 가사&#10;2마디 가사" data-i18n-placeholder="lyricBulkPlaceholder"></textarea>
+              <div class="lyricbulkrow">
+                <button id="lyricBulkApply" class="sbtn apply" type="button" data-i18n="lyricBulkApply">가사 채우기</button>
+              </div>
+            </div>
+          </div>
           <div class="msg" id="measureMsg" role="status"></div>
           <div class="saverow">
             <input id="scoreTitle" type="text" autocomplete="off" placeholder="악보 제목 (예: 내 연습곡)" data-i18n-placeholder="scoreTitlePlaceholder" aria-label="악보 제목" data-i18n-aria="scoreTitleAria">
@@ -602,6 +664,7 @@ select#capoSelect{min-height:44px;min-width:118px;border-radius:11px;background-
       <div class="card cur" id="curCard">
         <div class="cardhead"><span class="lbl" data-i18n="curCodeLbl">지금 코드</span><span class="capoTag" id="curCapoTag" hidden></span></div>
         <div class="chordrow"><span class="chordName" id="curChordName">C</span><span class="soundTag" id="curSoundTag" hidden></span></div>
+        <div class="curlyric" id="curLyric" hidden></div>
         <div class="diagram" id="curDiagram"></div>
         <div class="cardfoot" id="curFoot">다운 4번 + 마지막 업 스트로크</div>
       </div>
@@ -731,11 +794,19 @@ select#capoSelect{min-height:44px;min-width:118px;border-radius:11px;background-
     </div>
     <div class="sheetbody">
       <div class="chordtable" id="measureChordTable" role="group" aria-label="바꿀 코드 선택" data-i18n-aria="measureChordTableAria"></div>
+      <div class="lyricedit">
+        <label class="lyriclbl" for="measureLyricInput" data-i18n="measureLyricLbl">이 마디 가사 (한글/English)</label>
+        <div class="lyricrow">
+          <input id="measureLyricInput" type="text" autocomplete="off" maxlength="120" placeholder="이 마디 가사를 적어 보세요" data-i18n-placeholder="measureLyricPlaceholder">
+          <button id="measureLyricSave" class="sbtn apply" type="button" data-i18n="measureLyricSave">가사 저장</button>
+        </div>
+      </div>
     </div>
     <div class="sheetfoot">
       <div class="modalrow">
         <span class="modalcount" id="measureModalNow" data-i18n="measureModalNowInit">지금 코드: —</span>
         <span class="spacer"></span>
+        <button id="measureModalDelete" class="sbtn danger" type="button" data-i18n="measureDeleteBtn">🗑️ 이 마디 삭제</button>
         <button id="measureModalCancel" class="sbtn ghost" type="button" data-i18n="cancelBtn">취소</button>
       </div>
       <div class="msg modalerr" id="measureModalMsg" role="status"></div>
@@ -969,10 +1040,37 @@ const I18N = {
     micRecordedMsg: '마이크로 기록한 진행 · {n}마디: {names}',
     micStoppedMsg: '듣기 중지 · {n}마디를 악보로 기록했어요. ▶ 를 누르면 악보 기준으로 재생돼요. 마디를 눌러 틀린 코드를 고칠 수 있어요.',
     micEmptyMsg: '기록된 마디가 없어 이전 악보를 그대로 두었어요.',
+    micBeatsLbl: '박자',
+    micBeatsAria: '마디 박자 선택',
+    micBeats2: '2박',
+    micBeats4: '4박',
+    micBeats8: '8박',
+    micGapLbl: '마디 간격',
+    micGapMinusAria: '마디 간격 줄이기',
+    micGapPlusAria: '마디 간격 늘리기',
+    micGapVal: '{sec}초',
+    micLyricLive: '🎤 가사 인식: {text}',
     parseEmpty: '코드 진행을 입력해 주세요. 예: C G Am Em F C Dm G',
     parseTooMany: '한 번에 64마디까지 입력할 수 있습니다.',
     parseUnsupported: '지원하지 않는 코드: “{tok}” — 예: C, Am, G7, Fmaj7, Csus4, Bb (지원: 메이저·m·7·m7·maj7·sus4)',
     measureChangedWithAudio: '{m}마디 {prev} → {name}로 수정했어요. ▶ 내 음원에 맞춰 바로 확인해 보세요.',
+    measureLyricLbl: '이 마디 가사 (한글/English)',
+    measureLyricPlaceholder: '이 마디 가사를 적어 보세요',
+    measureLyricSave: '가사 저장',
+    measureLyricSaved: '{m}마디 가사 저장 · {text}',
+    measureLyricCleared: '{m}마디 가사 지움',
+    measureLyricKept: '{m}마디 가사 · 그대로 두었어요.',
+    measureDeleteBtn: '🗑️ 이 마디 삭제',
+    measureDeleteLastHint: '마지막 1마디는 삭제할 수 없어요 · 악보에는 최소 1마디가 남아요.',
+    measureDeleted: '{m}마디 {name} 삭제 · {n}마디 남음',
+    measureDeletedWithAudio: '{m}마디 {name} 삭제 · {n}마디 남음. ▶ 내 음원에 맞춰 바로 확인해 보세요.',
+    lyricBulkBtn: '📝 가사 일괄 넣기',
+    lyricBulkLbl: '한 줄에 한 마디씩 가사를 넣어 주세요 (1마디부터 차례대로)',
+    lyricBulkPlaceholder: '1마디 가사\n2마디 가사',
+    lyricBulkApply: '가사 채우기',
+    lyricBulkDone: '{n}마디 가사를 넣었어요.',
+    lyricBulkExtra: '{n}마디까지만 반영했어요 (가사 줄이 마디 수보다 많아요).',
+    lyricBulkEmpty: '가사를 한 줄 이상 적어 주세요.',
     analysisDoneBody: '분석 완료 · 추정 BPM {bpm} · {n}마디\n{shown}{more}',
     analysisDoneBodyTrim: '분석 완료 · 추정 BPM {bpm} · {n}마디 (앞 24마디 표시)\n{shown} …'
   },
@@ -1193,10 +1291,37 @@ const I18N = {
     micRecordedMsg: 'Recorded progression · {n} measures: {names}',
     micStoppedMsg: 'Stopped · {n} measures recorded as a score. Press ▶ to play the score. Tap a measure to fix any wrong chord.',
     micEmptyMsg: 'No measures recorded, so the previous score was kept.',
+    micBeatsLbl: 'Beats',
+    micBeatsAria: 'Measure beats',
+    micBeats2: '2 beats',
+    micBeats4: '4 beats',
+    micBeats8: '8 beats',
+    micGapLbl: 'Measure length',
+    micGapMinusAria: 'Shorten measure length',
+    micGapPlusAria: 'Lengthen measure length',
+    micGapVal: '{sec}s',
+    micLyricLive: '🎤 Hearing lyrics: {text}',
     parseEmpty: 'Enter a chord progression. e.g. C G Am Em F C Dm G',
     parseTooMany: 'You can enter up to 64 measures at a time.',
     parseUnsupported: 'Unsupported chord: “{tok}” — e.g. C, Am, G7, Fmaj7, Csus4, Bb (supported: Major·m·7·m7·maj7·sus4)',
     measureChangedWithAudio: 'Measure {m}: {prev} → {name} changed. Press ▶ to check it against your audio.',
+    measureLyricLbl: 'Lyrics for this measure (Korean/English)',
+    measureLyricPlaceholder: 'Type the lyrics for this measure',
+    measureLyricSave: 'Save Lyric',
+    measureLyricSaved: 'Measure {m} lyric saved · {text}',
+    measureLyricCleared: 'Measure {m} lyric cleared',
+    measureLyricKept: 'Measure {m} lyric kept as is.',
+    measureDeleteBtn: '🗑️ Delete Measure',
+    measureDeleteLastHint: 'The last remaining measure can’t be deleted · a score keeps at least 1 measure.',
+    measureDeleted: 'Deleted measure {m} ({name}) · {n} measures left',
+    measureDeletedWithAudio: 'Deleted measure {m} ({name}) · {n} measures left. Press ▶ to check it against your audio.',
+    lyricBulkBtn: '📝 Add Lyrics in Bulk',
+    lyricBulkLbl: 'One measure per line, starting from measure 1',
+    lyricBulkPlaceholder: 'Measure 1 lyric\nMeasure 2 lyric',
+    lyricBulkApply: 'Fill Lyrics',
+    lyricBulkDone: 'Lyrics added to {n} measures.',
+    lyricBulkExtra: 'Only the first {n} measures were filled (more lyric lines than measures).',
+    lyricBulkEmpty: 'Type at least one line of lyrics.',
     analysisDoneBody: 'Analysis complete · Estimated BPM {bpm} · {n} measures\n{shown}{more}',
     analysisDoneBodyTrim: 'Analysis complete · Estimated BPM {bpm} · {n} measures (first 24 shown)\n{shown} …'
   }
@@ -1440,6 +1565,8 @@ const state = {
   modalOpenKeys: [],
   modalLastKey: '',
   editMeasure: null,
+  micBeats: 4,
+  micMeasureSec: 2.4,
   measureSelKey: '',
   activeSavedId: null,
   auditions: 0,
@@ -1479,7 +1606,10 @@ const fileInput = el('fileInput'), audioMsg = el('audioMsg');
 const micBtn = el('micBtn'), micPanel = el('micPanel'), micMeter = el('micMeter'), micMeterFill = el('micMeterFill'),
       micStat = el('micStat'), micMsg = el('micMsg'), tabHint = el('tabHint');
 const micLive = el('micLive'), micNowChord = el('micNowChord'), micRowCount = el('micRowCount'),
-      micAccumRow = el('micAccumRow'), micWave = el('micWave');
+      micAccumRow = el('micAccumRow'), micWave = el('micWave'), micLyric = el('micLyric');
+const micBeats = el('micBeats'), micGapMinus = el('micGapMinus'), micGapPlus = el('micGapPlus'), micGapVal = el('micGapVal');
+const curLyric = el('curLyric');
+const lyricBulkToggle = el('lyricBulkToggle'), lyricBulkPanel = el('lyricBulkPanel'), lyricBulkInput = el('lyricBulkInput'), lyricBulkApply = el('lyricBulkApply');
 const mainTabs = el('mainTabs'), practiceTop = el('practiceTop'), makeTop = el('makeTop');
 const makeModeTabs = el('makeModeTabs'), makeModeAudio = el('makeModeAudio'), makeModeMic = el('makeModeMic');
 const subTabs = el('subTabs'), paneChords = el('paneChords'), paneBasics = el('paneBasics');
@@ -1490,7 +1620,8 @@ const measureChips = el('measureChips'), measureCount = el('measureCount'), meas
       measureMsg = el('measureMsg'), makePlayerTag = el('makePlayerTag');
 const measureModal = el('measureModal'), measureChordTable = el('measureChordTable'), measureModalSub = el('measureModalSub'),
       measureModalNow = el('measureModalNow'), measureModalClose = el('measureModalClose'),
-      measureModalCancel = el('measureModalCancel'), measureModalMsg = el('measureModalMsg');
+      measureModalCancel = el('measureModalCancel'), measureModalMsg = el('measureModalMsg'),
+      measureModalDelete = el('measureModalDelete'), measureLyricInput = el('measureLyricInput'), measureLyricSave = el('measureLyricSave');
 const scoreTitle = el('scoreTitle'), saveScoreBtn = el('saveScoreBtn'), saveMsg = el('saveMsg'), makeSavedList = el('makeSavedList');
 const fsModal = el('fullSheetModal'), fsTitle = el('fullSheetTitle'), fsSub = el('fullSheetSub'),
       fsPlayBtn = el('fullSheetPlay'), fsCloseBtn = el('fullSheetClose'), fsBody = el('fullSheetBody'),
@@ -1568,6 +1699,7 @@ function refreshDynamicText(){
   renderSavedScores();
   renderMeasureChips();
   updateBasicInfo();
+  renderMicGapUI();
   updateVersionUI();
   updateBpmUI();
   updateSpeedUI();
@@ -1887,6 +2019,15 @@ function markMeasureChipCur(){
     el.classList.toggle('cur', Number(el.dataset.m) === cur);
   });
 }
+function updateMeasureModalDelete(){
+  const single = state.progression.length <= 1;
+  if(measureModalDelete){
+    measureModalDelete.disabled = single;
+    measureModalDelete.setAttribute('aria-disabled', single ? 'true' : 'false');
+  }
+  if(single) say(measureModalMsg, 'measureDeleteLastHint', null, 'msg modalerr');
+  else say(measureModalMsg, null, null, 'msg modalerr');
+}
 function openMeasureModal(m){
   if(m < 0 || m >= state.progression.length) return;
   if(listen.active) stopListening(true);
@@ -1897,7 +2038,8 @@ function openMeasureModal(m){
   state.measureSelKey = chordKeyOf(ch);
   say(measureModalSub, 'measureModalSub', {m: m + 1, name: ch.name});
   say(measureModalNow, 'measureModalNow', {m: m + 1, name: ch.name});
-  say(measureModalMsg, null, null, 'msg modalerr');
+  if(measureLyricInput) measureLyricInput.value = ch.lyric || '';
+  updateMeasureModalDelete();
   updateMeasureModalUI();
   measureModal.hidden = false;
   document.body.classList.add('modal-open');
@@ -1919,18 +2061,47 @@ function pickMeasureChord(key){
   if(m == null || !c || m < 0 || m >= state.progression.length){ closeMeasureModal(); return; }
   auditionChord(c);
   const prev = state.progression[m];
+  const typed = measureLyricInput ? measureLyricInput.value.trim() : (prev.lyric || '');
   if(chordKeyOf(prev) === key){
+    if(typed === (prev.lyric || '')){
+      closeMeasureModal();
+      say(measureMsg, 'measureKept', {m: m + 1, name: c.name}, 'msg');
+      return;
+    }
     closeMeasureModal();
-    say(measureMsg, 'measureKept', {m: m + 1, name: c.name}, 'msg');
+    applyMeasureChord(m, c, typed);
     return;
   }
   closeMeasureModal();
-  applyMeasureChord(m, c);
+  applyMeasureChord(m, c, typed);
 }
-function applyMeasureChord(m, c){
+function applyMeasureLyric(){
+  const m = state.editMeasure;
+  if(m == null || m < 0 || m >= state.progression.length){ closeMeasureModal(); return; }
+  const prev = state.progression[m];
+  const typed = measureLyricInput ? measureLyricInput.value.trim() : '';
+  if(typed === (prev.lyric || '')){
+    closeMeasureModal();
+    say(measureMsg, 'measureLyricKept', {m: m + 1}, 'msg');
+    return;
+  }
+  closeMeasureModal();
+  applyMeasureChord(m, prev, typed);
+}
+function applyMeasureChord(m, c, lyric){
   pauseIfPlaying();
-  const prevName = state.progression[m].name;
-  state.progression = state.progression.map((x, i) => i === m ? {pc: c.pc, quality: c.quality, name: c.name} : {pc: x.pc, quality: x.quality, name: x.name});
+  const prev = state.progression[m];
+  const prevName = prev.name;
+  const chordChanged = prevName !== c.name;
+  const nextLyric = (lyric !== undefined && lyric !== null) ? String(lyric).trim() : (prev.lyric || '');
+  state.progression = state.progression.map((x, i) => {
+    const o = i === m
+      ? {pc: c.pc, quality: c.quality, name: c.name}
+      : {pc: x.pc, quality: x.quality, name: x.name};
+    const ly = i === m ? nextLyric : (x.lyric || '');
+    if(ly) o.lyric = ly;
+    return o;
+  });
   state.presetId = null;
   state.curBeat = m * 4;
   rebuildTab();
@@ -1938,7 +2109,101 @@ function applyMeasureChord(m, c){
   renderMeasureChips();
   updateBasicInfo();
   renderSavedScores();
-  say(measureMsg, playbackSource() === 'audio' ? 'measureChangedWithAudio' : 'measureChanged', {m: m + 1, prev: prevName, name: c.name}, 'msg ok');
+  if(chordChanged){
+    say(measureMsg, playbackSource() === 'audio' ? 'measureChangedWithAudio' : 'measureChanged', {m: m + 1, prev: prevName, name: c.name}, 'msg ok');
+  } else if(nextLyric){
+    say(measureMsg, 'measureLyricSaved', {m: m + 1, text: nextLyric}, 'msg ok');
+  } else {
+    say(measureMsg, 'measureLyricCleared', {m: m + 1}, 'msg');
+  }
+}
+function deleteMeasure(m){
+  const prog = state.progression;
+  if(m == null || m < 0 || m >= prog.length) return;
+  if(prog.length <= 1){
+    say(measureModalMsg, 'measureDeleteLastHint', null, 'msg modalerr');
+    return;
+  }
+  const wasPlaying = state.playing;
+  const source = playbackSource();
+  const curB = wasPlaying ? currentBeatNow() : state.curBeat;
+  const curMeas = Math.max(0, Math.min(prog.length - 1, Math.floor(curB / 4 + 1e-9)));
+  const removed = prog[m];
+  const removedName = removed.name;
+  if(wasPlaying) pausePlay();
+  const next = prog.filter((_, i) => i !== m).map(x => {
+    const o = {pc: x.pc, quality: x.quality, name: x.name};
+    if(x.lyric) o.lyric = x.lyric;
+    return o;
+  });
+  state.progression = next;
+  state.presetId = null;
+  let nb;
+  if(wasPlaying){
+    if(curMeas > m) nb = curB - 4;
+    else if(curMeas === m) nb = m * 4;
+    else nb = curB;
+  } else {
+    nb = m * 4;
+  }
+  state.curBeat = Math.max(0, Math.min(nb, next.length * 4 - 0.0001));
+  measureModal.hidden = true;
+  if(codeModal.hidden) document.body.classList.remove('modal-open');
+  state.editMeasure = null;
+  rebuildTab();
+  updatePresetUI();
+  renderMeasureChips();
+  updateBasicInfo();
+  renderSavedScores();
+  say(measureMsg, source === 'audio' ? 'measureDeletedWithAudio' : 'measureDeleted', {m: m + 1, name: removedName, n: next.length}, 'msg ok');
+  try {
+    const c = measureChips.querySelector('.mchip[data-m="' + Math.min(m, next.length - 1) + '"]');
+    if(c) c.focus({preventScroll:true});
+  } catch(e){}
+  if(wasPlaying) startPlay();
+}
+/* ----- 가사 일괄 넣기 · 지금 코드 카드 가사 ----- */
+function setCurLyric(text){
+  if(!curLyric) return;
+  const s = (text || '').trim();
+  curLyric.hidden = !s;
+  curLyric.textContent = s;
+}
+function updateLyricBulkUI(){
+  if(!lyricBulkToggle || !lyricBulkPanel) return;
+  lyricBulkToggle.setAttribute('aria-expanded', lyricBulkPanel.hidden ? 'false' : 'true');
+}
+function toggleLyricBulk(){
+  if(!lyricBulkPanel) return;
+  const willOpen = lyricBulkPanel.hidden;
+  lyricBulkPanel.hidden = !willOpen;
+  if(willOpen && lyricBulkInput){
+    const cur = state.progression.map(c => c.lyric || '').join('\n').replace(/\n+$/, '');
+    if(cur.trim()) lyricBulkInput.value = cur;
+  }
+  updateLyricBulkUI();
+}
+function applyBulkLyrics(){
+  const n = state.progression.length;
+  if(!n){ say(measureMsg, 'saveEmptyErr', null, 'msg err'); return; }
+  const raw = lyricBulkInput ? lyricBulkInput.value : '';
+  const lines = raw.split(/\r?\n/);
+  const useful = lines.slice(0, n);
+  if(!useful.some(l => l.trim() !== '')){ say(measureMsg, 'lyricBulkEmpty', null, 'msg err'); return; }
+  const filled = useful.filter(l => l.trim() !== '').length;
+  const over = lines.slice(n).some(l => l.trim() !== '');
+  state.progression = state.progression.map((x, i) => {
+    const o = {pc: x.pc, quality: x.quality, name: x.name};
+    const ly = (useful[i] || '').trim();
+    if(ly) o.lyric = ly;
+    return o;
+  });
+  state.presetId = null;
+  rebuildTab();
+  updatePresetUI();
+  renderMeasureChips();
+  updateBasicInfo();
+  say(measureMsg, over ? 'lyricBulkExtra' : 'lyricBulkDone', {n: over ? n : filled}, 'msg ok');
 }
 
 /* ----- 전체 악보 보기 (풀스크린 시트) ----- */
@@ -2057,6 +2322,12 @@ function buildFullSheetGrid(){
       tabEl.appendChild(el);
     });
     card.appendChild(tabEl);
+    if(md.lyric){
+      const ly = document.createElement('div');
+      ly.className = 'fs-lyric';
+      ly.textContent = md.lyric;
+      card.appendChild(ly);
+    }
     card.addEventListener('click', () => fsSeekTo(m));
     card.addEventListener('keydown', e => {
       if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fsSeekTo(m); }
@@ -2169,7 +2440,7 @@ function saveMyScore(){
     scoreTitle.value = title;
   }
   const id = state.activeSavedId || ('s' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
-  const item = {id, title, chords: names, version: state.version, capo: state.capo, bpm: state.bpm, savedAt: new Date().toISOString()};
+  const item = {id, title, chords: names, lyrics: state.progression.map(c => c.lyric || ''), version: state.version, capo: state.capo, bpm: state.bpm, savedAt: new Date().toISOString()};
   try {
     localStorage.setItem(SCORE_PREFIX + id, JSON.stringify(item));
     state.activeSavedId = id;
@@ -2184,6 +2455,9 @@ function loadSavedScore(id){
   if(!item) return;
   const r = parseProgression((item.chords || []).join(' '));
   if(!r.ok) return;
+  if(Array.isArray(item.lyrics)){
+    r.chords.forEach((c, i) => { const ly = item.lyrics[i]; if(ly) c.lyric = String(ly).trim(); });
+  }
   pauseIfPlaying();
   if(listen.active) stopListening(false);
   clearAudioState();
@@ -2394,7 +2668,7 @@ function buildTabData(){
     if(altIdx < 0) altIdx = bassIdx;
 
     const baseB = m * 4;
-    const md = {b: baseB, chordLabel: step.shapeName, soundLabel: step.soundName, notes: [], strums: [], el: null};
+    const md = {b: baseB, chordLabel: step.shapeName, soundLabel: step.soundName, lyric: (ch.lyric || ''), notes: [], strums: [], el: null};
     const mk = (off, dur, si, kind, dir, ord) => {
       if(si < 0 || si > 5) return null;
       const fret = sf[si];
@@ -2498,12 +2772,19 @@ function renderTabStrip(){
     mEl.addEventListener('keydown', e => {
       if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); seekUser(m * 4); }
     });
+    if(md.lyric){
+      const ly = document.createElement('div');
+      ly.className = 'mlyric';
+      ly.textContent = md.lyric;
+      mEl.appendChild(ly);
+    }
     md.el = mEl;
     frag.appendChild(mEl);
   });
   strip.innerHTML = '';
   strip.style.width = (tab.measures.length * MW) + 'px';
   strip.appendChild(frag);
+  if(tabView) tabView.classList.toggle('has-lyrics', tab.measures.some(md => !!md.lyric));
   if(fsModal && !fsModal.hidden) renderFullSheet();
 }
 
@@ -2524,6 +2805,7 @@ function renderEmptyStage(){
   countdownEl.textContent = '0'; countdownEl.dataset.beats = '0';
   countFill.style.width = '0%';
   nextCard.classList.remove('imminent', 'listening');
+  setCurLyric('');
   playBtn.disabled = true;
   playBtn.setAttribute('aria-label', t('playAria'));
   markMeasureChipCur();
@@ -2543,6 +2825,7 @@ function renderStage(m){
     curSoundTag.hidden = true; curCapoTag.hidden = true;
   }
   curDiagram.innerHTML = chordSVG(cur.shape, cur.shapeName, false);
+  setCurLyric(prog[m].lyric || '');
   curFoot.textContent = state.mainTab === 'make'
     ? (playbackSource() === 'audio' ? t('stageFootAudio') : t('srcScore'))
     : versionHint(state.version);
@@ -2933,7 +3216,12 @@ function pauseIfPlaying(){
 }
 function applyProgression(chords, opts){
   opts = opts || {};
-  state.progression = chords.map(c => ({pc: c.pc, quality: c.quality, name: c.name}));
+  state.progression = chords.map(c => {
+    const o = {pc: c.pc, quality: c.quality, name: c.name};
+    const ly = c.lyric != null ? String(c.lyric).trim() : '';
+    if(ly) o.lyric = ly;
+    return o;
+  });
   state.presetId = opts.presetId || null;
   state.activeSavedId = opts.savedId || null;
   state.curBeat = 0;
@@ -3219,8 +3507,8 @@ const MIC_TICK_MS = 200;
 const MIC_FFT = 4096;
 const MIC_MIN_SCORE = 0.45;   // 코드 템플릿 신뢰도 하한 (실제 마이크·스피커 소리도 잡히게 완화)
 const MIC_RMS_GATE = 0.0015;  // 완전 무음만 쉬는 입력 하한 (-56 dBFS)
-const MIC_MIN_MEASURE = 0.85; // 코드가 바뀌었을 때 직전 마디를 앞당겨 확정하는 최소 길이(초)
-const MIC_MEAS_MIN = 1.2, MIC_MEAS_MAX = 1.8; // 마디 길이 1.2~1.8초
+const MIC_GAP_MIN = 0.8, MIC_GAP_MAX = 8.0, MIC_GAP_STEP = 0.2; // 마디 간격(초) 미세 조절 범위·단위
+const MIC_BEAT_SEC = 0.6;     // 4박 = 2.4초 기준 (1박 = 0.6초)
 const MIC_QUALS = ['maj','min','7','m7','maj7'];
 const MIC_TEMPLATES = (function(){
   const defs = {
@@ -3251,12 +3539,12 @@ const listen = {
   active: false, starting: false,
   stream: null, srcNode: null, analyser: null,
   freqBuf: null, timeBuf: null, sampleRate: 48000,
-  timer: 0, startedAt: 0, measureDur: 1.8, measureIdx: 0, measureStartAt: 0,
-  recorded: [], votes: new Map(),
+  timer: 0, startedAt: 0, measureDur: 2.4, measureIdx: 0, measureStartAt: 0,
+  recorded: [], votes: new Map(), lyrics: {},
   curChord: null, pending: null, pendingCount: 0,
   smooth: new Float32Array(12),
   level: 0, touched: false, sig: '',
-  noise: 0.001, rowSig: '', rowLen: 0,
+  noise: 0.001, rowSig: '', rowLen: 0, recLen: 0,
   snapshot: null
 };
 
@@ -3280,9 +3568,46 @@ function updateMeter(level){
 function resetMicLive(){
   listen.rowSig = null;
   listen.rowLen = 0;
+  listen.recLen = 0;
   if(micAccumRow) micAccumRow.innerHTML = '';
   if(micNowChord){ micNowChord.textContent = '…'; micNowChord.classList.remove('on'); micNowChord.classList.add('waiting'); }
+  if(micLyric){ micLyric.hidden = true; micLyric.textContent = ''; }
   say(micRowCount, 'micRowCount', {n: 0});
+}
+/* ----- 마이크 마디 간격: 박자 선택(2·4·8박) + 초 단위 미세 조절 ----- */
+function clampMicGap(sec){ return Math.max(MIC_GAP_MIN, Math.min(MIC_GAP_MAX, Math.round(sec * 10) / 10)); }
+function renderMicGapUI(){
+  if(micBeats) micBeats.querySelectorAll('.mbeat').forEach(b => {
+    const on = Number(b.dataset.beats) === state.micBeats;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  if(micGapVal) say(micGapVal, 'micGapVal', {sec: state.micMeasureSec.toFixed(1)});
+  if(micGapMinus) micGapMinus.disabled = state.micMeasureSec <= MIC_GAP_MIN + 1e-6;
+  if(micGapPlus) micGapPlus.disabled = state.micMeasureSec >= MIC_GAP_MAX - 1e-6;
+}
+function applyMicTiming(){
+  listen.measureDur = state.micMeasureSec;
+  if(listen.active){
+    // 간격을 바꾸면 지금 마디의 투표 창을 새로 시작한다(조기 커밋 없이 새 간격으로 집계)
+    listen.votes.clear();
+    listen.measureStartAt = performance.now();
+    listen.touched = false;
+    speechResetSegment();
+    syncListenTimeline(true);
+  }
+}
+function setMicBeats(n){
+  if(n !== 2 && n !== 4 && n !== 8) return;
+  state.micBeats = n;
+  state.micMeasureSec = clampMicGap(n * MIC_BEAT_SEC);
+  renderMicGapUI();
+  applyMicTiming();
+}
+function nudgeMicGap(dir){
+  state.micMeasureSec = clampMicGap(state.micMeasureSec + dir * MIC_GAP_STEP);
+  renderMicGapUI();
+  applyMicTiming();
 }
 function renderMicLive(force){
   if(!micLive || !micAccumRow) return;
@@ -3295,9 +3620,10 @@ function renderMicLive(force){
   say(micRowCount, 'micRowCount', {n: list.length});
   const sig = list.map(function(c){ return c.name; }).join('|');
   if(!force && sig === listen.rowSig) return;
-  const grew = force ? false : (list.length > listen.rowLen);
+  const grew = force ? false : (list.length > listen.rowLen || listen.recorded.length > listen.recLen);
   listen.rowSig = sig;
   listen.rowLen = list.length;
+  listen.recLen = listen.recorded.length;
   micAccumRow.innerHTML = '';
   if(!list.length){
     const em = document.createElement('span');
@@ -3339,14 +3665,30 @@ function setListenChrome(on){
   countUnitEl.textContent = on ? t('micCountUnit') : t('countUnit');
   if(!on) resetMicLive();
 }
+function currentMeasureLeader(){
+  if(!listen.votes.size) return null;
+  const name = voteLeader();
+  if(!name) return null;
+  const ch = parseChordToken(name);
+  return ch ? {pc: ch.pc, quality: ch.quality, name: ch.name} : null;
+}
 function listenTimeline(){
   const list = listen.recorded.slice();
-  if(listen.touched && listen.curChord) list.push(listen.curChord);
+  const lead = currentMeasureLeader();
+  if(lead) list.push(lead);
   return list;
 }
+function listenTimelineWithLyrics(){
+  return listenTimeline().map(function(c, i){
+    const o = {pc: c.pc, quality: c.quality, name: c.name};
+    const ly = listen.lyrics && listen.lyrics[i];
+    if(ly) o.lyric = ly;
+    return o;
+  });
+}
 function syncListenTimeline(force){
-  const list = listenTimeline();
-  const sig = list.map(function(c){ return c.name; }).join('|');
+  const list = listenTimelineWithLyrics();
+  const sig = list.map(function(c){ return c.name + '|' + (c.lyric || ''); }).join('||');
   if(tabHint){
     if(listen.active && !list.length) tabHint.hidden = false; else tabHint.hidden = true;
   }
@@ -3385,6 +3727,8 @@ function renderLiveStage(){
     el('curCard').dataset.chord = '';
   }
   curFoot.textContent = t('micFoot');
+  const lg = state.progression.length ? state.progression[state.progression.length - 1] : null;
+  setCurLyric(lg && lg.lyric ? lg.lyric : '');
   headBar.textContent = n ? (n + '/' + n) : '0/0';
   nextCard.dataset.chord = '';
   nextSoundTag.hidden = true;
@@ -3399,29 +3743,30 @@ function updateListenStatus(){
   const n = state.progression.length;
   countdownEl.textContent = String(n);
   countdownEl.dataset.beats = String(n);
-  const elapsed = Math.max(0, (performance.now() - listen.startedAt) / 1000);
-  const inMeasure = listen.measureDur > 0 ? (elapsed % listen.measureDur) / listen.measureDur : 0;
-  countFill.style.width = Math.max(0, Math.min(100, inMeasure * 100)).toFixed(1) + '%';
+  const inMeasure = listen.measureDur > 0 ? Math.max(0, Math.min(1, (performance.now() - listen.measureStartAt) / 1000 / listen.measureDur)) : 0;
+  countFill.style.width = (inMeasure * 100).toFixed(1) + '%';
   const chordTxt = listen.curChord ? listen.curChord.name : '…';
   say(micStat, 'micStatLive', {chord: chordTxt, n: n});
   renderMicLive();
 }
 function voteLeader(){
-  let bestName = null, bestN = 0;
-  listen.votes.forEach(function(cnt, name){
-    if(cnt >= bestN){ bestN = cnt; bestName = name; }
+  let bestName = null, bestW = -1;
+  listen.votes.forEach(function(w, name){
+    if(w > bestW){ bestW = w; bestName = name; }
   });
   return bestName;
 }
-function commitMeasure(keepTouched){
+function commitMeasure(){
   if(listen.votes.size){
     const bestName = voteLeader();
     const ch = bestName ? parseChordToken(bestName) : null;
     if(ch) listen.recorded.push({pc: ch.pc, quality: ch.quality, name: ch.name});
     listen.votes.clear();
   }
-  if(!keepTouched) listen.touched = false;
+  speechResetSegment();
   listen.measureStartAt = performance.now();
+  listen.measureIdx++;
+  listen.touched = false;
 }
 function computeChromaFromSpectrum(freqDb, fftSize, sampleRate){
   // 4096 FFT(48kHz)는 저음역 빈 간격이 넓어(11.7Hz) 빈을 반음에 바로 배정하면 이웃 반음으로 샌다.
@@ -3498,11 +3843,11 @@ function listenTick(){
   if(rms < MIC_RMS_GATE * 1.5) listen.noise += (rms - listen.noise) * 0.2;
   const gate = Math.max(MIC_RMS_GATE, Math.min(0.02, listen.noise * 2.5));
 
-  // 2) 마디 경계(타이머) → 이번 마디의 다수 코드를 타임라인에 커밋
+  // 2) 마디 경계(타이머) → 이번 마디 동안의 신뢰도 가중 투표에서 가장 지배적인 코드 1개만 커밋
+  //    (조기 커밋 없음: 코드가 바뀌어도 마디 창이 끝나야 확정한다)
   let inMeasure = (now - listen.measureStartAt) / 1000;
   if(inMeasure >= listen.measureDur){
-    commitMeasure(false);
-    listen.measureStartAt = now;
+    commitMeasure();
     inMeasure = 0;
   }
 
@@ -3528,22 +3873,13 @@ function listenTick(){
         listen.pendingCount = 1;
       }
       const need = (prevName === m.name) ? 1 : ((m.score >= 0.88) ? 1 : 2);
-      if(prevName === m.name){
-        // 같은 코드 유지: 이번 마디 투표를 계속 쌓는다
+      const accepted = (prevName === m.name) || (listen.pendingCount >= need);
+      if(accepted){
+        // 지금 들리는 코드는 즉시 갱신하고, 이번 마디 창의 신뢰도 가중 투표에 점수를 더한다
         listen.touched = true;
-        listen.votes.set(m.name, (listen.votes.get(m.name) || 0) + 1);
-      } else if(listen.pendingCount >= need){
-        // 새 코드 확정 → 지금 들리는 코드 즉시 교체, 코드가 바뀌었으면 직전 마디를 앞당겨 확정
-        if(inMeasure >= MIC_MIN_MEASURE && listen.votes.size){
-          const leader = voteLeader();
-          if(leader && leader !== m.name){
-            commitMeasure(true);
-            inMeasure = 0;
-          }
-        }
-        listen.touched = true;
-        listen.curChord = {pc: m.pc, quality: m.quality, name: m.name, score: m.score};
-        listen.votes.set(m.name, (listen.votes.get(m.name) || 0) + 1);
+        if(prevName !== m.name) listen.curChord = {pc: m.pc, quality: m.quality, name: m.name, score: m.score};
+        else listen.curChord.score = m.score;
+        listen.votes.set(m.name, (listen.votes.get(m.name) || 0) + m.score);
       }
     } else {
       listen.pending = null;
@@ -3555,6 +3891,83 @@ function listenTick(){
     for(let i = 0; i < 12; i++) listen.smooth[i] *= 0.85;
   }
   syncListenTimeline();
+}
+/* ----- 실시간 가사 인식 시도 (SpeechRecognition/webkitSpeechRecognition) -----
+   지원하면 현재 언어(ko-KR / en-US)로 들리는 구절을 현재 마디 lyric에 채운다.
+   미지원·차단·오류는 조용히 무시하고 코드 인식은 절대 멈추지 않는다. */
+const speech = { rec: null, active: false, failed: false, committed: '', interim: '', restarts: 0 };
+function speechCtor(){
+  try { return ((typeof window !== 'undefined') && (window.SpeechRecognition || window.webkitSpeechRecognition)) || null; }
+  catch(e){ return null; }
+}
+function showMicLyric(text){
+  if(!micLyric) return;
+  const s = (text || '').trim();
+  if(!s){ micLyric.hidden = true; micLyric.textContent = ''; return; }
+  micLyric.hidden = false;
+  micLyric.textContent = t('micLyricLive', {text: s});
+}
+function speechResetSegment(){
+  speech.committed = '';
+  speech.interim = '';
+}
+function stopSpeechLyric(){
+  speech.active = false;
+  const rec = speech.rec;
+  speech.rec = null;
+  if(rec){
+    try { rec.onresult = null; rec.onerror = null; rec.onend = null; rec.stop(); } catch(e){}
+  }
+  speechResetSegment();
+  speech.restarts = 0;
+  showMicLyric('');
+}
+function handleSpeechResult(ev){
+  if(!ev || !ev.results) return;
+  let fin = '', intr = '';
+  for(let i = ev.resultIndex || 0; i < ev.results.length; i++){
+    const res = ev.results[i];
+    const txt = (res && res[0] && res[0].transcript != null) ? String(res[0].transcript) : '';
+    if(!txt) continue;
+    if(res.isFinal) fin += txt; else intr += txt;
+  }
+  if(fin) speech.committed = (speech.committed + ' ' + fin).replace(/\s+/g, ' ').trim();
+  speech.interim = intr.replace(/\s+/g, ' ').trim();
+  const text = (speech.committed + ' ' + speech.interim).replace(/\s+/g, ' ').trim();
+  if(!text) return;
+  const idx = listen.recorded.length;
+  listen.lyrics[idx] = text;
+  showMicLyric(text);
+  syncListenTimeline();
+}
+function startSpeechLyric(){
+  if(speech.active || speech.failed || !listen.active) return;
+  const SR = speechCtor();
+  if(!SR) return;
+  try {
+    const rec = new SR();
+    rec.lang = (lang === 'en') ? 'en-US' : 'ko-KR';
+    rec.continuous = true;
+    rec.interimResults = true;
+    try { rec.maxAlternatives = 1; } catch(e){}
+    rec.onresult = function(ev){ try { handleSpeechResult(ev); } catch(e){} };
+    rec.onerror = function(){ speech.failed = true; };
+    rec.onend = function(){
+      if(!speech.active) return;
+      speech.rec = null; speech.active = false;
+      if(listen.active && !speech.failed && speech.restarts < 8){
+        speech.restarts++;
+        setTimeout(function(){ if(listen.active) startSpeechLyric(); }, 350);
+      }
+    };
+    speech.rec = rec;
+    speech.active = true;
+    rec.start();
+  } catch(e){
+    speech.active = false;
+    speech.rec = null;
+    speech.failed = true;
+  }
 }
 function stopStreamTracks(stream){
   try {
@@ -3607,7 +4020,7 @@ async function startListening(){
 
     pauseIfPlaying();
     listen.snapshot = {
-      progression: state.progression.map(function(c){ return {pc: c.pc, quality: c.quality, name: c.name}; }),
+      progression: state.progression.map(function(c){ return {pc: c.pc, quality: c.quality, name: c.name, lyric: c.lyric || ''}; }),
       presetId: state.presetId,
       savedId: state.activeSavedId
     };
@@ -3621,6 +4034,7 @@ async function startListening(){
     listen.sampleRate = ctx.sampleRate || 48000;
     listen.recorded = [];
     listen.votes = new Map();
+    listen.lyrics = {};
     listen.curChord = null;
     listen.pending = null;
     listen.pendingCount = 0;
@@ -3631,16 +4045,19 @@ async function startListening(){
     listen.startedAt = performance.now();
     listen.measureIdx = 0;
     listen.measureStartAt = listen.startedAt;
-    listen.measureDur = Math.max(MIC_MEAS_MIN, Math.min(MIC_MEAS_MAX, 4 * 60 / Math.max(30, state.bpm)));
+    listen.measureDur = state.micMeasureSec;
     listen.noise = 0.001;
     listen.rowSig = null;
     listen.rowLen = 0;
+    listen.recLen = 0;
     setListenChrome(true);
     updateMeter(0);
     say(micStat, 'micStatLive', {chord: '…', n: 0});
     setMicMsg('micLiveMsg', null, 'msg miclive', 'live');
     syncListenTimeline(true);
     listen.timer = setInterval(listenTick, MIC_TICK_MS);
+    speech.failed = false; speech.restarts = 0;
+    startSpeechLyric();
   } catch(err){
     listen.starting = false;
     stopStreamTracks(stream);
@@ -3657,8 +4074,14 @@ function stopListening(apply){
   if(!listen.active) return;
   listen.active = false;
   if(listen.timer){ clearInterval(listen.timer); listen.timer = 0; }
-  if(apply && listen.touched) commitMeasure();
-  const recorded = listen.recorded.slice();
+  if(apply) commitMeasure();
+  stopSpeechLyric();
+  const recorded = listen.recorded.map(function(c, i){
+    const o = {pc: c.pc, quality: c.quality, name: c.name};
+    const ly = listen.lyrics && listen.lyrics[i];
+    if(ly) o.lyric = ly;
+    return o;
+  });
   const snapshot = listen.snapshot;
   try { if(listen.srcNode && listen.srcNode.disconnect) listen.srcNode.disconnect(); } catch(_e){}
   try { if(listen.analyser && listen.analyser.disconnect) listen.analyser.disconnect(); } catch(_e){}
@@ -3666,9 +4089,10 @@ function stopListening(apply){
   listen.stream = null; listen.srcNode = null; listen.analyser = null;
   listen.freqBuf = null; listen.timeBuf = null;
   listen.pending = null; listen.pendingCount = 0;
-  listen.curChord = null; listen.recorded = []; listen.votes = new Map();
+  listen.curChord = null; listen.recorded = []; listen.votes = new Map(); listen.lyrics = {};
   listen.level = 0; listen.touched = false; listen.sig = '';
   listen.measureStartAt = 0; listen.noise = 0.001;
+  listen.recLen = 0;
   listen.snapshot = null;
   updateMeter(0);
   tabHint.hidden = true;
@@ -3808,6 +4232,17 @@ micBtn.addEventListener('click', () => {
   } catch(e){}
   startListening();
 });
+if(micBeats) micBeats.addEventListener('click', e => {
+  const b = e.target.closest('.mbeat'); if(!b) return;
+  setMicBeats(Number(b.dataset.beats));
+});
+if(micGapMinus) micGapMinus.addEventListener('click', () => nudgeMicGap(-1));
+if(micGapPlus) micGapPlus.addEventListener('click', () => nudgeMicGap(1));
+if(lyricBulkToggle) lyricBulkToggle.addEventListener('click', toggleLyricBulk);
+if(lyricBulkApply) lyricBulkApply.addEventListener('click', applyBulkLyrics);
+if(measureModalDelete) measureModalDelete.addEventListener('click', () => { if(state.editMeasure != null) deleteMeasure(state.editMeasure); });
+if(measureLyricSave) measureLyricSave.addEventListener('click', applyMeasureLyric);
+if(measureLyricInput) measureLyricInput.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); applyMeasureLyric(); } });
 window.addEventListener('resize', () => { updateVisuals(); });
 
 // 디버그/테스트용 읽기 전용 훅
@@ -3831,9 +4266,12 @@ window.__gt = {
     version: state.version, capo: state.capo, bpm: state.bpm, speed: state.speed,
     metronome: state.metronome, source: playbackSource(), playing: state.playing,
     editMeasure: state.editMeasure, measureModalOpen: !measureModal.hidden,
+    measureDeleteDisabled: measureModalDelete ? measureModalDelete.disabled : null,
     makePlayerTag: makePlayerTag ? makePlayerTag.textContent : '',
     curBeat: state.curBeat, totalBeats: state.totalBeats,
     progression: state.progression.map(c => c.name),
+    lyrics: state.progression.map(c => c.lyric || ''),
+    curLyric: (curLyric && !curLyric.hidden) ? curLyric.textContent : '',
     measures: state.tab.measures.length,
     noteCount: state.tab.notes.length,
     strumCount: state.tab.strums.length,
@@ -3852,6 +4290,10 @@ window.__gt = {
       message: micMsg.textContent,
       kind: micMsg.dataset.kind || '',
       measureDur: listen.measureDur,
+      beats: state.micBeats,
+      gapSec: state.micMeasureSec,
+      lyrics: listen.lyrics ? Object.keys(listen.lyrics).sort((a, b) => Number(a) - Number(b)).map(k => listen.lyrics[k]) : [],
+      lyricText: (micLyric && !micLyric.hidden) ? micLyric.textContent : '',
       liveNow: micNowChord ? micNowChord.textContent : '',
       liveRow: micAccumRow ? Array.from(micAccumRow.querySelectorAll('.macc .maccname')).map(e => e.textContent) : []
     }
@@ -3892,6 +4334,7 @@ window.__gt = {
   renderMyChords();
   renderSavedScores();
   renderMakeMode();
+  renderMicGapUI();
   renderMeasureChips();
   updateBasicInfo();
   setPlayIcon();
