@@ -94,6 +94,9 @@ def main():
     check("본문(스타일~스크립트) 글자 단위 동일", src.split('<style>', 1)[1].split('<!-- Cloudflare Web Analytics -->')[0]
           == mini.split('<style>', 1)[1].split('</body>')[0])
     check("<title> 기타 코드·타브 연습 유지", "<title>기타 코드·타브 연습</title>" in src)
+    check("index: 실시간 가사 인식(SpeechRecognition) 제거 · 실시간 라이브 마이크 우선(첫 번째 · 기본 모드 mic)",
+          "SpeechRecognition" not in src and "webkitSpeechRecognition" not in src and "micLyric" not in src
+          and src.index('data-mode="mic"') < src.index('data-mode="audio"') and "makeMode: 'mic'" in src)
 
     # ---------- 2. 로컬 서버 + 모바일 렌더링 ----------
     handler = functools.partial(QuietHandler, directory=str(WEB))
@@ -236,6 +239,15 @@ def main():
         # 악보 만들기 탭 · 마이크 UI
         page.click('#mainTabs button[data-main="make"]')
         page.wait_for_timeout(400)
+        mk0 = page.evaluate("""() => {
+            const tabs = [...document.querySelectorAll('#makeModeTabs .stab')];
+            return { labels: tabs.map(b => b.textContent.trim()), on: tabs.filter(b => b.classList.contains('on')).map(b => b.dataset.mode),
+                     mode: window.__gt.getState().makeMode, micVisible: !!document.getElementById('makeModeMic').getClientRects().length,
+                     audioHidden: document.getElementById('makeModeAudio').hidden, micMsg: document.getElementById('micMsg').textContent.trim() };
+        }""")
+        check("악보 만들기: 토글 순서 = 실시간 라이브 마이크(첫 번째·기본 선택) | 내 음원 · 마이크 패널 바로 표시",
+              mk0["labels"] == ["실시간 라이브 마이크로 듣기", "내 음원으로 듣기"] and mk0["on"] == ["mic"] and mk0["mode"] == "mic"
+              and mk0["micVisible"] and mk0["audioHidden"] and "끊김" in mk0["micMsg"], mk0)
         page.click('#makeModeMicBtn')
         page.wait_for_timeout(350)
         mic = page.evaluate("""() => {

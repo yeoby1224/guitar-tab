@@ -455,7 +455,6 @@ select#capoSelect{min-height:44px;min-width:118px;border-radius:11px;background-
 .micgapbtn:active{transform:translateY(1px)}
 .micgapbtn:disabled{opacity:.35}
 .micgapval{font-family:var(--mono);font-size:14px;font-weight:800;color:#ffe3ad;min-width:4.4em;text-align:center;white-space:nowrap}
-.miclyric{font-size:11.5px;font-weight:700;color:#bff2c8;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(38,23,17,.9);border:1px solid rgba(143,224,168,.4);border-radius:10px;padding:5px 9px}
 .lyricbulk{display:flex;flex-direction:column;gap:5px;min-width:0}
 .lyricbulkpanel{display:flex;flex-direction:column;gap:5px;background:#261711;border:1px solid var(--line2);border-radius:11px;padding:7px 8px;min-width:0}
 .lyricbulkpanel textarea{width:100%;min-height:84px;resize:vertical;border-radius:10px;background:#1c110d;border:1px solid var(--line2);color:var(--cream);padding:7px 9px;font-size:13px;line-height:1.4;font-weight:600}
@@ -576,11 +575,11 @@ select#capoSelect{min-height:44px;min-width:118px;border-radius:11px;background-
         <button id="previewJump" class="mini-btn" type="button" data-i18n="previewJump">미리보기 · 연주 ↓</button>
       </div>
       <div class="subtabs make-modes" id="makeModeTabs" role="tablist" aria-label="악보 만들기 듣기 방식" data-i18n-aria="makeModeTabsAria">
-        <button class="stab on" id="makeModeAudioBtn" data-mode="audio" type="button" role="tab" aria-selected="true" aria-controls="makeModeAudio" data-i18n="makeModeAudioBtn">내 음원으로 듣기</button>
-        <button class="stab" id="makeModeMicBtn" data-mode="mic" type="button" role="tab" aria-selected="false" aria-controls="makeModeMic" data-i18n="makeModeMicBtn">실시간 라이브 마이크로 듣기</button>
+        <button class="stab on" id="makeModeMicBtn" data-mode="mic" type="button" role="tab" aria-selected="true" aria-controls="makeModeMic" data-i18n="makeModeMicBtn">실시간 라이브 마이크로 듣기</button>
+        <button class="stab" id="makeModeAudioBtn" data-mode="audio" type="button" role="tab" aria-selected="false" aria-controls="makeModeAudio" data-i18n="makeModeAudioBtn">내 음원으로 듣기</button>
       </div>
       <div class="make-grid">
-        <div class="makeblock make-audio" id="makeModeAudio" role="tabpanel" aria-labelledby="makeModeAudioBtn">
+        <div class="makeblock make-audio" id="makeModeAudio" role="tabpanel" aria-labelledby="makeModeAudioBtn" hidden>
           <div class="blkhead" data-i18n="makeModeAudioBtn">내 음원으로 듣기</div>
           <div class="srcrow">
             <label class="filebtn" for="fileInput" data-i18n="fileBtnLabel">음원 파일 선택 (mp3 · wav · m4a)</label>
@@ -589,7 +588,7 @@ select#capoSelect{min-height:44px;min-width:118px;border-radius:11px;background-
           <div class="msg" id="audioMsg" role="status" data-i18n="audioMsgInit">파일을 고르면 추정 BPM과 마디별 코드 타임라인을 분석합니다.</div>
           <p class="fine" data-i18n="audioFine">▶ 를 누르면 내 음원이 실제로 재생되면서 아래 악보(지금 마디 코드 · 손가락 운지도 · 스크롤 타브)가 음악에 맞춰 함께 흘러가요.</p>
         </div>
-        <div class="makeblock make-mic" id="makeModeMic" role="tabpanel" aria-labelledby="makeModeMicBtn" hidden>
+        <div class="makeblock make-mic" id="makeModeMic" role="tabpanel" aria-labelledby="makeModeMicBtn">
           <div class="blkhead" data-i18n="makeModeMicBtn">실시간 라이브 마이크로 듣기</div>
           <button class="micbtn" id="micBtn" type="button" aria-pressed="false" data-state="idle" data-i18n="micBtnIdle">🎙️ 마이크 실시간 듣기</button>
           <div class="micpanel" id="micPanel" hidden>
@@ -623,11 +622,10 @@ select#capoSelect{min-height:44px;min-width:118px;border-radius:11px;background-
                 </div>
               </div>
             </div>
-            <div class="miclyric" id="micLyric" hidden></div>
             <div class="meter" id="micMeter" role="meter" aria-label="마이크 입력 레벨" data-i18n-aria="micMeterAria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="micMeterFill"></i></div>
             <div class="micstat" id="micStat" role="status" data-i18n="micStatIdle">듣는 중…</div>
           </div>
-          <div class="msg" id="micMsg" role="status" data-i18n="micMsgInit">듣기 시작을 누르고 스피커 음악이나 기타 소리를 들려주면, 여기 지금 들리는 코드와 마디가 실시간으로 쌓여요. 중지하면 악보로 확정돼요.</div>
+          <div class="msg" id="micMsg" role="status" data-i18n="micMsgInit">듣기 시작을 누르고 스피커 음악이나 기타 소리를 들려주면, 지금 들리는 코드가 끊김 없이 가볍게 마디로 쌓여요. 중지하면 악보로 확정되고, 가사는 악보 아래에서 직접 넣을 수 있어요.</div>
         </div>
         <div class="makeblock make-score" id="makeScoreBlock">
           <div class="pickhead">
@@ -946,7 +944,7 @@ const I18N = {
     hintBossa: '베이스 1·3박 + 당김음 화음 컴핑',
     myChordsInit: '내 코드 {n}개 · 코드를 누르면 선택한 진행에 이어서 연결돼요',
     audioMsgInit: '파일을 고르면 추정 BPM과 마디별 코드 타임라인을 분석합니다.',
-    micMsgInit: '듣기 시작을 누르고 스피커 음악이나 기타 소리를 들려주면, 여기 지금 들리는 코드와 마디가 실시간으로 쌓여요. 중지하면 악보로 확정돼요.',
+    micMsgInit: '듣기 시작을 누르고 스피커 음악이나 기타 소리를 들려주면, 지금 들리는 코드가 끊김 없이 가볍게 마디로 쌓여요. 중지하면 악보로 확정되고, 가사는 악보 아래에서 직접 넣을 수 있어요.',
     micStatIdle: '듣는 중…',
     measureCountEmpty: '아직 마디 없음',
     measureCount: '{n}마디 · 마디를 눌러 코드 수정',
@@ -1034,11 +1032,11 @@ const I18N = {
     micListeningNext: '듣는 중',
     micStatLive: '듣는 중 · 지금 코드 {chord} · 기록 {n}마디',
     micChecking: '마이크 권한을 확인하는 중…',
-    micLiveMsg: '듣는 중 — 지금 들리는 코드와 쌓이는 마디가 여기 바로 보여요. 아래 운지도·타브 타임라인도 함께 따라갑니다.',
+    micLiveMsg: '듣는 중 — 지금 들리는 코드와 쌓이는 마디가 여기 바로 보여요. 코드 인식에만 집중해 끊김 없이 이어지고, 아래 운지도·타브 타임라인도 함께 따라갑니다.',
     micNoDevice: '마이크를 찾을 수 없거나 다른 앱이 쓰고 있어요. 마이크 연결과 권한을 확인한 뒤 다시 눌러 주세요.',
     micRecordedTitle: '마이크 기록 {n}마디',
     micRecordedMsg: '마이크로 기록한 진행 · {n}마디: {names}',
-    micStoppedMsg: '듣기 중지 · {n}마디를 악보로 기록했어요. ▶ 를 누르면 악보 기준으로 재생돼요. 마디를 눌러 틀린 코드를 고칠 수 있어요.',
+    micStoppedMsg: '듣기 중지 · {n}마디를 악보로 기록했어요. ▶ 를 누르면 악보 기준으로 재생돼요. 마디를 눌러 틀린 코드를 고치거나, 「📝 가사 일괄 넣기」로 가사를 넣을 수 있어요.',
     micEmptyMsg: '기록된 마디가 없어 이전 악보를 그대로 두었어요.',
     micBeatsLbl: '박자',
     micBeatsAria: '마디 박자 선택',
@@ -1049,7 +1047,6 @@ const I18N = {
     micGapMinusAria: '마디 간격 줄이기',
     micGapPlusAria: '마디 간격 늘리기',
     micGapVal: '{sec}초',
-    micLyricLive: '🎤 가사 인식: {text}',
     parseEmpty: '코드 진행을 입력해 주세요. 예: C G Am Em F C Dm G',
     parseTooMany: '한 번에 64마디까지 입력할 수 있습니다.',
     parseUnsupported: '지원하지 않는 코드: “{tok}” — 예: C, Am, G7, Fmaj7, Csus4, Bb (지원: 메이저·m·7·m7·maj7·sus4)',
@@ -1197,7 +1194,7 @@ const I18N = {
     hintBossa: 'Bass on beats 1·3 + syncopated chord comping',
     myChordsInit: '{n} my chords · Tap a chord to append it to the selected progression',
     audioMsgInit: 'Pick a file to detect the estimated BPM and a chord timeline by measure.',
-    micMsgInit: 'Tap Start Live Mic and play music or a guitar chord; the chord you are hearing and the measures build up right here in real time. Stop to finalize the score.',
+    micMsgInit: 'Tap Start Live Mic and play music or a guitar chord; the chord you are hearing builds up smoothly into measures without any lag. Stop to finalize the score, then add lyrics below.',
     micStatIdle: 'Listening…',
     measureCountEmpty: 'No measures yet',
     measureCount: '{n} measures · Tap to edit',
@@ -1285,11 +1282,11 @@ const I18N = {
     micListeningNext: 'Listening',
     micStatLive: 'Listening · Now {chord} · {n} measures recorded',
     micChecking: 'Checking microphone permission…',
-    micLiveMsg: 'Listening — the chord you are hearing and the measures building up show right here. The fingering and tab timeline below follow along.',
+    micLiveMsg: 'Listening — the chord you are hearing and the measures building up show right here. Only chord recognition runs, so it stays smooth. The fingering and tab timeline below follow along.',
     micNoDevice: 'No microphone found, or another app is using it. Check the connection and permission, then try again.',
     micRecordedTitle: 'Mic Recording {n} Bars',
     micRecordedMsg: 'Recorded progression · {n} measures: {names}',
-    micStoppedMsg: 'Stopped · {n} measures recorded as a score. Press ▶ to play the score. Tap a measure to fix any wrong chord.',
+    micStoppedMsg: 'Stopped · {n} measures recorded as a score. Press ▶ to play the score. Tap a measure to fix any wrong chord, or add lyrics with “📝 Add Lyrics in Bulk”.',
     micEmptyMsg: 'No measures recorded, so the previous score was kept.',
     micBeatsLbl: 'Beats',
     micBeatsAria: 'Measure beats',
@@ -1300,7 +1297,6 @@ const I18N = {
     micGapMinusAria: 'Shorten measure length',
     micGapPlusAria: 'Lengthen measure length',
     micGapVal: '{sec}s',
-    micLyricLive: '🎤 Hearing lyrics: {text}',
     parseEmpty: 'Enter a chord progression. e.g. C G Am Em F C Dm G',
     parseTooMany: 'You can enter up to 64 measures at a time.',
     parseUnsupported: 'Unsupported chord: “{tok}” — e.g. C, Am, G7, Fmaj7, Csus4, Bb (supported: Major·m·7·m7·maj7·sus4)',
@@ -1557,7 +1553,7 @@ function chordFromKey(key){
 const state = {
   mainTab: 'practice',
   subTab: 'chords',
-  makeMode: 'audio',
+  makeMode: 'mic',
   selRoot: 0,
   selType: 'maj',
   myChords: [],
@@ -1606,7 +1602,7 @@ const fileInput = el('fileInput'), audioMsg = el('audioMsg');
 const micBtn = el('micBtn'), micPanel = el('micPanel'), micMeter = el('micMeter'), micMeterFill = el('micMeterFill'),
       micStat = el('micStat'), micMsg = el('micMsg'), tabHint = el('tabHint');
 const micLive = el('micLive'), micNowChord = el('micNowChord'), micRowCount = el('micRowCount'),
-      micAccumRow = el('micAccumRow'), micWave = el('micWave'), micLyric = el('micLyric');
+      micAccumRow = el('micAccumRow'), micWave = el('micWave');
 const micBeats = el('micBeats'), micGapMinus = el('micGapMinus'), micGapPlus = el('micGapPlus'), micGapVal = el('micGapVal');
 const curLyric = el('curLyric');
 const lyricBulkToggle = el('lyricBulkToggle'), lyricBulkPanel = el('lyricBulkPanel'), lyricBulkInput = el('lyricBulkInput'), lyricBulkApply = el('lyricBulkApply');
@@ -3540,7 +3536,7 @@ const listen = {
   stream: null, srcNode: null, analyser: null,
   freqBuf: null, timeBuf: null, sampleRate: 48000,
   timer: 0, startedAt: 0, measureDur: 2.4, measureIdx: 0, measureStartAt: 0,
-  recorded: [], votes: new Map(), lyrics: {},
+  recorded: [], votes: new Map(),
   curChord: null, pending: null, pendingCount: 0,
   smooth: new Float32Array(12),
   level: 0, touched: false, sig: '',
@@ -3571,7 +3567,6 @@ function resetMicLive(){
   listen.recLen = 0;
   if(micAccumRow) micAccumRow.innerHTML = '';
   if(micNowChord){ micNowChord.textContent = '…'; micNowChord.classList.remove('on'); micNowChord.classList.add('waiting'); }
-  if(micLyric){ micLyric.hidden = true; micLyric.textContent = ''; }
   say(micRowCount, 'micRowCount', {n: 0});
 }
 /* ----- 마이크 마디 간격: 박자 선택(2·4·8박) + 초 단위 미세 조절 ----- */
@@ -3593,7 +3588,6 @@ function applyMicTiming(){
     listen.votes.clear();
     listen.measureStartAt = performance.now();
     listen.touched = false;
-    speechResetSegment();
     syncListenTimeline(true);
   }
 }
@@ -3678,17 +3672,9 @@ function listenTimeline(){
   if(lead) list.push(lead);
   return list;
 }
-function listenTimelineWithLyrics(){
-  return listenTimeline().map(function(c, i){
-    const o = {pc: c.pc, quality: c.quality, name: c.name};
-    const ly = listen.lyrics && listen.lyrics[i];
-    if(ly) o.lyric = ly;
-    return o;
-  });
-}
 function syncListenTimeline(force){
-  const list = listenTimelineWithLyrics();
-  const sig = list.map(function(c){ return c.name + '|' + (c.lyric || ''); }).join('||');
+  const list = listenTimeline();
+  const sig = list.map(function(c){ return c.name; }).join('|');
   if(tabHint){
     if(listen.active && !list.length) tabHint.hidden = false; else tabHint.hidden = true;
   }
@@ -3763,7 +3749,6 @@ function commitMeasure(){
     if(ch) listen.recorded.push({pc: ch.pc, quality: ch.quality, name: ch.name});
     listen.votes.clear();
   }
-  speechResetSegment();
   listen.measureStartAt = performance.now();
   listen.measureIdx++;
   listen.touched = false;
@@ -3892,83 +3877,8 @@ function listenTick(){
   }
   syncListenTimeline();
 }
-/* ----- 실시간 가사 인식 시도 (SpeechRecognition/webkitSpeechRecognition) -----
-   지원하면 현재 언어(ko-KR / en-US)로 들리는 구절을 현재 마디 lyric에 채운다.
-   미지원·차단·오류는 조용히 무시하고 코드 인식은 절대 멈추지 않는다. */
-const speech = { rec: null, active: false, failed: false, committed: '', interim: '', restarts: 0 };
-function speechCtor(){
-  try { return ((typeof window !== 'undefined') && (window.SpeechRecognition || window.webkitSpeechRecognition)) || null; }
-  catch(e){ return null; }
-}
-function showMicLyric(text){
-  if(!micLyric) return;
-  const s = (text || '').trim();
-  if(!s){ micLyric.hidden = true; micLyric.textContent = ''; return; }
-  micLyric.hidden = false;
-  micLyric.textContent = t('micLyricLive', {text: s});
-}
-function speechResetSegment(){
-  speech.committed = '';
-  speech.interim = '';
-}
-function stopSpeechLyric(){
-  speech.active = false;
-  const rec = speech.rec;
-  speech.rec = null;
-  if(rec){
-    try { rec.onresult = null; rec.onerror = null; rec.onend = null; rec.stop(); } catch(e){}
-  }
-  speechResetSegment();
-  speech.restarts = 0;
-  showMicLyric('');
-}
-function handleSpeechResult(ev){
-  if(!ev || !ev.results) return;
-  let fin = '', intr = '';
-  for(let i = ev.resultIndex || 0; i < ev.results.length; i++){
-    const res = ev.results[i];
-    const txt = (res && res[0] && res[0].transcript != null) ? String(res[0].transcript) : '';
-    if(!txt) continue;
-    if(res.isFinal) fin += txt; else intr += txt;
-  }
-  if(fin) speech.committed = (speech.committed + ' ' + fin).replace(/\s+/g, ' ').trim();
-  speech.interim = intr.replace(/\s+/g, ' ').trim();
-  const text = (speech.committed + ' ' + speech.interim).replace(/\s+/g, ' ').trim();
-  if(!text) return;
-  const idx = listen.recorded.length;
-  listen.lyrics[idx] = text;
-  showMicLyric(text);
-  syncListenTimeline();
-}
-function startSpeechLyric(){
-  if(speech.active || speech.failed || !listen.active) return;
-  const SR = speechCtor();
-  if(!SR) return;
-  try {
-    const rec = new SR();
-    rec.lang = (lang === 'en') ? 'en-US' : 'ko-KR';
-    rec.continuous = true;
-    rec.interimResults = true;
-    try { rec.maxAlternatives = 1; } catch(e){}
-    rec.onresult = function(ev){ try { handleSpeechResult(ev); } catch(e){} };
-    rec.onerror = function(){ speech.failed = true; };
-    rec.onend = function(){
-      if(!speech.active) return;
-      speech.rec = null; speech.active = false;
-      if(listen.active && !speech.failed && speech.restarts < 8){
-        speech.restarts++;
-        setTimeout(function(){ if(listen.active) startSpeechLyric(); }, 350);
-      }
-    };
-    speech.rec = rec;
-    speech.active = true;
-    rec.start();
-  } catch(e){
-    speech.active = false;
-    speech.rec = null;
-    speech.failed = true;
-  }
-}
+/* 마이크 듣기 중에는 코드 인식에만 집중한다(실시간 가사 인식 없음).
+   가사는 악보를 만든 뒤 마디 수정·가사 일괄 넣기·저장으로 넣는다. */
 function stopStreamTracks(stream){
   try {
     if(stream && typeof stream.getTracks === 'function'){
@@ -4034,7 +3944,6 @@ async function startListening(){
     listen.sampleRate = ctx.sampleRate || 48000;
     listen.recorded = [];
     listen.votes = new Map();
-    listen.lyrics = {};
     listen.curChord = null;
     listen.pending = null;
     listen.pendingCount = 0;
@@ -4056,8 +3965,6 @@ async function startListening(){
     setMicMsg('micLiveMsg', null, 'msg miclive', 'live');
     syncListenTimeline(true);
     listen.timer = setInterval(listenTick, MIC_TICK_MS);
-    speech.failed = false; speech.restarts = 0;
-    startSpeechLyric();
   } catch(err){
     listen.starting = false;
     stopStreamTracks(stream);
@@ -4075,12 +3982,8 @@ function stopListening(apply){
   listen.active = false;
   if(listen.timer){ clearInterval(listen.timer); listen.timer = 0; }
   if(apply) commitMeasure();
-  stopSpeechLyric();
-  const recorded = listen.recorded.map(function(c, i){
-    const o = {pc: c.pc, quality: c.quality, name: c.name};
-    const ly = listen.lyrics && listen.lyrics[i];
-    if(ly) o.lyric = ly;
-    return o;
+  const recorded = listen.recorded.map(function(c){
+    return {pc: c.pc, quality: c.quality, name: c.name};
   });
   const snapshot = listen.snapshot;
   try { if(listen.srcNode && listen.srcNode.disconnect) listen.srcNode.disconnect(); } catch(_e){}
@@ -4089,7 +3992,7 @@ function stopListening(apply){
   listen.stream = null; listen.srcNode = null; listen.analyser = null;
   listen.freqBuf = null; listen.timeBuf = null;
   listen.pending = null; listen.pendingCount = 0;
-  listen.curChord = null; listen.recorded = []; listen.votes = new Map(); listen.lyrics = {};
+  listen.curChord = null; listen.recorded = []; listen.votes = new Map();
   listen.level = 0; listen.touched = false; listen.sig = '';
   listen.measureStartAt = 0; listen.noise = 0.001;
   listen.recLen = 0;
@@ -4292,8 +4195,6 @@ window.__gt = {
       measureDur: listen.measureDur,
       beats: state.micBeats,
       gapSec: state.micMeasureSec,
-      lyrics: listen.lyrics ? Object.keys(listen.lyrics).sort((a, b) => Number(a) - Number(b)).map(k => listen.lyrics[k]) : [],
-      lyricText: (micLyric && !micLyric.hidden) ? micLyric.textContent : '',
       liveNow: micNowChord ? micNowChord.textContent : '',
       liveRow: micAccumRow ? Array.from(micAccumRow.querySelectorAll('.macc .maccname')).map(e => e.textContent) : []
     }
